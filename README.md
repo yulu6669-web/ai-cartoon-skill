@@ -1,4 +1,4 @@
-# ai-cartoon-skill-
+# ai-cartoon-skill
 
 动画/漫画分镜与提示词技能集合。
 
