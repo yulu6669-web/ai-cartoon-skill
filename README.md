@@ -4,29 +4,31 @@
 
 ## skills/plot-to-ai-storyboard
 
-当前版本 **v1.4.0**。历史版本见 [CHANGELOG.md](CHANGELOG.md)，可用 Git tag `v1.0.0`、`v1.1.0`、`v1.2.0`、`v1.3.0`、`v1.4.0` 回退。
+当前版本 **v1.5.0**。历史版本见 [CHANGELOG.md](CHANGELOG.md)，可用 Git tag `v1.0.0`、`v1.1.0`、`v1.2.0`、`v1.3.0`、`v1.4.0`、`v1.5.0` 回退。
 
 把剧情或剧本转成可直接做 AI 画面的生产稿：
 
 - 提取人物、场景、道具的可生图设定：人物九维外貌、四视图、场景共享空间与五视角、道具六维描述。
-- 生成 15 秒分镜：镜头目的、角色标签映射、台词口型、镜头规格、音效、四段时间轴。
+- 生成可变时长分镜：默认一生成段一连续镜头，时长/镜数按内容和模型定；不强制 15 秒或 4+4+4+3。
 - 强化镜头设计：景别/角度/机位高度/焦段/运镜、起点→核心动作→终点、对白切法与接招反应、群戏纵深调度、转场语法。
 - 补齐轴线、站位、首帧/尾帧和接缝检查，避免 AI 分镜合并后越轴、换边或状态穿帮。
 - 首帧/尾帧只画起点/终点，不提前画结果；支持同机位派生、反向场景视角匹配和画面陈设顺序。
-- 支持 3–4 秒特效/动作短片模式：30 秒案例反推、全局锁、特效主体优先、关键动作可见性、模型参数分离和精确切点后剪。
+- 支持可选的 3–4 秒特效/动作短片模式：30 秒案例反推、全局锁、特效主体优先、关键动作可见性、模型参数分离和精确切点后剪。
 - 支持寓言/旁白模式：长旁白、群声、族群卡、建筑时代演进、共享地图、三个并列结尾、道德收束与叙事优先资产档。
 - 视频提示词自足化：轴线、机位侧、人物站位/朝向/视线、道具状态、上一镜尾帧、特效方向、光线、声音都写进 prompt；角色表/轴线表只是策划，不能替代模型输入。
-- 适配图生视频/文生视频：角色与场景参考图、首尾帧、4 秒微镜拆分、合并顺序。
+- 适配图生视频/文生视频：角色与场景参考图、首尾帧、按模型单次上限拆生成段、合并顺序；不固定 4 秒一段。
 
 主说明见 [skills/plot-to-ai-storyboard/SKILL.md](skills/plot-to-ai-storyboard/SKILL.md)。
 
-v1.1–v1.2 的外部方法来源与许可证说明见 [skills/plot-to-ai-storyboard/references/sources.md](skills/plot-to-ai-storyboard/references/sources.md)。这些外部项目只作为方法论参考，没有安装到你的技能目录。
+方法来源与许可证说明见 [skills/plot-to-ai-storyboard/references/sources.md](skills/plot-to-ai-storyboard/references/sources.md)。这些外部项目只作为方法论参考，没有安装到你的技能目录。
 
 v1.2 的 30 秒特效案例规则见 [skills/plot-to-ai-storyboard/references/vfx-shortform.md](skills/plot-to-ai-storyboard/references/vfx-shortform.md)。
 
 v1.3 的寓言/旁白规则见 [skills/plot-to-ai-storyboard/references/fable-allegory.md](skills/plot-to-ai-storyboard/references/fable-allegory.md)。
 
 v1.4 的提示词自足契约见 [skills/plot-to-ai-storyboard/references/prompt-contract.md](skills/plot-to-ai-storyboard/references/prompt-contract.md)。
+
+v1.5 的时长与节奏规则见 [skills/plot-to-ai-storyboard/references/timing-and-rhythm.md](skills/plot-to-ai-storyboard/references/timing-and-rhythm.md)：视频模型只规定单次时长档位，不要求 15 秒四等分。
 
 ### 安装
 
@@ -42,7 +44,7 @@ $DSH_HOME/skills/plot-to-ai-storyboard/
 
 ```text
 用 plot-to-ai-storyboard 处理下面这段剧情。
-画幅 16:9，每镜 15 秒，先做 12 镜精简版，写实电影感，无字幕、无背景音乐。
+画幅 16:9；先按内容定镜头长度和镜数，不强制 15 秒或 4+4+4+3；默认一镜一个连续生成段。
 先提取人物、场景、道具的可生图设定，再出分镜和站位衔接方案。
 最后给出无穿帮的完整视频提示词。
 ```

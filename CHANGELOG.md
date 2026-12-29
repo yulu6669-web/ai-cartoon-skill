@@ -1,5 +1,17 @@
 # Changelog
 
+## v1.5.0 — 2026-12-30
+
+升级来源：用户指出每个 15 秒镜头固定 4+4+4+3 会产生过多转场；核对 Sora 2、Veo 3.1、Kling 4.0、Seedance 2.5 官方时长说明后确认，模型没有要求镜内等分。
+
+- **取消强制 4+4+4+3**：旧版 `0-4/4-8/8-12/12-15` 是模板约定，不是模型文档要求。默认改为一生成段一个连续镜头，时长按内容与模型能力。
+- 默认不再 15 秒 ×12 镜；时长、镜数、时间标签由对白/动作/表演和模型档位决定。15 秒四段、3–4 秒特效镜改为可选预设。
+- 新增 `references/timing-and-rhythm.md`：剪辑镜与生成段分层、模型时长对照、切镜动机、时间标签可选、转场疲劳检查。
+- 检查器不再强制 15 秒四段时间标签；允许任意时长和可选时间区间，只校验区间有效性和不超过镜长。
+- 新增 `tests/smoke_variable_duration.md`、`templates/可变时长镜头卡.md`。
+- 更新 references/ 的 storyboard-format、ai-generation、shot-craft、prompt-contract、checklist、fable-allegory、vfx-shortform；旧 15 秒/3 秒模板均标注为可选预设。
+- 模型来源：Sora 2（4/8/12/16/20 秒）、Veo 3.1（4/6/8 秒）、Kling 4.0（原生 3–30 秒）、Seedance 2.5（单次最长 30 秒）。
+
 ## v1.4.0 — 2026-12-30
 
 升级来源：用户指出提示词必须自己包含轴线/站位/连续性，另用 find-skills 搜索视频提示词技能并核对 OpenAI Sora、Google Veo、Seedance、Kling 官方指南。

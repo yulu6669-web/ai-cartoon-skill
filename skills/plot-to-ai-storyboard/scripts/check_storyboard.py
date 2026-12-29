@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""检查中文分镜稿的基础格式（支持 15 秒四段镜和 3–4 秒短镜）。
+"""检查中文分镜稿的基础格式（支持任意镜头时长和可选的内部时间标签）。
 
 只做结构检查，不替代人工穿帮审查。
 """
@@ -13,16 +13,11 @@ from pathlib import Path
 
 SHOT_RE = re.compile(r"^分镜头\s*[\w-]+?\s*（\s*(\d+(?:\.\d+)?)\s*秒\s*）\s*$")
 REQUIRED = ["角色标签映射：", "衔接前置指令：", "场景："]
+TIME_RANGE_RE = re.compile(r"\[\s*(\d+(?:\.\d+)?)\s*-\s*(\d+(?:\.\d+)?)\s*秒\s*\]")
 
 
 def fmt_duration(value: float) -> str:
     return str(int(value)) if value.is_integer() else f"{value:g}"
-
-
-def time_tags_for(duration: float) -> list[str]:
-    if abs(duration - 15) < 1e-6:
-        return ["[0-4秒]", "[4-8秒]", "[8-12秒]", "[12-15秒]"]
-    return [f"[0-{fmt_duration(duration)}秒]"]
 
 
 def shot_blocks(text: str) -> list[tuple[str, str, float]]:
@@ -97,19 +92,24 @@ def check(path: Path, require_frames: bool, require_purpose: bool, require_self_
     warnings: list[str] = []
     shots = shot_blocks(text)
     if not shots:
-        return ["没有找到“分镜头X-X（15秒）”或“分镜头X（3秒）”这样的标题。"], []
+        return ["没有找到“分镜头X（N秒）”这样的标题。"], []
 
     for title, block, duration in shots:
-        for tag in time_tags_for(duration):
-            count = block.count(tag)
-            if count != 1:
-                errors.append(f"{title}：时间段 {tag} 出现 {count} 次，应为 1 次。")
         for field in REQUIRED:
             if field not in block:
                 errors.append(f"{title}：缺少字段“{field}”。")
         prompt = video_prompt_text(block)
         if not prompt:
             errors.append(f"{title}：缺少视频提示词。")
+        # 时间标签是可选的；不要求固定段数。若写了，必须是有效、递增且不超出镜长的区间。
+        ranges = [(float(a), float(b)) for a, b in TIME_RANGE_RE.findall(prompt)]
+        for a, b in ranges:
+            if a >= b:
+                errors.append(f"{title}：时间区间 {a:g}-{b:g} 秒无效。")
+            if b > duration + 0.01:
+                errors.append(f"{title}：时间区间 {a:g}-{b:g} 秒超出本镜时长 {fmt_duration(duration)} 秒。")
+        if any(ranges[i][0] < ranges[i-1][0] for i in range(1, len(ranges))):
+            errors.append(f"{title}：时间区间顺序不是递增的。")
         mapping_line = next((l for l in block.splitlines() if l.startswith("角色标签映射：")), "")
         if mapping_line and not mapping_line.split("：", 1)[1].strip():
             errors.append(f"{title}：角色标签映射为空。")

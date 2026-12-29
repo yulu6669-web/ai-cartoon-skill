@@ -1,4 +1,4 @@
-# 方法来源（v1.4）
+# 方法来源（v1.5）
 
 本技能的镜头设计与提示词规则，参考了通过 `find-skills` 找到并核验的公开 Agent Skills、官方视频模型提示词指南和用户案例。下面的项目只作为方法论对照；本技能没有安装它们，也没有把它们的全文或代码直接复制进来。规则已改写并合并进本技能自己的流程。
 
@@ -23,6 +23,16 @@
 
 `find-skills` 搜索中另有若干视频提示词技能被 skills.sh/Snyk 标为 critical security audit；本版**没有安装或执行**它们。
 
+## v1.5 时长资料（2026-12-30）
+
+| 来源 | 参考点 |
+|---|---|
+| [Sora 2 Prompting Guide](https://developers.openai.com/cookbook/examples/sora/sora2_prompting_guide.md) | API 秒数 `4/8/12/16/20`（默认4）；多镜头块可选；较短片段更可靠；没有 4+4+4+3 要求 |
+| [Veo 3.1 capability docs](https://docs.cloud.google.com/gemini/platform/models/veo/3-1-generate?hl=zh-TW) | 单次 4/6/8 秒，参考图/高分辨率有额外限制；支持延展 |
+| [Kling 4.0 guide](https://kling.ai/quickstart/kling-4-model-user-guide?lang=en) / [Kling capability map](https://klingai.com/document-api/guides/capability-map/video.md) | Kling 4.0 原生 3–30 秒、多关键帧/多镜头能力 |
+| [Seedance 2.5 announcement](https://seed.bytedance.com/en/blog/one-take-creation-flexible-referencing-introducing-seedance-2-5) | 单次最长 30 秒、支持续接 |
+| [`smixs/visual-skills@video`](https://github.com/smixs/visual-skills) | 区分创作时长与模型单次时长；短片/长片工作流；不强制固定4秒切分 |
+
 ## v1.2 案例来源
 
 用户提供的 30 秒 AI 视频《禁咒》与同名提示词文档（2026-12-29）。v1.2 通过抽帧、逐镜中点对照和场景切点检测，反向总结了 3–4 秒特效镜、关键动作可见性、全局锁/镜头矛盾、模型参数分离、精确切点和音频策略等规则。案例的具体素材没有复制进本仓库；可复用的规则见 `vfx-shortform.md`。
@@ -45,6 +55,15 @@
 - 多段生成默认每段重复完整身份/服装/场景/光/机位/人物位置/上一镜尾帧；不允许以“同上、接上镜”省略。
 - 提示词中加入参考图/参考视频逐张用途、要保留/忽略的属性；无参考图则重复文字识别词。
 - 视频提示词的盲画家检查与检查器新选项 `--require-self-contained`。
+
+## v1.5 变化
+
+- **取消强制 4+4+4+3**：模型文档没有要求每 15 秒四等分；此前的 `0-4/4-8/8-12/12-15` 是旧模板格式约定。
+- 新增 `timing-and-rhythm.md`：剪辑镜/生成段分层；模型时长对照；默认一个生成段一个连续镜头；转场按内容而非计时器。
+- 默认不再 15秒/12镜；时长、镜数、时间标签由内容与模型决定。15秒四段、3–4秒特效镜成为可选预设。
+- 分镜检查器不再要求 15 秒四段；支持任意时长和可选时间区间，只检查区间有效性。
+- 新增 `tests/smoke_variable_duration.md`；新增 `templates/可变时长镜头卡.md`；旧模板和特效模板标注为可选预设。
+- 从“每个 4 秒一个动作”改为“动作占够时间”；多镜头只作为模型能力匹配的选项，不是默认。
 
 ## v1.3 变化
 
@@ -74,4 +93,4 @@
 - 新增场景视角匹配、同一机位首帧派生、换向时列画面从左到右陈设。
 - 新增转场语法：动作顺接、匹配剪辑、叠化、淡黑、冲击切。
 - 新增 4C、提示词长度、提示词优先级、提示词自检和改稿编号规则。
-- 与旧版完整兼容：12 镜 × 15 秒、四段时间轴、角色标签、轴线、首尾帧、接缝表的原有约束继续有效。
+- 与旧版完整兼容：12 镜 × 15 秒、四段时间轴、角色标签、轴线、首尾帧、接缝表的原有约束继续有效（v1.5 起这些改为可选预设，不是默认）。
