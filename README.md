@@ -1,6 +1,6 @@
 # ai-cartoon-skill-
 
-个人 DSH 动画/漫画分镜与提示词技能集合。
+动画/漫画分镜与提示词技能集合。
 
 ## skills/plot-to-ai-storyboard
 
