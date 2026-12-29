@@ -1,10 +1,10 @@
-# ai-skill-
+# ai-cartoon-skill-
 
-个人 DSH 技能集合。
+个人 DSH 动画/漫画分镜与提示词技能集合。
 
 ## skills/plot-to-ai-storyboard
 
-当前版本 **v1.2.0**。历史版本见 [CHANGELOG.md](CHANGELOG.md)，可用 Git tag `v1.0.0`、`v1.1.0`、`v1.2.0` 回退。
+当前版本 **v1.3.0**。历史版本见 [CHANGELOG.md](CHANGELOG.md)，可用 Git tag `v1.0.0`、`v1.1.0`、`v1.2.0`、`v1.3.0` 回退。
 
 把剧情或剧本转成可直接做 AI 画面的生产稿：
 
@@ -14,13 +14,16 @@
 - 补齐轴线、站位、首帧/尾帧和接缝检查，避免 AI 分镜合并后越轴、换边或状态穿帮。
 - 首帧/尾帧只画起点/终点，不提前画结果；支持同机位派生、反向场景视角匹配和画面陈设顺序。
 - 支持 3–4 秒特效/动作短片模式：30 秒案例反推、全局锁、特效主体优先、关键动作可见性、模型参数分离和精确切点后剪。
+- 支持寓言/旁白模式：长旁白、群声、族群卡、建筑时代演进、共享地图、三个并列结尾、道德收束与叙事优先资产档。
 - 适配图生视频/文生视频：角色与场景参考图、首尾帧、4 秒微镜拆分、合并顺序。
 
 主说明见 [skills/plot-to-ai-storyboard/SKILL.md](skills/plot-to-ai-storyboard/SKILL.md)。
 
-v1.1 的方法来源与许可证说明见 [skills/plot-to-ai-storyboard/references/sources.md](skills/plot-to-ai-storyboard/references/sources.md)。这些外部项目只作为方法论参考，没有安装到你的技能目录。
+v1.1–v1.2 的外部方法来源与许可证说明见 [skills/plot-to-ai-storyboard/references/sources.md](skills/plot-to-ai-storyboard/references/sources.md)。这些外部项目只作为方法论参考，没有安装到你的技能目录。
 
 v1.2 的 30 秒特效案例规则见 [skills/plot-to-ai-storyboard/references/vfx-shortform.md](skills/plot-to-ai-storyboard/references/vfx-shortform.md)。
+
+v1.3 的寓言/旁白规则见 [skills/plot-to-ai-storyboard/references/fable-allegory.md](skills/plot-to-ai-storyboard/references/fable-allegory.md)。
 
 ### 安装
 
