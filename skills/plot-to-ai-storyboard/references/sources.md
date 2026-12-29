@@ -1,6 +1,6 @@
-# 方法来源（v1.3）
+# 方法来源（v1.4）
 
-本技能 v1.1 的镜头设计与提示词规则，参考了 2026-12-29 通过 `find-skills` 找到并核验的公开 Agent Skills。下面的项目只作为方法论对照；本技能没有安装它们，也没有把它们的全文或代码直接复制进来。规则已改写并合并进本技能自己的流程。
+本技能的镜头设计与提示词规则，参考了通过 `find-skills` 找到并核验的公开 Agent Skills、官方视频模型提示词指南和用户案例。下面的项目只作为方法论对照；本技能没有安装它们，也没有把它们的全文或代码直接复制进来。规则已改写并合并进本技能自己的流程。
 
 | 技能 | 来源与许可 | 参考点 |
 |---|---|---|
@@ -10,6 +10,18 @@
 | `film-storyboard-skill` | [RainLib/AI-Storyboard](https://github.com/RainLib/AI-Storyboard) · GPL-3.0 · 415 installs · 65 stars | 只作通用电影分镜方法对照（beat、4C、连贯与转场）；未复制正文/代码 |
 
 `find-skills` 的搜索流程和环境说明来自 [vercel-labs/skills](https://github.com/vercel-labs/skills) · MIT。
+
+## v1.4 外部资料（2026-12-30）
+
+| 来源 | 许可/性质 | 参考点 |
+|---|---|---|
+| [OpenAI Sora 2 Prompting Guide](https://developers.openai.com/cookbook/examples/sora/sora2_prompting_guide.md) | 官方文档 | 把提示词当成给从未看过分镜的摄影指导的简报；API 参数与文字分工；多镜头块；镜头、动作节拍、光与最终画面 |
+| [Google Cloud Veo Prompting Guide](https://docs.cloud.google.com/gemini/platform/models/video/video-gen-prompt-guide?hl=en) / [Veo 3.1 guide](https://cloud.google.com/blog/products/ai-machine-learning/ultimate-prompting-guide-for-veo-3-1) | 官方文档 | 摄影 + 主体 + 动作 + 环境 + 风格与氛围的五段公式 |
+| [Seedance 2.0 Prompt Guide](https://docs.byteplus.com/en/docs/modelark/seedance-2-0-prompt-guide) | 官方文档 | 空间层/时间层；主体、动作、场景、光色、运镜、风格、约束；参考素材 |
+| [Kling 4.0 User Guide](https://kling.ai/ja/quickstart/kling-4-model-user-guide) | 官方文档 | 素材角色、整体设定、逐场景时间轴、音频；LOCATION MAP / 首帧空间阻塞 / 光学 / 摄影机 / 动作时间示例 |
+| [`smixs/visual-skills@video`](https://github.com/smixs/visual-skills) | CC-BY-4.0 · 作者 Serge Shima · 2.2K installs | 多段提示词每段重复完整身份/连续性块；视频模型没有跨生成记忆；连续性清单；提示词骨架与压缩顺序 |
+
+`find-skills` 搜索中另有若干视频提示词技能被 skills.sh/Snyk 标为 critical security audit；本版**没有安装或执行**它们。
 
 ## v1.2 案例来源
 
@@ -23,7 +35,16 @@
 
 - `short-drama-storyboard`、`cinematography`、`prompt-engineering-patterns` 均为 MIT。
 - `film-storyboard-skill` 为 GPL-3.0；本技能只吸收通用电影原则，没有复制其文件、长段文字或代码。若要直接复用其内容或代码，应重新评估许可证。
+- `smixs/visual-skills@video` 为 CC-BY-4.0；本技能引用的是通用提示词原则，并在此注明作者和许可证。若直接复用其正文/代码，需保留署名和许可证。
 - 第三方技能的安装、更新、复制仍应由用户明确确认；本技能只把公开方法用于改进自己的规则。
+
+## v1.4 变化
+
+- 新增 `prompt-contract.md`：盲画家测试、每条模型提示词的自足内容、多段重复完整连续性块、参考图角色、轴线/站位/特效内联、时间码与 API 参数分工。
+- 强调“策划字段不能替代视频提示词”：角色标签、衔接指令、首帧/尾帧和场景必须重新写进模型 prompt。
+- 多段生成默认每段重复完整身份/服装/场景/光/机位/人物位置/上一镜尾帧；不允许以“同上、接上镜”省略。
+- 提示词中加入参考图/参考视频逐张用途、要保留/忽略的属性；无参考图则重复文字识别词。
+- 视频提示词的盲画家检查与检查器新选项 `--require-self-contained`。
 
 ## v1.3 变化
 

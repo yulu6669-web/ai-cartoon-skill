@@ -1,5 +1,16 @@
 # Changelog
 
+## v1.4.0 — 2026-12-30
+
+升级来源：用户指出提示词必须自己包含轴线/站位/连续性，另用 find-skills 搜索视频提示词技能并核对 OpenAI Sora、Google Veo、Seedance、Kling 官方指南。
+
+- 新增 `references/prompt-contract.md`：盲画家测试、自足提示词内容、多段重复完整连续性块、人物位置/机位/特效内联、参考图角色绑定、时间码/API 参数分工。
+- `SKILL.md` 把“模型提示词自足”列为第一优先级：模型不会读策划表，也没有上一镜记忆；每段 prompt 重新写身份、场景、光、机位、人物位置和上一镜尾帧。
+- 15 秒/3 秒/寓言镜头卡模板都改成“视频提示词（模型直接复制）”，把自足信息放进 prompt 内。
+- 分镜检查器新增 `--require-self-contained`，检查每段视频提示词内的位置、机位、起始衔接、结束、声音和光线。
+- 新增 `tests/smoke_selfcontained.md`。
+- 数据来源新增 Sora、Veo、Seedance、Kling 官方指南，以及 CC-BY-4.0 的 `smixs/visual-skills@video`；被安全审计标为 critical 的候选技能未使用。
+
 ## v1.3.0 — 2026-12-29
 
 升级来源：用《吃鱼与捕鼠的猫儿们》试跑长篇寓言；发现旧版对长旁白、群像、时间跨度、建筑演进和多结局支持不足。

@@ -12,7 +12,7 @@ import sys
 from pathlib import Path
 
 SHOT_RE = re.compile(r"^分镜头\s*[\w-]+?\s*（\s*(\d+(?:\.\d+)?)\s*秒\s*）\s*$")
-REQUIRED = ["角色标签映射：", "衔接前置指令：", "场景：", "视频提示词："]
+REQUIRED = ["角色标签映射：", "衔接前置指令：", "场景："]
 
 
 def fmt_duration(value: float) -> str:
@@ -55,7 +55,43 @@ def mapping_roles(block: str) -> set[str]:
     return roles
 
 
-def check(path: Path, require_frames: bool, require_purpose: bool) -> tuple[list[str], list[str]]:
+def video_prompt_text(block: str) -> str:
+    lines = block.splitlines()
+    start = next((i for i, line in enumerate(lines) if line.strip().startswith("视频提示词")), None)
+    if start is None:
+        return ""
+    result: list[str] = []
+    first = lines[start].strip()
+    if "：" in first:
+        tail = first.split("：", 1)[1].strip()
+        if tail:
+            result.append(tail)
+    for line in lines[start + 1:]:
+        stripped = line.strip()
+        if re.match(r"^(尾帧锁定|场景|首帧锁定|首帧画面提示词|镜头目的|角色标签映射|衔接前置指令|对应文案)：", stripped):
+            break
+        result.append(line)
+    return "\n".join(result).strip()
+
+
+def check_self_contained(title: str, prompt: str, errors: list[str]) -> None:
+    checks = [
+        (r"画左|画右|画面左|画面右|左半|右半|居中|中央|前景|背景|空镜|无人物", "缺少画面位置（画左/画右/前中后景/空镜）"),
+        (r"镜头|机位|摄影机|构图", "缺少镜头/机位"),
+        (r"开场|承接|上一镜|本镜开头|接上|延续|新场景|时间跳跃|瞬移", "缺少起始/衔接状态"),
+        (r"尾帧|结束|最后|停在|定格|收在", "缺少结束状态"),
+        (r"音效|旁白|台词|群声|无对白|无声|静音", "缺少声音/对白说明"),
+        (r"主光|灯光|天光|晨光|暖光|冷光|光源|照明|从画面[左右上下]方?来", "缺少光线说明"),
+    ]
+    if not prompt:
+        errors.append(f"{title}：缺少视频提示词。")
+        return
+    for pattern, message in checks:
+        if not re.search(pattern, prompt):
+            errors.append(f"{title}：视频提示词自足检查失败：{message}。")
+
+
+def check(path: Path, require_frames: bool, require_purpose: bool, require_self_contained: bool) -> tuple[list[str], list[str]]:
     text = path.read_text(encoding="utf-8")
     errors: list[str] = []
     warnings: list[str] = []
@@ -71,6 +107,9 @@ def check(path: Path, require_frames: bool, require_purpose: bool) -> tuple[list
         for field in REQUIRED:
             if field not in block:
                 errors.append(f"{title}：缺少字段“{field}”。")
+        prompt = video_prompt_text(block)
+        if not prompt:
+            errors.append(f"{title}：缺少视频提示词。")
         mapping_line = next((l for l in block.splitlines() if l.startswith("角色标签映射：")), "")
         if mapping_line and not mapping_line.split("：", 1)[1].strip():
             errors.append(f"{title}：角色标签映射为空。")
@@ -87,6 +126,8 @@ def check(path: Path, require_frames: bool, require_purpose: bool) -> tuple[list
                 errors.append(f"{title}：缺少“镜头目的：”。")
             else:
                 warnings.append(f"{title}：没有“镜头目的：”，建议补一句。")
+        if require_self_contained:
+            check_self_contained(title, prompt, errors)
 
     if text.count('"') > 0:
         errors.append(f"文件含英文双引号 {text.count(chr(34))} 处；中文台词应使用中文引号。")
@@ -113,11 +154,12 @@ def main() -> int:
     parser.add_argument("file", type=Path)
     parser.add_argument("--require-frames", action="store_true", help="要求每镜含“首帧”和“尾帧”")
     parser.add_argument("--require-purpose", action="store_true", help="要求每镜含“镜头目的：”")
+    parser.add_argument("--require-self-contained", action="store_true", help="要求每镜的视频提示词自身包含位置、镜头、衔接、结束、声音和光线")
     args = parser.parse_args()
     if not args.file.is_file():
         print(f"找不到文件：{args.file}", file=sys.stderr)
         return 2
-    errors, warnings = check(args.file, args.require_frames, args.require_purpose)
+    errors, warnings = check(args.file, args.require_frames, args.require_purpose, args.require_self_contained)
     for w in warnings:
         print("提示：" + w)
     for e in errors:
