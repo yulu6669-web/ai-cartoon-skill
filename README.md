@@ -4,14 +4,20 @@
 
 ## skills/plot-to-ai-storyboard
 
+当前版本 **v1.1.0**。历史版本见 [CHANGELOG.md](CHANGELOG.md)，可用 Git tag `v1.0.0`、`v1.1.0` 回退。
+
 把剧情或剧本转成可直接做 AI 画面的生产稿：
 
 - 提取人物、场景、道具的可生图设定：人物九维外貌、四视图、场景共享空间与五视角、道具六维描述。
-- 生成 15 秒分镜：角色标签映射、台词口型、机位、音效、四段时间轴。
+- 生成 15 秒分镜：镜头目的、角色标签映射、台词口型、镜头规格、音效、四段时间轴。
+- 强化镜头设计：景别/角度/机位高度/焦段/运镜、起点→核心动作→终点、对白切法与接招反应、群戏纵深调度、转场语法。
 - 补齐轴线、站位、首帧/尾帧和接缝检查，避免 AI 分镜合并后越轴、换边或状态穿帮。
+- 首帧/尾帧只画起点/终点，不提前画结果；支持同机位派生、反向场景视角匹配和画面陈设顺序。
 - 适配图生视频/文生视频：角色与场景参考图、首尾帧、4 秒微镜拆分、合并顺序。
 
 主说明见 [skills/plot-to-ai-storyboard/SKILL.md](skills/plot-to-ai-storyboard/SKILL.md)。
+
+v1.1 的方法来源与许可证说明见 [skills/plot-to-ai-storyboard/references/sources.md](skills/plot-to-ai-storyboard/references/sources.md)。这些外部项目只作为方法论参考，没有安装到你的技能目录。
 
 ### 安装
 

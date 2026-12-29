@@ -39,7 +39,7 @@ def mapping_roles(block: str) -> set[str]:
     return roles
 
 
-def check(path: Path, require_frames: bool) -> tuple[list[str], list[str]]:
+def check(path: Path, require_frames: bool, require_purpose: bool) -> tuple[list[str], list[str]]:
     text = path.read_text(encoding="utf-8")
     errors: list[str] = []
     warnings: list[str] = []
@@ -66,6 +66,11 @@ def check(path: Path, require_frames: bool) -> tuple[list[str], list[str]]:
             for label in ("首帧", "尾帧"):
                 if label not in block:
                     errors.append(f"{title}：缺少“{label}”锁定。")
+        if "镜头目的：" not in block:
+            if require_purpose:
+                errors.append(f"{title}：缺少“镜头目的：”。")
+            else:
+                warnings.append(f"{title}：没有“镜头目的：”，建议补一句。")
 
     if text.count('"') > 0:
         errors.append(f"文件含英文双引号 {text.count(chr(34))} 处；中文台词应使用中文引号。")
@@ -82,11 +87,12 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("file", type=Path)
     parser.add_argument("--require-frames", action="store_true", help="要求每镜含“首帧”和“尾帧”")
+    parser.add_argument("--require-purpose", action="store_true", help="要求每镜含“镜头目的：”")
     args = parser.parse_args()
     if not args.file.is_file():
         print(f"找不到文件：{args.file}", file=sys.stderr)
         return 2
-    errors, warnings = check(args.file, args.require_frames)
+    errors, warnings = check(args.file, args.require_frames, args.require_purpose)
     for w in warnings:
         print("提示：" + w)
     for e in errors:
