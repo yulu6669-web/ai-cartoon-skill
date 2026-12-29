@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""检查中文 15 秒分镜稿的基础格式。只做结构检查，不替代人工穿帮审查。"""
+"""检查中文分镜稿的基础格式（支持 15 秒四段镜和 3–4 秒短镜）。
+
+只做结构检查，不替代人工穿帮审查。
+"""
 
 from __future__ import annotations
 
@@ -8,18 +11,31 @@ import re
 import sys
 from pathlib import Path
 
-SHOT_RE = re.compile(r"^分镜头\s*[\w-]+?\s*（\s*15\s*秒\s*）\s*$")
-TIME_TAGS = ["[0-4秒]", "[4-8秒]", "[8-12秒]", "[12-15秒]"]
+SHOT_RE = re.compile(r"^分镜头\s*[\w-]+?\s*（\s*(\d+(?:\.\d+)?)\s*秒\s*）\s*$")
 REQUIRED = ["角色标签映射：", "衔接前置指令：", "场景：", "视频提示词："]
 
 
-def shot_blocks(text: str) -> list[tuple[str, str]]:
+def fmt_duration(value: float) -> str:
+    return str(int(value)) if value.is_integer() else f"{value:g}"
+
+
+def time_tags_for(duration: float) -> list[str]:
+    if abs(duration - 15) < 1e-6:
+        return ["[0-4秒]", "[4-8秒]", "[8-12秒]", "[12-15秒]"]
+    return [f"[0-{fmt_duration(duration)}秒]"]
+
+
+def shot_blocks(text: str) -> list[tuple[str, str, float]]:
     lines = text.splitlines()
-    starts: list[int] = [i for i, line in enumerate(lines) if SHOT_RE.match(line.strip())]
-    result: list[tuple[str, str]] = []
-    for n, start in enumerate(starts):
-        end = starts[n + 1] if n + 1 < len(starts) else len(lines)
-        result.append((lines[start].strip(), "\n".join(lines[start:end])))
+    starts: list[tuple[int, float]] = []
+    for i, line in enumerate(lines):
+        match = SHOT_RE.match(line.strip())
+        if match:
+            starts.append((i, float(match.group(1))))
+    result: list[tuple[str, str, float]] = []
+    for n, (start, duration) in enumerate(starts):
+        end = starts[n + 1][0] if n + 1 < len(starts) else len(lines)
+        result.append((lines[start].strip(), "\n".join(lines[start:end]), duration))
     return result
 
 
@@ -45,10 +61,10 @@ def check(path: Path, require_frames: bool, require_purpose: bool) -> tuple[list
     warnings: list[str] = []
     shots = shot_blocks(text)
     if not shots:
-        return ["没有找到“分镜头X-X（15秒）”标题。"], []
+        return ["没有找到“分镜头X-X（15秒）”或“分镜头X（3秒）”这样的标题。"], []
 
-    for title, block in shots:
-        for tag in TIME_TAGS:
+    for title, block, duration in shots:
+        for tag in time_tags_for(duration):
             count = block.count(tag)
             if count != 1:
                 errors.append(f"{title}：时间段 {tag} 出现 {count} 次，应为 1 次。")
@@ -80,6 +96,15 @@ def check(path: Path, require_frames: bool, require_purpose: bool) -> tuple[list
     scenes = [l.split("：", 1)[1] for l in text.splitlines() if l.startswith("场景：")]
     if scenes:
         warnings.append(f"共 {len(set(scenes))} 种场景文案；请确认同场景文案逐字一致。")
+    for word in ("Seedance", "满血", "波次事件流", "全局150%", "运镜14-16倍"):
+        if word in text:
+            warnings.append(f"出现模型/内部控制词“{word}”；应放参数或删除。")
+    if "不得停顿" in text and ("稳如泰山" in text or "岿然不动" in text or "站定" in text):
+        warnings.append("同时出现“不得停顿”和“稳如泰山/岿然不动/站定”，检查是否矛盾。")
+    if "不得CG感过重" in text and ("写实CG" in text or "真人写实CG" in text):
+        warnings.append("同时要求“写实CG”和“不得CG感过重”，检查是否矛盾。")
+    if re.search(r"严禁[^。\n]*正后方", text) and "背影" in text:
+        warnings.append("全局禁止正后方但分镜有“背影”，检查是否需要声明例外。")
     return errors, warnings
 
 
