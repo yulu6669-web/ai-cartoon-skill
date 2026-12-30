@@ -4,7 +4,7 @@
 
 ## skills/plot-to-ai-storyboard
 
-当前版本 **v1.6.0**。历史版本见 [CHANGELOG.md](CHANGELOG.md)，可用 Git tag `v1.0.0`、`v1.1.0`、`v1.2.0`、`v1.3.0`、`v1.4.0`、`v1.5.0`、`v1.6.0` 回退。
+当前版本 **v1.7.0**。历史版本见 [CHANGELOG.md](CHANGELOG.md)，可用 Git tag `v1.0.0`、`v1.1.0`、`v1.2.0`、`v1.3.0`、`v1.4.0`、`v1.5.0`、`v1.6.0`、`v1.7.0` 回退。
 
 把剧情或剧本转成可直接做 AI 画面的生产稿：
 
@@ -17,6 +17,7 @@
 - 支持寓言/旁白模式：长旁白、群声、族群卡、建筑时代演进、共享地图、三个并列结尾、道德收束与叙事优先资产档。
 - 视频提示词自足化：轴线、机位侧、人物站位/朝向/视线、道具状态、上一镜尾帧、特效方向、光线、声音都写进 prompt；角色表/轴线表只是策划，不能替代模型输入。
 - 人物音色层：按剧情/性格/年龄/关系从 397 声线索引选整体基础音色；每个分镜写 `音色：`，按状态/环境有限覆盖；电话/水下/广播等默认加音频效果而不换音色文件。
+- 单图故事板首帧模式（仅首尾帧模型）：6×8=48 镜的无字故事板作为一张首帧，提示词控制读取顺序、首尾分镜和禁止拼图/静态平移；先 480P 后 1080P。
 - 适配图生视频/文生视频：角色与场景参考图、首尾帧、按模型单次上限拆生成段、合并顺序；不固定 4 秒一段。
 
 主说明见 [skills/plot-to-ai-storyboard/SKILL.md](skills/plot-to-ai-storyboard/SKILL.md)。
@@ -32,6 +33,8 @@ v1.4 的提示词自足契约见 [skills/plot-to-ai-storyboard/references/prompt
 v1.5 的时长与节奏规则见 [skills/plot-to-ai-storyboard/references/timing-and-rhythm.md](skills/plot-to-ai-storyboard/references/timing-and-rhythm.md)：视频模型只规定单次时长档位，不要求 15 秒四等分。
 
 v1.6 的音色锁定、镜头覆盖和音色库规则见 [references/voice-casting.md](skills/plot-to-ai-storyboard/references/voice-casting.md) 与 [references/voice-library/](skills/plot-to-ai-storyboard/references/voice-library/)。
+
+v1.7 的单图故事板首帧模式见 [references/storyboard-sheet.md](skills/plot-to-ai-storyboard/references/storyboard-sheet.md)；模型已支持多图参考时优先正规多图流程。
 
 ### 安装
 
