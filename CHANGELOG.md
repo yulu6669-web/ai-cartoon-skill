@@ -1,5 +1,17 @@
 # Changelog
 
+## v2.0.0 — 2026-12-30
+
+升级来源：用户指出旧流程把整篇剧本先拆成小镜再按时间打包，导致人物表现被切成大量微生成任务；并给出课程片段强调“运镜≠分镜”。
+
+- 默认改为“先分约15秒生成大段，再在大段内切分镜，每段一条多镜视频提示词”。
+- 大段内可以一镜到底，也可以有多个分镜；不强制每段多镜、不强制 4+4+4+3、不按 4 秒网格切；段长随剧情/模型/用户调整。
+- 明确“运镜是同一镜头内的移动；只有场景/空间/时间/机位/视点主体变化才是新分镜”。
+- 新增 `scripts/check_segments.py`、`templates/生成大段卡.md`、`templates/分段总表.md`、`tests/smoke_segments.md`。
+- 更新 `SKILL.md`、`timing-and-rhythm.md`、`storyboard-format.md`、`ai-generation.md`、`checklist.md`、`voice-casting.md`、`shot-craft.md`、`axis-blocking.md`；旧逐镜检查器 `check_storyboard.py` 保留兼容。
+- 模型不支持多镜时先告知用户并选择换模型/单图故事板/经同意的单镜降级，不静默降级。
+- 参考网上公开 skill：`novel-storyboard`、`short-drama-video-prompts`、`seedance-storyboard-skill` 及 Wan 3.0 官方多镜头提示词指南；未安装第三方技能。
+
 ## v1.7.0 — 2026-12-30
 
 升级来源：用户给抖音 AI Token 的实测视频《可灵4.5只有首尾帧？我把48张分镜塞进 一张图！》，要求吸收里面的单图故事板方法。

@@ -1,11 +1,11 @@
-# 方法来源（v1.7）
+# 方法来源（v2.0）
 
 本技能的镜头设计与提示词规则，参考了通过 `find-skills` 找到并核验的公开 Agent Skills、官方视频模型提示词指南和用户案例。下面的项目只作为方法论对照；本技能没有安装它们，也没有把它们的全文或代码直接复制进来。规则已改写并合并进本技能自己的流程。
 
 | 技能 | 来源与许可 | 参考点 |
 |---|---|---|
 | `short-drama-storyboard` | [zenstory-ai/drama-skills](https://github.com/zenstory-ai/drama-skills) · MIT · 6.7K installs · 6.4K stars | 镜头目的、起点→动作→终点、接招反应、景别呼吸、对白切法、群戏空间、首尾帧、改稿编号 |
-| `cinematography` | [fal-ai-community/skills](https://github.com/fal-ai-community/skills) · MIT · 2.5K installs · 301 stars | 景别/镜头/光线/运动写具体、一个视频提示词一镜、镜头物理可行性、质量检查 |
+| `cinematography` | [fal-ai-community/skills](https://github.com/fal-ai-community/skills) · MIT · 2.5K installs · 301 stars | 景别/镜头/光线/运动写具体、镜头物理可行性、质量检查 |
 | `prompt-engineering-patterns` | [wshobson/agents](https://github.com/wshobson/agents) · MIT · 26.4K installs · 44K stars | 具体胜于空泛、可验证/迭代、版本化与模板化 |
 | `film-storyboard-skill` | [RainLib/AI-Storyboard](https://github.com/RainLib/AI-Storyboard) · GPL-3.0 · 415 installs · 65 stars | 只作通用电影分镜方法对照（beat、4C、连贯与转场）；未复制正文/代码 |
 
@@ -45,6 +45,16 @@
 - Kling 4.5 Preview 文档（能力会随版本/账号变化）：<https://kling.ai/document-api/api/video/4-5-preview/image-to-video/create-image-to-video.md>。首尾帧支持首帧或首帧+尾帧；多图参考为 1–9 张图，不能和首尾帧混合。当前入口已有可用多图参考时，优先正规多图路线。
 - 本技能把它整理成“仅首尾帧模型”的可选 workaround，不声称是 Kling 官方故事板功能；48 镜是极限压测，实测作者也说“少一些分镜更好”。
 
+
+## v2.0 大段/镜头分层资料（2026-12-30）
+
+- 用户提供的 13 秒课程片段（AI漫剧制作全流程：有分镜和无分镜的区别）：明确“镜头的运动叫运镜，镜头场景的切换叫分镜”。这支持把镜头内运镜与大段内的切镜分开，不把运镜当新分镜。
+- [novel-storyboard](https://github.com/yzsp-studio/novel-storyboard)（MIT）：三层结构“段（一次视频生成，≤15秒）→ 分镜（段内剪切）→ 分镜图”；先按剧情单元分段、再在段内切镜的流程；本技能的默认大段/段内分镜正是按这个概念重写。
+- [short-drama-video-prompts](https://github.com/zenstory-ai/drama-skills)（MIT，约 6.2K installs）：多镜合生 `GROUP-...`，成员同场紧邻、组时长等于成员之和、覆盖不重不漏；本技能把“一段多镜”设为默认而不是可选加项。
+- [short-drama-storyboard](https://github.com/yi1108/printfilm)（GitHub源码）：默认少分镜长片段，优先每段 12–15 秒，段内可有内部景别变化，不把每个微动作/每句台词拆成独立节点——与用户反馈一致。
+- [seedance-storyboard-skill](https://cdn.jsdelivr.net/gh/Supreme-Ultimate/novel-to-script-team@HEAD/skills/seedance-storyboard-skill/SKILL.md)：15 秒拆解原则、每个剧情点一条提示词、段内可含多组镜头。
+- [Wan 3.0 视频生成 Prompt 指南](https://www.alibabacloud.com/help/zh/model-studio/wan3-video-generation-prompt-guide)（官方）：多镜头用时间戳分段；本技能不固定每镜头 2–5 秒，只把切点绑到剧情/信息变化。
+
 ## v1.2 案例来源
 
 用户提供的 30 秒 AI 视频《禁咒》与同名提示词文档（2026-12-29）。v1.2 通过抽帧、逐镜中点对照和场景切点检测，反向总结了 3–4 秒特效镜、关键动作可见性、全局锁/镜头矛盾、模型参数分离、精确切点和音频策略等规则。案例的具体素材没有复制进本仓库；可复用的规则见 `vfx-shortform.md`。
@@ -76,6 +86,15 @@
 - 分镜检查器不再要求 15 秒四段；支持任意时长和可选时间区间，只检查区间有效性。
 - 新增 `tests/smoke_variable_duration.md`；新增 `templates/可变时长镜头卡.md`；旧模板和特效模板标注为可选预设。
 - 从“每个 4 秒一个动作”改为“动作占够时间”；多镜头只作为模型能力匹配的选项，不是默认。
+
+
+## v2.0 变化
+
+- 默认改为“先分约15秒生成大段 → 再在段内切分镜 → 每段一条多镜视频提示词”。
+- 大段可一镜到底，也可有多个分镜；不再默认一个生成段一个连续镜头，不强制每段多镜，不按 4+4+4+3 或 4 秒网格切。
+- 澄清“运镜不是分镜”；只在场景/空间/时间/机位/视点主体变化时新增分镜。
+- 模型不支持多镜时先说明并让用户选择，不静默改成逐镜生成。
+- 新增 `scripts/check_segments.py`、`templates/生成大段卡.md`、`templates/分段总表.md`、`tests/smoke_segments.md`；更新 SKILL、格式、生成方案、检查清单、音色/故事板文档。
 
 ## v1.7 变化
 
