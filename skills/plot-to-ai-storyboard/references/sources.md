@@ -1,4 +1,4 @@
-# 方法来源（v2.0）
+# 方法来源（v2.1）
 
 本技能的镜头设计与提示词规则，参考了通过 `find-skills` 找到并核验的公开 Agent Skills、官方视频模型提示词指南和用户案例。下面的项目只作为方法论对照；本技能没有安装它们，也没有把它们的全文或代码直接复制进来。规则已改写并合并进本技能自己的流程。
 
@@ -46,6 +46,14 @@
 - 本技能把它整理成“仅首尾帧模型”的可选 workaround，不声称是 Kling 官方故事板功能；48 镜是极限压测，实测作者也说“少一些分镜更好”。
 
 
+
+## v2.1 台词/内心/口型与音色试听资料（2026-12-30）
+
+- [Script Magazine — Off Screen and Voice Over](https://scriptmag.com/features/ask-dr-format-off-screen-voice-over-everything-you-want-to-know)：O.S.（同场画外，角色在场景里但不在镜头中）与 V.O.（叙述/内心等不在场景声音层）的区别；能否被同场人物听到是关键。
+- [director-3d-for-agent — Video Prompt Anatomy, Lip-Sync & Sound Design](https://github.com/0xAstroAlpha/director-3d-for-agent/blob/main/guides/05_prompt_anatomy_and_audio.md)：台词嵌进时间/动作、口型锁；画外音/内心独白要显式写进声音声明，否则模型会漏；无台词时锁闭唇；用可见微动作写情绪，避免堆形容词。
+- [short-drama-video-prompts 的 performance-action-timing](https://github.com/zenstory-ai/drama-skills)：VO/OS 发声窗口、气口、台词装不下时的处理、声音与口型分流；本技能吸收其“台词必须有发声窗口”的检查。
+- 用户反馈（2026-12-30）：用户直接把视频提示词交给视频模型，模型不懂音色库 ID/音频文件；音色音频只供用户在音频库中试听“是否符合”，以及后期 TTS/配音参考。
+
 ## v2.0 大段/镜头分层资料（2026-12-30）
 
 - 用户提供的 13 秒课程片段（AI漫剧制作全流程：有分镜和无分镜的区别）：明确“镜头的运动叫运镜，镜头场景的切换叫分镜”。这支持把镜头内运镜与大段内的切镜分开，不把运镜当新分镜。
@@ -87,6 +95,15 @@
 - 新增 `tests/smoke_variable_duration.md`；新增 `templates/可变时长镜头卡.md`；旧模板和特效模板标注为可选预设。
 - 从“每个 4 秒一个动作”改为“动作占够时间”；多镜头只作为模型能力匹配的选项，不是默认。
 
+
+
+## v2.1 变化
+
+- 新增 `references/dialogue-performance.md`、`templates/台词与表演表.md`：先分类台词/画外同场/内心独白/旁白/电话/群声/无台词，再写目标—障碍—策略—潜台词和可听可见表演。
+- 大段卡和视频提示词不再写 `大段音色`、`音色：`、voice_id、音频路径或参考音频；只写台词文本、类型、说话人/听者、口型、情绪/表演。
+- `_人物音色分配.txt` 改为用户试听/后期参考，增加试听句、段内覆盖记录，明确不是视频模型输入。
+- 检查器 `check_segments.py` 取消 `--require-voices`，改为检查：每段一条 `【台词与表演】`、无音色 ID/路径、时间轨等。
+- 更新 `SKILL.md`、`voice-casting.md`、`storyboard-format.md`、`checklist.md`、`prompt-contract.md`、`timing-and-rhythm.md`、`storyboard-sheet.md`、`fable-allegory.md` 与相关模板。
 
 ## v2.0 变化
 

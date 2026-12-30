@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""检查 v2 的“生成大段 → 段内分镜 → 每段一条多镜提示词”格式。
+"""检查 v2.1 的“生成大段 → 段内分镜 → 台词与表演 → 每段一条多镜提示词”。
 
-只做结构和基础对账；切镜理由、运镜/分镜是否合理、模型是否支持多镜仍需人工判断。
+只做结构和基础对账：音色 ID/音频路径不得进入视频提示词；台词归属、内心/旁白
+口型、切镜理由、运镜/分镜是否合理和模型是否支持多镜仍需人工判断。
 """
 from __future__ import annotations
 
 import argparse
-import csv
 import re
 import sys
 from pathlib import Path
@@ -16,6 +16,13 @@ SEGMENT_RE = re.compile(
 )
 TIME_RE = re.compile(r"(\d+(?:\.\d+)?)\s*[-–—]\s*(\d+(?:\.\d+)?)\s*秒")
 PROMPT_RANGE_RE = re.compile(r"\[\s*(\d+(?:\.\d+)?)\s*[-–—]\s*(\d+(?:\.\d+)?)\s*秒\s*\]")
+# 视频模型看不懂的音频/音色标识：ID、文件扩展名、库名、参考音频参数。
+AUDIO_REF_RE = re.compile(
+    r"(?<![A-Za-z0-9])[KU]\d{3}(?![A-Za-z0-9])"
+    r"|\.(?:wav|mp3|m4a|ogg|flac|aac)\b"
+    r"|voice-index|voice-library|参考音频|音色音频|音色库|【声音与音色】|音色：",
+    re.IGNORECASE,
+)
 
 
 def segments(text: str) -> list[tuple[str, str, float]]:
@@ -30,13 +37,6 @@ def segments(text: str) -> list[tuple[str, str, float]]:
         end = starts[n + 1][0] if n + 1 < len(starts) else len(lines)
         result.append((sid, "\n".join(lines[start:end]), duration))
     return result
-
-
-def line_value(block: str, label: str) -> str:
-    for line in block.splitlines():
-        if line.strip().startswith(label):
-            return line.split("：", 1)[1].strip() if "：" in line else ""
-    return ""
 
 
 def table_rows(block: str) -> list[list[str]]:
@@ -72,36 +72,19 @@ def prompt_text(block: str) -> str:
     return "\n".join(out).strip()
 
 
-def load_voice_ids(path: Path) -> set[str]:
-    with path.open(encoding="utf-8-sig", newline="") as f:
-        return {r.get("voice_id", "").strip() for r in csv.DictReader(f) if r.get("voice_id")}
-
-
-def voice_speakers(block: str) -> set[str]:
-    speakers = set(re.findall(r"台词（([^）]+)）", block))
-    if "旁白（画外）" in block:
-        speakers.add("旁白")
-    if "群声（画外）" in block:
-        speakers.add("群声")
-    for name in re.findall(r"画外音（([^）]+?)(?:内心)?）", block):
-        speakers.add(name.strip())
-    return speakers
-
-
-def check_file(path: Path, require_voices: bool, voice_index: Path | None) -> tuple[list[str], list[str]]:
+def check_file(path: Path) -> tuple[list[str], list[str]]:
     text = path.read_text(encoding="utf-8")
     errors: list[str] = []
     warnings: list[str] = []
     segments_ = segments(text)
     if not segments_:
         return ["没有找到“生成大段 X（约N秒）”标题。"], []
-    ids = load_voice_ids(voice_index) if voice_index else None
 
     for sid, block, duration in segments_:
         title = f"生成大段 {sid}"
         if duration <= 0:
             errors.append(f"{title}：时长必须为正数。")
-        for label in ("大段剧情任务：", "场次/地点", "段内分镜：", "大段音色：", "大段首帧锁定：", "大段尾帧锁定："):
+        for label in ("大段剧情任务：", "场次/地点", "段内分镜：", "大段首帧锁定：", "大段尾帧锁定："):
             if label not in block:
                 errors.append(f"{title}：缺少字段“{label}”。")
         prompt_count = sum(1 for l in block.splitlines() if l.strip().startswith("视频提示词"))
@@ -113,21 +96,38 @@ def check_file(path: Path, require_voices: bool, voice_index: Path | None) -> tu
         if not prompt:
             errors.append(f"{title}：视频提示词为空或没有唯一定位。")
         else:
-            for label in ("【全局】", "【本段开头】", "【本段结束】", "【声音与音色】"):
-                if label not in block:
-                    errors.append(f"{title}：提示词缺少自足区块“{label}”。")
-            # 段首/段尾内容必须在视频提示词里，而不是只写在策划字段里。
-            for label in ("本段开头", "本段结束"):
+            for label in ("【全局】", "【本段开头】", "【本段结束】", "【台词与表演】"):
                 if label not in prompt:
-                    warnings.append(f"{title}：视频提示词没有复述“{label}”；确认不是只写在策划表里。")
+                    errors.append(f"{title}：视频提示词缺少自足区块“{label}”。")
+            if "音色" in prompt:
+                warnings.append(f"{title}：视频提示词出现“音色”。确认它只是表演描述，而不是音色 ID/文件/选声线；直接交给视频模型时应只留台词与情绪。")
+
+        # 音色 ID/路径/参考音频不得进入视频提示词；大段卡/分镜表也不应携带音色 ID。
+        prompt_refs = sorted(set(AUDIO_REF_RE.findall(prompt or "")))
+        if prompt_refs:
+            errors.append(
+                f"{title}：视频提示词含音频/音色标识 {prompt_refs}；视频模型看不懂，"
+                "应删除，音色放 `_人物音色分配.txt` 供用户试听。"
+            )
+        block_refs = sorted(set(AUDIO_REF_RE.findall(block)))
+        if block_refs:
+            errors.append(f"{title}：大段卡含音频/音色标识 {block_refs}；分镜文件不应出现音色 ID/音频路径。")
+
         ranges = [(float(a), float(b)) for a, b in PROMPT_RANGE_RE.findall(prompt)]
         for a, b in ranges:
             if a >= b:
                 errors.append(f"{title}：时间范围 {a:g}-{b:g} 无效。")
             if b > duration + 0.6:
                 errors.append(f"{title}：时间范围 {a:g}-{b:g} 超出段长约 {duration:g} 秒。")
-        if any(ranges[i][0] < ranges[i - 1][0] for i in range(1, len(ranges))):
-            errors.append(f"{title}：段内时间范围不是递增的。")
+        # 画面轨和台词轨各自都有时间轴，分别检查递增；不能把两条轨的时间混成一条。
+        dialogue_at = prompt.find("【台词与表演】")
+        tracks = [("画面轨", prompt[:dialogue_at] if dialogue_at >= 0 else prompt)]
+        if dialogue_at >= 0:
+            tracks.append(("台词轨", prompt[dialogue_at:]))
+        for track_name, section in tracks:
+            track_ranges = [(float(a), float(b)) for a, b in PROMPT_RANGE_RE.findall(section)]
+            if any(track_ranges[i][0] < track_ranges[i - 1][0] for i in range(1, len(track_ranges))):
+                errors.append(f"{title}：{track_name}时间范围不是递增的。")
 
         # 内部切镜表：有时间列的行要能看出覆盖；无内部切镜时允许一行都没有。
         rows = table_rows(block)
@@ -148,21 +148,6 @@ def check_file(path: Path, require_voices: bool, voice_index: Path | None) -> tu
                 if abs(total - duration) > 1.0:
                     warnings.append(f"{title}：段内分镜总时长 {total:g} 秒与标题约 {duration:g} 秒相差较大；确认是否漏镜或凑时长。")
 
-        if require_voices:
-            voice_line = line_value(block, "大段音色：")
-            if not voice_line:
-                errors.append(f"{title}：缺少“大段音色：”。")
-            for speaker in sorted(voice_speakers(block)):
-                if speaker != "无" and f"{speaker}=" not in voice_line:
-                    errors.append(f"{title}：说话单位“{speaker}”没有在大段音色中出现。")
-            if "无（本段无对白）" in voice_line or "无对白" in voice_line:
-                if voice_speakers(block):
-                    errors.append(f"{title}：写了无对白，但提示词里有台词/旁白/群声。")
-        if ids is not None:
-            for vid in re.findall(r"[A-Za-z]+[A-Za-z0-9_-]*\d{3}", block):
-                if vid.startswith(("K", "U")) and vid not in ids:
-                    errors.append(f"{title}：音色 ID “{vid}”不在音色索引中。")
-
     if text.count('"') > 0:
         errors.append(f"文件含英文双引号 {text.count(chr(34))} 处；中文台词应使用中文引号。")
     if any("背景音乐" not in l for l in text.splitlines() if "音乐" in l):
@@ -173,13 +158,11 @@ def check_file(path: Path, require_voices: bool, voice_index: Path | None) -> tu
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("file", type=Path)
-    ap.add_argument("--require-voices", action="store_true", help="要求“大段音色：”并覆盖本段说话单位")
-    ap.add_argument("--voice-index", type=Path, help="校验音色 ID 的 voice-index.csv")
     args = ap.parse_args()
     if not args.file.is_file():
         print(f"找不到文件：{args.file}", file=sys.stderr)
         return 2
-    errors, warnings = check_file(args.file, args.require_voices, args.voice_index)
+    errors, warnings = check_file(args.file)
     for w in warnings:
         print("提示：" + w)
     for e in errors:
@@ -187,7 +170,7 @@ def main() -> int:
     if errors:
         print(f"检查未通过：{len(errors)} 个错误。")
         return 1
-    print("结构检查通过。大段/分镜是否合理、模型是否支持多镜仍需人工判断。")
+    print("结构检查通过。台词归属/口型、大段/分镜是否合理、模型是否支持多镜仍需人工判断。")
     return 0
 
 

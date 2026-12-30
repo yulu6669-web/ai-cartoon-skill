@@ -1,5 +1,16 @@
 # Changelog
 
+## v2.1.0 — 2026-12-30
+
+升级来源：用户明确视频模型看不懂音色库 ID/音频文件，音色音频只供用户在音频库试听、判断是否符合，以及后期参考；视频提示词应只写台词和说话表演。
+
+- 新增 `references/dialogue-performance.md`、`templates/台词与表演表.md`：先分画内台词/画外同场（O.S.）/画外音（内心）/旁白/电话/群声/无台词，再写说话人、听者、口型、目标—障碍—策略—潜台词、可听可见表演。
+- `_人物音色分配.txt` 改为用户试听/后期参考，增加试听句和段内覆盖；音色 ID/路径/库名不再进入 `_分镜脚本` 或视频提示词。
+- 视频提示词新增/改为 `【台词与表演】`：只写台词原文、类型、对谁说、谁动口/谁闭嘴、情绪/潜台词/发声表演；不写音色 ID、文件路径、音频参考。
+- `check_segments.py` 删除 `--require-voices`，改为要求 `【台词与表演】`，并检查视频提示词/大段卡中无音色 ID/音频路径。
+- 更新 `SKILL.md`、`voice-casting.md`、`storyboard-format.md`、`ai-generation.md`、`checklist.md`、`prompt-contract.md`、`timing-and-rhythm.md`、`storyboard-sheet.md`、`fable-allegory.md` 和相关模板。
+- 参考 Script Magazine 的 O.S./V.O. 区分、director-3d 的 lip-sync/sound 指南、短剧视频提示词 skill 的 VO/OS 发声窗口规则。
+
 ## v2.0.0 — 2026-12-30
 
 升级来源：用户指出旧流程把整篇剧本先拆成小镜再按时间打包，导致人物表现被切成大量微生成任务；并给出课程片段强调“运镜≠分镜”。
