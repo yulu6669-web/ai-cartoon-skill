@@ -1,5 +1,20 @@
 # Changelog
 
+## v1.6.0 — 2026-12-30
+
+升级来源：用户要求技能根据剧情、人物性格等为每个角色确认音色，先锁定人物整体声音，再允许具体视频提示词按环境切换音色音频。
+
+- 新增 `references/voice-casting.md`：人物整体基础音色、状态备选、环境音频效果与镜头音色覆盖规则；明确音色文件是声线参考，不是成品对白。
+- 新增 `references/voice-library/`：配置和 397 个声线索引（Kokoro 103 + 用户 294），含许可、语言、性别、年龄、标签、相对路径。
+- 音色库索引支持 K/U 音色 ID；新增 `scripts/build_voice_index.py` 重建索引、`scripts/voice_search.py` 按性别/年龄/标签检索。
+- 分镜格式增加 `音色：` 字段和 `【声音与音色】`；每镜必须写当前说话单位的音色，默认基础，覆盖必须写触发、环境和原基础。
+- 环境（电话/无线电/水下/广播/回声）默认加音频效果，不换基础音色文件；环境变体或状态备选只能使用音色卡预先列出的编号，不在同句中间换音色。
+- 新增 `templates/人物音色卡.md`，并更新可变时长/15秒/3秒/寓言镜头卡模板。
+- `check_storyboard.py` 新增 `--require-voices` 和 `--voice-index`：检查音色字段、说话单位覆盖和音色 ID 是否存在。默认行为兼容旧稿。
+- 更新 `SKILL.md`、`storyboard-format.md`、`prompt-contract.md`、`ai-generation.md`、`checklist.md`、`fable-allegory.md`、`entity-extraction.md`。
+- 新增 `tests/smoke_voice_casting.md` 和 `tests/voice_plan_smoke.md`。
+- 当前配置 `usage_policy=owner_all`；公开/商业发布优先改用 Kokoro 的 Apache-2.0 段，用户提供音色需自行确认授权。
+
 ## v1.5.0 — 2026-12-30
 
 升级来源：用户指出每个 15 秒镜头固定 4+4+4+3 会产生过多转场；核对 Sora 2、Veo 3.1、Kling 4.0、Seedance 2.5 官方时长说明后确认，模型没有要求镜内等分。

@@ -4,7 +4,7 @@
 
 ## skills/plot-to-ai-storyboard
 
-当前版本 **v1.5.0**。历史版本见 [CHANGELOG.md](CHANGELOG.md)，可用 Git tag `v1.0.0`、`v1.1.0`、`v1.2.0`、`v1.3.0`、`v1.4.0`、`v1.5.0` 回退。
+当前版本 **v1.6.0**。历史版本见 [CHANGELOG.md](CHANGELOG.md)，可用 Git tag `v1.0.0`、`v1.1.0`、`v1.2.0`、`v1.3.0`、`v1.4.0`、`v1.5.0`、`v1.6.0` 回退。
 
 把剧情或剧本转成可直接做 AI 画面的生产稿：
 
@@ -16,6 +16,7 @@
 - 支持可选的 3–4 秒特效/动作短片模式：30 秒案例反推、全局锁、特效主体优先、关键动作可见性、模型参数分离和精确切点后剪。
 - 支持寓言/旁白模式：长旁白、群声、族群卡、建筑时代演进、共享地图、三个并列结尾、道德收束与叙事优先资产档。
 - 视频提示词自足化：轴线、机位侧、人物站位/朝向/视线、道具状态、上一镜尾帧、特效方向、光线、声音都写进 prompt；角色表/轴线表只是策划，不能替代模型输入。
+- 人物音色层：按剧情/性格/年龄/关系从 397 声线索引选整体基础音色；每个分镜写 `音色：`，按状态/环境有限覆盖；电话/水下/广播等默认加音频效果而不换音色文件。
 - 适配图生视频/文生视频：角色与场景参考图、首尾帧、按模型单次上限拆生成段、合并顺序；不固定 4 秒一段。
 
 主说明见 [skills/plot-to-ai-storyboard/SKILL.md](skills/plot-to-ai-storyboard/SKILL.md)。
@@ -29,6 +30,8 @@ v1.3 的寓言/旁白规则见 [skills/plot-to-ai-storyboard/references/fable-al
 v1.4 的提示词自足契约见 [skills/plot-to-ai-storyboard/references/prompt-contract.md](skills/plot-to-ai-storyboard/references/prompt-contract.md)。
 
 v1.5 的时长与节奏规则见 [skills/plot-to-ai-storyboard/references/timing-and-rhythm.md](skills/plot-to-ai-storyboard/references/timing-and-rhythm.md)：视频模型只规定单次时长档位，不要求 15 秒四等分。
+
+v1.6 的音色锁定、镜头覆盖和音色库规则见 [references/voice-casting.md](skills/plot-to-ai-storyboard/references/voice-casting.md) 与 [references/voice-library/](skills/plot-to-ai-storyboard/references/voice-library/)。
 
 ### 安装
 
@@ -46,5 +49,6 @@ $DSH_HOME/skills/plot-to-ai-storyboard/
 用 plot-to-ai-storyboard 处理下面这段剧情。
 画幅 16:9；先按内容定镜头长度和镜数，不强制 15 秒或 4+4+4+3；默认一镜一个连续生成段。
 先提取人物、场景、道具的可生图设定，再出分镜和站位衔接方案。
+为每个说话角色/旁白/群声选整体基础音色并输出音色分配表；分镜用音色字段写基础/覆盖。
 最后给出无穿帮的完整视频提示词。
 ```

@@ -7,6 +7,7 @@
 from __future__ import annotations
 
 import argparse
+import csv
 import re
 import sys
 from pathlib import Path
@@ -69,6 +70,44 @@ def video_prompt_text(block: str) -> str:
     return "\n".join(result).strip()
 
 
+def voice_map(block: str) -> dict[str, str]:
+    """Parse `音色：角色=K005（基础）；旁白=K006（基础）`.
+
+    Returns {} for an explicit `音色：无（本镜无对白）`.
+    """
+    line = next((l for l in block.splitlines() if l.strip().startswith("音色：")), "")
+    if not line:
+        return {}
+    raw = line.split("：", 1)[1].strip()
+    if raw.startswith("无"):
+        return {}
+    result: dict[str, str] = {}
+    for piece in re.split(r"[；;]", raw):
+        piece = piece.strip()
+        if not piece:
+            continue
+        match = re.match(r"^([^=＝]+?)\s*[=＝]\s*([A-Za-z0-9_-]+)", piece)
+        if match:
+            result[match.group(1).strip()] = match.group(2)
+    return result
+
+
+def voice_speakers(block: str) -> set[str]:
+    speakers = set(re.findall(r"台词（([^）]+)）", block))
+    if "旁白（画外）" in block:
+        speakers.add("旁白")
+    if "群声（画外）" in block:
+        speakers.add("群声")
+    for name in re.findall(r"画外音（([^）]+?)(?:内心)?）", block):
+        speakers.add(name.strip())
+    return speakers
+
+
+def load_voice_ids(path: Path) -> set[str]:
+    with path.open(encoding="utf-8-sig", newline="") as f:
+        return {row.get("voice_id", "").strip() for row in csv.DictReader(f) if row.get("voice_id")}
+
+
 def check_self_contained(title: str, prompt: str, errors: list[str]) -> None:
     checks = [
         (r"画左|画右|画面左|画面右|左半|右半|居中|中央|前景|背景|空镜|无人物", "缺少画面位置（画左/画右/前中后景/空镜）"),
@@ -86,10 +125,18 @@ def check_self_contained(title: str, prompt: str, errors: list[str]) -> None:
             errors.append(f"{title}：视频提示词自足检查失败：{message}。")
 
 
-def check(path: Path, require_frames: bool, require_purpose: bool, require_self_contained: bool) -> tuple[list[str], list[str]]:
+def check(
+    path: Path,
+    require_frames: bool,
+    require_purpose: bool,
+    require_self_contained: bool,
+    require_voices: bool,
+    voice_index: Path | None,
+) -> tuple[list[str], list[str]]:
     text = path.read_text(encoding="utf-8")
     errors: list[str] = []
     warnings: list[str] = []
+    voice_ids = load_voice_ids(voice_index) if voice_index else None
     shots = shot_blocks(text)
     if not shots:
         return ["没有找到“分镜头X（N秒）”这样的标题。"], []
@@ -128,6 +175,23 @@ def check(path: Path, require_frames: bool, require_purpose: bool, require_self_
                 warnings.append(f"{title}：没有“镜头目的：”，建议补一句。")
         if require_self_contained:
             check_self_contained(title, prompt, errors)
+        if require_voices:
+            voice_line = next((l for l in block.splitlines() if l.strip().startswith("音色：")), "")
+            if not voice_line:
+                errors.append(f"{title}：缺少“音色：”字段。")
+            else:
+                vmap = voice_map(block)
+                speakers = voice_speakers(block)
+                if speakers and not vmap:
+                    errors.append(f"{title}：有说话单位但“音色：”没有分配音色。")
+                for speaker in sorted(speakers):
+                    if speaker not in vmap:
+                        errors.append(f"{title}：说话单位“{speaker}”缺少音色分配。")
+        # Validate IDs even when the caller only supplies the index.
+        if voice_ids is not None:
+            for speaker, vid in voice_map(block).items():
+                if vid not in voice_ids:
+                    errors.append(f"{title}：音色“{speaker}={vid}”不在音色索引中。")
 
     if text.count('"') > 0:
         errors.append(f"文件含英文双引号 {text.count(chr(34))} 处；中文台词应使用中文引号。")
@@ -155,11 +219,20 @@ def main() -> int:
     parser.add_argument("--require-frames", action="store_true", help="要求每镜含“首帧”和“尾帧”")
     parser.add_argument("--require-purpose", action="store_true", help="要求每镜含“镜头目的：”")
     parser.add_argument("--require-self-contained", action="store_true", help="要求每镜的视频提示词自身包含位置、镜头、衔接、结束、声音和光线")
+    parser.add_argument("--require-voices", action="store_true", help="要求每镜含“音色：”，覆盖当前说话单位；旁白/群声也检查")
+    parser.add_argument("--voice-index", type=Path, help="校验音色 ID 的 voice-index.csv")
     args = parser.parse_args()
     if not args.file.is_file():
         print(f"找不到文件：{args.file}", file=sys.stderr)
         return 2
-    errors, warnings = check(args.file, args.require_frames, args.require_purpose, args.require_self_contained)
+    errors, warnings = check(
+        args.file,
+        args.require_frames,
+        args.require_purpose,
+        args.require_self_contained,
+        args.require_voices,
+        args.voice_index,
+    )
     for w in warnings:
         print("提示：" + w)
     for e in errors:

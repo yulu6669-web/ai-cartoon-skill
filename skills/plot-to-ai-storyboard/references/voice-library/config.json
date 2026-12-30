@@ -1,0 +1,10 @@
+{
+  "name": "kokoro-voice-library",
+  "root": "/sdcard/Download/QuarkDownloads/CloudDrive/kokoro-voice-library",
+  "index": "voice-index.csv",
+  "usage_policy": "owner_all",
+  "public_safe_sections": [
+    "kokoro"
+  ],
+  "note": "owner_all 使用本机音色库全部 397 个；对公众/商业发布时优先使用 kokoro 段并确认用户授权。root 是音色库目录，不是技能目录。"
+}

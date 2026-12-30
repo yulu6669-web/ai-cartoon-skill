@@ -1,0 +1,398 @@
+voice_id,source_id,section,path,label,library_category,language,gender,age_hint,tone_tags,role_tags,license,format,duration_s
+K001,af_maple,kokoro,wav/af_maple.wav,美式英语女声（Maple；合成数据）,Kokoro,en-us,Female,,,,Apache-2.0 (Kokoro-82M-v1.1-zh),wav,4.58
+K002,af_sol,kokoro,wav/af_sol.wav,美式英语女声（Sol；合成数据）,Kokoro,en-us,Female,,,,Apache-2.0 (Kokoro-82M-v1.1-zh),wav,5.0
+K003,bf_vale,kokoro,wav/bf_vale.wav,年长英式英语女声（Vale；合成数据）,Kokoro,en-gb,Female,老年,,,Apache-2.0 (Kokoro-82M-v1.1-zh),wav,5.17
+K004,zf_001,kokoro,wav/zf_001.wav,明亮/年轻候选：少女、孩子、活泼角色,Kokoro,zh,Female,孩童;少年,活泼;明亮,年龄,Apache-2.0 (Kokoro-82M-v1.1-zh),wav,5.72
+K005,zf_002,kokoro,wav/zf_002.wav,中音候选：青年、温和旁白、普通角色,Kokoro,zh,Female,青年,温柔;播音,旁白;年龄,Apache-2.0 (Kokoro-82M-v1.1-zh),wav,6.38
+K006,zf_003,kokoro,wav/zf_003.wav,中音候选：青年、温和旁白、普通角色,Kokoro,zh,Female,青年,温柔;播音,旁白;年龄,Apache-2.0 (Kokoro-82M-v1.1-zh),wav,6.58
+K007,zf_004,kokoro,wav/zf_004.wav,中音候选：青年、温和旁白、普通角色,Kokoro,zh,Female,青年,温柔;播音,旁白;年龄,Apache-2.0 (Kokoro-82M-v1.1-zh),wav,6.3
+K008,zf_005,kokoro,wav/zf_005.wav,中音候选：青年、温和旁白、普通角色,Kokoro,zh,Female,青年,温柔;播音,旁白;年龄,Apache-2.0 (Kokoro-82M-v1.1-zh),wav,6.3
+K009,zf_006,kokoro,wav/zf_006.wav,成熟/低音候选：御姐、年长旁白、强势角色,Kokoro,zh,Female,老年;成年,强势;低沉;御姐;播音,旁白,Apache-2.0 (Kokoro-82M-v1.1-zh),wav,6.47
+K010,zf_007,kokoro,wav/zf_007.wav,成熟/低音候选：御姐、年长旁白、强势角色,Kokoro,zh,Female,老年;成年,强势;低沉;御姐;播音,旁白,Apache-2.0 (Kokoro-82M-v1.1-zh),wav,6.25
+K011,zf_008,kokoro,wav/zf_008.wav,成熟/低音候选：御姐、年长旁白、强势角色,Kokoro,zh,Female,老年;成年,强势;低沉;御姐;播音,旁白,Apache-2.0 (Kokoro-82M-v1.1-zh),wav,6.58
+K012,zf_017,kokoro,wav/zf_017.wav,明亮/年轻候选：少女、孩子、活泼角色,Kokoro,zh,Female,孩童;少年,活泼;明亮,年龄,Apache-2.0 (Kokoro-82M-v1.1-zh),wav,6.17
+K013,zf_018,kokoro,wav/zf_018.wav,中音候选：青年、温和旁白、普通角色,Kokoro,zh,Female,青年,温柔;播音,旁白;年龄,Apache-2.0 (Kokoro-82M-v1.1-zh),wav,6.97
+K014,zf_019,kokoro,wav/zf_019.wav,成熟/低音候选：御姐、年长旁白、强势角色,Kokoro,zh,Female,老年;成年,强势;低沉;御姐;播音,旁白,Apache-2.0 (Kokoro-82M-v1.1-zh),wav,6.85
+K015,zf_021,kokoro,wav/zf_021.wav,中音候选：青年、温和旁白、普通角色,Kokoro,zh,Female,青年,温柔;播音,旁白;年龄,Apache-2.0 (Kokoro-82M-v1.1-zh),wav,5.6
+K016,zf_022,kokoro,wav/zf_022.wav,成熟/低音候选：御姐、年长旁白、强势角色,Kokoro,zh,Female,老年;成年,强势;低沉;御姐;播音,旁白,Apache-2.0 (Kokoro-82M-v1.1-zh),wav,6.9
+K017,zf_023,kokoro,wav/zf_023.wav,成熟/低音候选：御姐、年长旁白、强势角色,Kokoro,zh,Female,老年;成年,强势;低沉;御姐;播音,旁白,Apache-2.0 (Kokoro-82M-v1.1-zh),wav,6.12
+K018,zf_024,kokoro,wav/zf_024.wav,中音候选：青年、温和旁白、普通角色,Kokoro,zh,Female,青年,温柔;播音,旁白;年龄,Apache-2.0 (Kokoro-82M-v1.1-zh),wav,6.7
+K019,zf_026,kokoro,wav/zf_026.wav,中音候选：青年、温和旁白、普通角色,Kokoro,zh,Female,青年,温柔;播音,旁白;年龄,Apache-2.0 (Kokoro-82M-v1.1-zh),wav,6.15
+K020,zf_027,kokoro,wav/zf_027.wav,成熟/低音候选：御姐、年长旁白、强势角色,Kokoro,zh,Female,老年;成年,强势;低沉;御姐;播音,旁白,Apache-2.0 (Kokoro-82M-v1.1-zh),wav,5.92
+K021,zf_028,kokoro,wav/zf_028.wav,中音候选：青年、温和旁白、普通角色,Kokoro,zh,Female,青年,温柔;播音,旁白;年龄,Apache-2.0 (Kokoro-82M-v1.1-zh),wav,6.15
+K022,zf_032,kokoro,wav/zf_032.wav,成熟/低音候选：御姐、年长旁白、强势角色,Kokoro,zh,Female,老年;成年,强势;低沉;御姐;播音,旁白,Apache-2.0 (Kokoro-82M-v1.1-zh),wav,6.33
+K023,zf_036,kokoro,wav/zf_036.wav,成熟/低音候选：御姐、年长旁白、强势角色,Kokoro,zh,Female,老年;成年,强势;低沉;御姐;播音,旁白,Apache-2.0 (Kokoro-82M-v1.1-zh),wav,5.9
+K024,zf_038,kokoro,wav/zf_038.wav,明亮/年轻候选：少女、孩子、活泼角色,Kokoro,zh,Female,孩童;少年,活泼;明亮,年龄,Apache-2.0 (Kokoro-82M-v1.1-zh),wav,6.62
+K025,zf_039,kokoro,wav/zf_039.wav,中音候选：青年、温和旁白、普通角色,Kokoro,zh,Female,青年,温柔;播音,旁白;年龄,Apache-2.0 (Kokoro-82M-v1.1-zh),wav,6.58
+K026,zf_040,kokoro,wav/zf_040.wav,成熟/低音候选：御姐、年长旁白、强势角色,Kokoro,zh,Female,老年;成年,强势;低沉;御姐;播音,旁白,Apache-2.0 (Kokoro-82M-v1.1-zh),wav,6.53
+K027,zf_042,kokoro,wav/zf_042.wav,明亮/年轻候选：少女、孩子、活泼角色,Kokoro,zh,Female,孩童;少年,活泼;明亮,年龄,Apache-2.0 (Kokoro-82M-v1.1-zh),wav,6.72
+K028,zf_043,kokoro,wav/zf_043.wav,明亮/年轻候选：少女、孩子、活泼角色,Kokoro,zh,Female,孩童;少年,活泼;明亮,年龄,Apache-2.0 (Kokoro-82M-v1.1-zh),wav,6.35
+K029,zf_044,kokoro,wav/zf_044.wav,中音候选：青年、温和旁白、普通角色,Kokoro,zh,Female,青年,温柔;播音,旁白;年龄,Apache-2.0 (Kokoro-82M-v1.1-zh),wav,6.0
+K030,zf_046,kokoro,wav/zf_046.wav,成熟/低音候选：御姐、年长旁白、强势角色,Kokoro,zh,Female,老年;成年,强势;低沉;御姐;播音,旁白,Apache-2.0 (Kokoro-82M-v1.1-zh),wav,6.8
+K031,zf_047,kokoro,wav/zf_047.wav,中音候选：青年、温和旁白、普通角色,Kokoro,zh,Female,青年,温柔;播音,旁白;年龄,Apache-2.0 (Kokoro-82M-v1.1-zh),wav,6.17
+K032,zf_048,kokoro,wav/zf_048.wav,中音候选：青年、温和旁白、普通角色,Kokoro,zh,Female,青年,温柔;播音,旁白;年龄,Apache-2.0 (Kokoro-82M-v1.1-zh),wav,7.67
+K033,zf_049,kokoro,wav/zf_049.wav,成熟/低音候选：御姐、年长旁白、强势角色,Kokoro,zh,Female,老年;成年,强势;低沉;御姐;播音,旁白,Apache-2.0 (Kokoro-82M-v1.1-zh),wav,6.85
+K034,zf_051,kokoro,wav/zf_051.wav,成熟/低音候选：御姐、年长旁白、强势角色,Kokoro,zh,Female,老年;成年,强势;低沉;御姐;播音,旁白,Apache-2.0 (Kokoro-82M-v1.1-zh),wav,7.0
+K035,zf_059,kokoro,wav/zf_059.wav,中音候选：青年、温和旁白、普通角色,Kokoro,zh,Female,青年,温柔;播音,旁白;年龄,Apache-2.0 (Kokoro-82M-v1.1-zh),wav,6.17
+K036,zf_060,kokoro,wav/zf_060.wav,明亮/年轻候选：少女、孩子、活泼角色,Kokoro,zh,Female,孩童;少年,活泼;明亮,年龄,Apache-2.0 (Kokoro-82M-v1.1-zh),wav,6.65
+K037,zf_067,kokoro,wav/zf_067.wav,明亮/年轻候选：少女、孩子、活泼角色,Kokoro,zh,Female,孩童;少年,活泼;明亮,年龄,Apache-2.0 (Kokoro-82M-v1.1-zh),wav,6.35
+K038,zf_070,kokoro,wav/zf_070.wav,中音候选：青年、温和旁白、普通角色,Kokoro,zh,Female,青年,温柔;播音,旁白;年龄,Apache-2.0 (Kokoro-82M-v1.1-zh),wav,6.47
+K039,zf_071,kokoro,wav/zf_071.wav,成熟/低音候选：御姐、年长旁白、强势角色,Kokoro,zh,Female,老年;成年,强势;低沉;御姐;播音,旁白,Apache-2.0 (Kokoro-82M-v1.1-zh),wav,6.5
+K040,zf_072,kokoro,wav/zf_072.wav,明亮/年轻候选：少女、孩子、活泼角色,Kokoro,zh,Female,孩童;少年,活泼;明亮,年龄,Apache-2.0 (Kokoro-82M-v1.1-zh),wav,6.15
+K041,zf_073,kokoro,wav/zf_073.wav,明亮/年轻候选：少女、孩子、活泼角色,Kokoro,zh,Female,孩童;少年,活泼;明亮,年龄,Apache-2.0 (Kokoro-82M-v1.1-zh),wav,6.35
+K042,zf_074,kokoro,wav/zf_074.wav,明亮/年轻候选：少女、孩子、活泼角色,Kokoro,zh,Female,孩童;少年,活泼;明亮,年龄,Apache-2.0 (Kokoro-82M-v1.1-zh),wav,6.22
+K043,zf_075,kokoro,wav/zf_075.wav,明亮/年轻候选：少女、孩子、活泼角色,Kokoro,zh,Female,孩童;少年,活泼;明亮,年龄,Apache-2.0 (Kokoro-82M-v1.1-zh),wav,6.97
+K044,zf_076,kokoro,wav/zf_076.wav,明亮/年轻候选：少女、孩子、活泼角色,Kokoro,zh,Female,孩童;少年,活泼;明亮,年龄,Apache-2.0 (Kokoro-82M-v1.1-zh),wav,6.33
+K045,zf_077,kokoro,wav/zf_077.wav,明亮/年轻候选：少女、孩子、活泼角色,Kokoro,zh,Female,孩童;少年,活泼;明亮,年龄,Apache-2.0 (Kokoro-82M-v1.1-zh),wav,5.95
+K046,zf_078,kokoro,wav/zf_078.wav,成熟/低音候选：御姐、年长旁白、强势角色,Kokoro,zh,Female,老年;成年,强势;低沉;御姐;播音,旁白,Apache-2.0 (Kokoro-82M-v1.1-zh),wav,6.67
+K047,zf_079,kokoro,wav/zf_079.wav,成熟/低音候选：御姐、年长旁白、强势角色,Kokoro,zh,Female,老年;成年,强势;低沉;御姐;播音,旁白,Apache-2.0 (Kokoro-82M-v1.1-zh),wav,6.8
+K048,zf_083,kokoro,wav/zf_083.wav,中音候选：青年、温和旁白、普通角色,Kokoro,zh,Female,青年,温柔;播音,旁白;年龄,Apache-2.0 (Kokoro-82M-v1.1-zh),wav,6.15
+K049,zf_084,kokoro,wav/zf_084.wav,明亮/年轻候选：少女、孩子、活泼角色,Kokoro,zh,Female,孩童;少年,活泼;明亮,年龄,Apache-2.0 (Kokoro-82M-v1.1-zh),wav,6.58
+K050,zf_085,kokoro,wav/zf_085.wav,明亮/年轻候选：少女、孩子、活泼角色,Kokoro,zh,Female,孩童;少年,活泼;明亮,年龄,Apache-2.0 (Kokoro-82M-v1.1-zh),wav,7.38
+K051,zf_086,kokoro,wav/zf_086.wav,中音候选：青年、温和旁白、普通角色,Kokoro,zh,Female,青年,温柔;播音,旁白;年龄,Apache-2.0 (Kokoro-82M-v1.1-zh),wav,6.2
+K052,zf_087,kokoro,wav/zf_087.wav,中音候选：青年、温和旁白、普通角色,Kokoro,zh,Female,青年,温柔;播音,旁白;年龄,Apache-2.0 (Kokoro-82M-v1.1-zh),wav,7.0
+K053,zf_088,kokoro,wav/zf_088.wav,明亮/年轻候选：少女、孩子、活泼角色,Kokoro,zh,Female,孩童;少年,活泼;明亮,年龄,Apache-2.0 (Kokoro-82M-v1.1-zh),wav,5.5
+K054,zf_090,kokoro,wav/zf_090.wav,中音候选：青年、温和旁白、普通角色,Kokoro,zh,Female,青年,温柔;播音,旁白;年龄,Apache-2.0 (Kokoro-82M-v1.1-zh),wav,7.0
+K055,zf_092,kokoro,wav/zf_092.wav,明亮/年轻候选：少女、孩子、活泼角色,Kokoro,zh,Female,孩童;少年,活泼;明亮,年龄,Apache-2.0 (Kokoro-82M-v1.1-zh),wav,6.15
+K056,zf_093,kokoro,wav/zf_093.wav,明亮/年轻候选：少女、孩子、活泼角色,Kokoro,zh,Female,孩童;少年,活泼;明亮,年龄,Apache-2.0 (Kokoro-82M-v1.1-zh),wav,6.38
+K057,zf_094,kokoro,wav/zf_094.wav,成熟/低音候选：御姐、年长旁白、强势角色,Kokoro,zh,Female,老年;成年,强势;低沉;御姐;播音,旁白,Apache-2.0 (Kokoro-82M-v1.1-zh),wav,6.67
+K058,zf_099,kokoro,wav/zf_099.wav,成熟/低音候选：御姐、年长旁白、强势角色,Kokoro,zh,Female,老年;成年,强势;低沉;御姐;播音,旁白,Apache-2.0 (Kokoro-82M-v1.1-zh),wav,6.55
+K059,zm_009,kokoro,wav/zm_009.wav,中音候选：普通青年/中年、旁白,Kokoro,zh,Male,青年;中年,播音,旁白;年龄,Apache-2.0 (Kokoro-82M-v1.1-zh),wav,5.78
+K060,zm_010,kokoro,wav/zm_010.wav,中音候选：普通青年/中年、旁白,Kokoro,zh,Male,青年;中年,播音,旁白;年龄,Apache-2.0 (Kokoro-82M-v1.1-zh),wav,5.75
+K061,zm_011,kokoro,wav/zm_011.wav,中音候选：普通青年/中年、旁白,Kokoro,zh,Male,青年;中年,播音,旁白;年龄,Apache-2.0 (Kokoro-82M-v1.1-zh),wav,5.92
+K062,zm_012,kokoro,wav/zm_012.wav,中音候选：普通青年/中年、旁白,Kokoro,zh,Male,青年;中年,播音,旁白;年龄,Apache-2.0 (Kokoro-82M-v1.1-zh),wav,5.92
+K063,zm_013,kokoro,wav/zm_013.wav,中音候选：普通青年/中年、旁白,Kokoro,zh,Male,青年;中年,播音,旁白;年龄,Apache-2.0 (Kokoro-82M-v1.1-zh),wav,5.6
+K064,zm_014,kokoro,wav/zm_014.wav,低沉/厚重候选：长者、首领、威严旁白、反派,Kokoro,zh,Male,,强势;低沉;反派;播音,旁白,Apache-2.0 (Kokoro-82M-v1.1-zh),wav,6.47
+K065,zm_015,kokoro,wav/zm_015.wav,低沉/厚重候选：长者、首领、威严旁白、反派,Kokoro,zh,Male,,强势;低沉;反派;播音,旁白,Apache-2.0 (Kokoro-82M-v1.1-zh),wav,6.08
+K066,zm_016,kokoro,wav/zm_016.wav,较轻/年轻候选：少年、机灵角色、青年,Kokoro,zh,Male,少年;青年,,年龄,Apache-2.0 (Kokoro-82M-v1.1-zh),wav,6.38
+K067,zm_020,kokoro,wav/zm_020.wav,较轻/年轻候选：少年、机灵角色、青年,Kokoro,zh,Male,少年;青年,,年龄,Apache-2.0 (Kokoro-82M-v1.1-zh),wav,8.03
+K068,zm_025,kokoro,wav/zm_025.wav,低沉/厚重候选：长者、首领、威严旁白、反派,Kokoro,zh,Male,,强势;低沉;反派;播音,旁白,Apache-2.0 (Kokoro-82M-v1.1-zh),wav,6.15
+K069,zm_029,kokoro,wav/zm_029.wav,低沉/厚重候选：长者、首领、威严旁白、反派,Kokoro,zh,Male,,强势;低沉;反派;播音,旁白,Apache-2.0 (Kokoro-82M-v1.1-zh),wav,6.05
+K070,zm_030,kokoro,wav/zm_030.wav,低沉/厚重候选：长者、首领、威严旁白、反派,Kokoro,zh,Male,,强势;低沉;反派;播音,旁白,Apache-2.0 (Kokoro-82M-v1.1-zh),wav,6.88
+K071,zm_031,kokoro,wav/zm_031.wav,低沉/厚重候选：长者、首领、威严旁白、反派,Kokoro,zh,Male,,强势;低沉;反派;播音,旁白,Apache-2.0 (Kokoro-82M-v1.1-zh),wav,7.12
+K072,zm_033,kokoro,wav/zm_033.wav,低沉/厚重候选：长者、首领、威严旁白、反派,Kokoro,zh,Male,,强势;低沉;反派;播音,旁白,Apache-2.0 (Kokoro-82M-v1.1-zh),wav,6.5
+K073,zm_034,kokoro,wav/zm_034.wav,低沉/厚重候选：长者、首领、威严旁白、反派,Kokoro,zh,Male,,强势;低沉;反派;播音,旁白,Apache-2.0 (Kokoro-82M-v1.1-zh),wav,6.6
+K074,zm_035,kokoro,wav/zm_035.wav,中音候选：普通青年/中年、旁白,Kokoro,zh,Male,青年;中年,播音,旁白;年龄,Apache-2.0 (Kokoro-82M-v1.1-zh),wav,7.28
+K075,zm_037,kokoro,wav/zm_037.wav,低沉/厚重候选：长者、首领、威严旁白、反派,Kokoro,zh,Male,,强势;低沉;反派;播音,旁白,Apache-2.0 (Kokoro-82M-v1.1-zh),wav,7.2
+K076,zm_041,kokoro,wav/zm_041.wav,较轻/年轻候选：少年、机灵角色、青年,Kokoro,zh,Male,少年;青年,,年龄,Apache-2.0 (Kokoro-82M-v1.1-zh),wav,6.08
+K077,zm_045,kokoro,wav/zm_045.wav,较轻/年轻候选：少年、机灵角色、青年,Kokoro,zh,Male,少年;青年,,年龄,Apache-2.0 (Kokoro-82M-v1.1-zh),wav,6.0
+K078,zm_050,kokoro,wav/zm_050.wav,较轻/年轻候选：少年、机灵角色、青年,Kokoro,zh,Male,少年;青年,,年龄,Apache-2.0 (Kokoro-82M-v1.1-zh),wav,6.12
+K079,zm_052,kokoro,wav/zm_052.wav,较轻/年轻候选：少年、机灵角色、青年,Kokoro,zh,Male,少年;青年,,年龄,Apache-2.0 (Kokoro-82M-v1.1-zh),wav,6.58
+K080,zm_053,kokoro,wav/zm_053.wav,中音候选：普通青年/中年、旁白,Kokoro,zh,Male,青年;中年,播音,旁白;年龄,Apache-2.0 (Kokoro-82M-v1.1-zh),wav,7.2
+K081,zm_054,kokoro,wav/zm_054.wav,较轻/年轻候选：少年、机灵角色、青年,Kokoro,zh,Male,少年;青年,,年龄,Apache-2.0 (Kokoro-82M-v1.1-zh),wav,6.6
+K082,zm_055,kokoro,wav/zm_055.wav,中音候选：普通青年/中年、旁白,Kokoro,zh,Male,青年;中年,播音,旁白;年龄,Apache-2.0 (Kokoro-82M-v1.1-zh),wav,6.5
+K083,zm_056,kokoro,wav/zm_056.wav,较轻/年轻候选：少年、机灵角色、青年,Kokoro,zh,Male,少年;青年,,年龄,Apache-2.0 (Kokoro-82M-v1.1-zh),wav,6.65
+K084,zm_057,kokoro,wav/zm_057.wav,低沉/厚重候选：长者、首领、威严旁白、反派,Kokoro,zh,Male,,强势;低沉;反派;播音,旁白,Apache-2.0 (Kokoro-82M-v1.1-zh),wav,6.78
+K085,zm_058,kokoro,wav/zm_058.wav,中音候选：普通青年/中年、旁白,Kokoro,zh,Male,青年;中年,播音,旁白;年龄,Apache-2.0 (Kokoro-82M-v1.1-zh),wav,6.08
+K086,zm_061,kokoro,wav/zm_061.wav,低沉/厚重候选：长者、首领、威严旁白、反派,Kokoro,zh,Male,,强势;低沉;反派;播音,旁白,Apache-2.0 (Kokoro-82M-v1.1-zh),wav,6.88
+K087,zm_062,kokoro,wav/zm_062.wav,低沉/厚重候选：长者、首领、威严旁白、反派,Kokoro,zh,Male,,强势;低沉;反派;播音,旁白,Apache-2.0 (Kokoro-82M-v1.1-zh),wav,6.53
+K088,zm_063,kokoro,wav/zm_063.wav,较轻/年轻候选：少年、机灵角色、青年,Kokoro,zh,Male,少年;青年,,年龄,Apache-2.0 (Kokoro-82M-v1.1-zh),wav,6.45
+K089,zm_064,kokoro,wav/zm_064.wav,低沉/厚重候选：长者、首领、威严旁白、反派,Kokoro,zh,Male,,强势;低沉;反派;播音,旁白,Apache-2.0 (Kokoro-82M-v1.1-zh),wav,6.58
+K090,zm_065,kokoro,wav/zm_065.wav,较轻/年轻候选：少年、机灵角色、青年,Kokoro,zh,Male,少年;青年,,年龄,Apache-2.0 (Kokoro-82M-v1.1-zh),wav,6.65
+K091,zm_066,kokoro,wav/zm_066.wav,中音候选：普通青年/中年、旁白,Kokoro,zh,Male,青年;中年,播音,旁白;年龄,Apache-2.0 (Kokoro-82M-v1.1-zh),wav,6.53
+K092,zm_068,kokoro,wav/zm_068.wav,中音候选：普通青年/中年、旁白,Kokoro,zh,Male,青年;中年,播音,旁白;年龄,Apache-2.0 (Kokoro-82M-v1.1-zh),wav,6.17
+K093,zm_069,kokoro,wav/zm_069.wav,较轻/年轻候选：少年、机灵角色、青年,Kokoro,zh,Male,少年;青年,,年龄,Apache-2.0 (Kokoro-82M-v1.1-zh),wav,6.6
+K094,zm_080,kokoro,wav/zm_080.wav,中音候选：普通青年/中年、旁白,Kokoro,zh,Male,青年;中年,播音,旁白;年龄,Apache-2.0 (Kokoro-82M-v1.1-zh),wav,7.25
+K095,zm_081,kokoro,wav/zm_081.wav,中音候选：普通青年/中年、旁白,Kokoro,zh,Male,青年;中年,播音,旁白;年龄,Apache-2.0 (Kokoro-82M-v1.1-zh),wav,7.72
+K096,zm_082,kokoro,wav/zm_082.wav,低沉/厚重候选：长者、首领、威严旁白、反派,Kokoro,zh,Male,,强势;低沉;反派;播音,旁白,Apache-2.0 (Kokoro-82M-v1.1-zh),wav,6.7
+K097,zm_089,kokoro,wav/zm_089.wav,较轻/年轻候选：少年、机灵角色、青年,Kokoro,zh,Male,少年;青年,,年龄,Apache-2.0 (Kokoro-82M-v1.1-zh),wav,6.47
+K098,zm_091,kokoro,wav/zm_091.wav,中音候选：普通青年/中年、旁白,Kokoro,zh,Male,青年;中年,播音,旁白;年龄,Apache-2.0 (Kokoro-82M-v1.1-zh),wav,6.6
+K099,zm_095,kokoro,wav/zm_095.wav,较轻/年轻候选：少年、机灵角色、青年,Kokoro,zh,Male,少年;青年,,年龄,Apache-2.0 (Kokoro-82M-v1.1-zh),wav,6.45
+K100,zm_096,kokoro,wav/zm_096.wav,较轻/年轻候选：少年、机灵角色、青年,Kokoro,zh,Male,少年;青年,,年龄,Apache-2.0 (Kokoro-82M-v1.1-zh),wav,6.47
+K101,zm_097,kokoro,wav/zm_097.wav,中音候选：普通青年/中年、旁白,Kokoro,zh,Male,青年;中年,播音,旁白;年龄,Apache-2.0 (Kokoro-82M-v1.1-zh),wav,5.92
+K102,zm_098,kokoro,wav/zm_098.wav,低沉/厚重候选：长者、首领、威严旁白、反派,Kokoro,zh,Male,,强势;低沉;反派;播音,旁白,Apache-2.0 (Kokoro-82M-v1.1-zh),wav,7.08
+K103,zm_100,kokoro,wav/zm_100.wav,较轻/年轻候选：少年、机灵角色、青年,Kokoro,zh,Male,少年;青年,,年龄,Apache-2.0 (Kokoro-82M-v1.1-zh),wav,7.17
+U001,中年男叫卖试听,user,generic/不同年龄人群音色/中年-男声/中年男叫卖试听.wav,中年男叫卖试听,不同年龄人群音色,zh,Male,中年,,年龄,user-provided (no license metadata),wav,6.37
+U002,中老年农民男-低音、老实醇厚,user,generic/不同年龄人群音色/中年-男声/中老年农民男-低音、老实醇厚.wav,中老年农民男-低音、老实醇厚,不同年龄人群音色,zh,Male,中年;老年,低沉,年龄;老人,user-provided (no license metadata),wav,7.3
+U003,军士-男-低音、厚实、强壮,user,generic/不同年龄人群音色/中年-男声/军士-男-低音、厚实、强壮.wav,军士-男-低音、厚实、强壮,不同年龄人群音色,zh,Male,中年,低沉,年龄;军人,user-provided (no license metadata),wav,5.18
+U004,大当家试听,user,generic/不同年龄人群音色/中年-男声/大当家试听.wav,大当家试听,不同年龄人群音色,zh,Male,中年,,年龄,user-provided (no license metadata),wav,6.54
+U005,太监公公-作威作福试听,user,generic/不同年龄人群音色/中年-男声/太监公公-作威作福试听.wav,太监公公-作威作福试听,不同年龄人群音色,zh,Male,中年,,年龄;古装,user-provided (no license metadata),wav,5.822
+U006,太监公公-哀声叹气试听,user,generic/不同年龄人群音色/中年-男声/太监公公-哀声叹气试听.wav,太监公公-哀声叹气试听,不同年龄人群音色,zh,Male,中年,,年龄;古装,user-provided (no license metadata),wav,6.125
+U007,太监公公-求饶试听,user,generic/不同年龄人群音色/中年-男声/太监公公-求饶试听.wav,太监公公-求饶试听,不同年龄人群音色,zh,Male,中年,,年龄;古装,user-provided (no license metadata),wav,5.74
+U008,太监公公,user,generic/不同年龄人群音色/中年-男声/太监公公.wav,太监公公,不同年龄人群音色,zh,Male,中年,,年龄;古装,user-provided (no license metadata),wav,6.832
+U009,流氓地痞-中音、嚣张、流氓,user,generic/不同年龄人群音色/中年-男声/流氓地痞-中音、嚣张、流氓.wav,流氓地痞-中音、嚣张、流氓,不同年龄人群音色,zh,Male,中年,,年龄,user-provided (no license metadata),wav,4.52
+U010,男-专题 纪录 旁白,user,generic/不同年龄人群音色/中年-男声/男-专题 纪录 旁白.wav,男-专题 纪录 旁白,不同年龄人群音色,zh,Male,中年,播音,旁白;年龄,user-provided (no license metadata),wav,8.519
+U011,男-中年、正直、清爽,user,generic/不同年龄人群音色/中年-男声/男-中年、正直、清爽.wav,男-中年、正直、清爽,不同年龄人群音色,zh,Male,中年,正经,年龄,user-provided (no license metadata),wav,2.9
+U012,男-低沉 厚重 历历在目,user,generic/不同年龄人群音色/中年-男声/男-低沉 厚重 历历在目.wav,男-低沉 厚重 历历在目,不同年龄人群音色,zh,Male,中年,低沉,年龄,user-provided (no license metadata),wav,7.587
+U013,男-低音、凶狠,user,generic/不同年龄人群音色/中年-男声/男-低音、凶狠.wav,男-低音、凶狠,不同年龄人群音色,zh,Male,中年,低沉,年龄,user-provided (no license metadata),wav,4.181
+U014,男-信任感 专业感 郑重,user,generic/不同年龄人群音色/中年-男声/男-信任感 专业感 郑重.wav,男-信任感 专业感 郑重,不同年龄人群音色,zh,Male,中年,,年龄,user-provided (no license metadata),wav,7.148
+U015,男-古板严肃、低音,user,generic/不同年龄人群音色/中年-男声/男-古板严肃、低音.wav,男-古板严肃、低音,不同年龄人群音色,zh,Male,中年,正经;低沉,年龄,user-provided (no license metadata),wav,3.38
+U016,男-和蔼可亲、仙气,user,generic/不同年龄人群音色/中年-男声/男-和蔼可亲、仙气.wav,男-和蔼可亲、仙气,不同年龄人群音色,zh,Male,中年,,年龄,user-provided (no license metadata),wav,10.549
+U017,男-极低沉很沙哑 老年嗓,user,generic/不同年龄人群音色/中年-男声/男-极低沉很沙哑 老年嗓.wav,男-极低沉很沙哑 老年嗓,不同年龄人群音色,zh,Male,中年;老年,低沉,年龄;老人,user-provided (no license metadata),wav,8.906
+U018,男-正经专注 流畅饱满,user,generic/不同年龄人群音色/中年-男声/男-正经专注 流畅饱满.wav,男-正经专注 流畅饱满,不同年龄人群音色,zh,Male,中年,正经;稳重,年龄,user-provided (no license metadata),wav,7.462
+U019,男-浑厚 低沉 广告感,user,generic/不同年龄人群音色/中年-男声/男-浑厚 低沉 广告感.wav,男-浑厚 低沉 广告感,不同年龄人群音色,zh,Male,中年,低沉,年龄,user-provided (no license metadata),wav,7.108
+U020,男-浓重醇厚 低沉中老年,user,generic/不同年龄人群音色/中年-男声/男-浓重醇厚 低沉中老年.wav,男-浓重醇厚 低沉中老年,不同年龄人群音色,zh,Male,中年;老年,低沉,年龄;老人,user-provided (no license metadata),wav,8.738
+U021,男-清冷、正派,user,generic/不同年龄人群音色/中年-男声/男-清冷、正派.wav,男-清冷、正派,不同年龄人群音色,zh,Male,中年,正经;清冷;稳重,年龄,user-provided (no license metadata),wav,12.415
+U022,佳佳（15岁女孩）,user,generic/不同年龄人群音色/孩童/佳佳（15岁女孩）.wav,佳佳（15岁女孩）,不同年龄人群音色,zh,Female,孩童,,年龄,user-provided (no license metadata),wav,4.18
+U023,冰淇淋（11岁 女）,user,generic/不同年龄人群音色/孩童/冰淇淋（11岁 女）.wav,冰淇淋（11岁 女）,不同年龄人群音色,zh,Female,孩童,,年龄,user-provided (no license metadata),wav,8.74
+U024,女-可爱、甜美、活泼,user,generic/不同年龄人群音色/孩童/女-可爱、甜美、活泼.wav,女-可爱、甜美、活泼,不同年龄人群音色,zh,Female,孩童,活泼;明亮;可爱,年龄,user-provided (no license metadata),wav,5.88
+U025,女-奶凶 稚嫩 软萌,user,generic/不同年龄人群音色/孩童/女-奶凶 稚嫩 软萌.wav,女-奶凶 稚嫩 软萌,不同年龄人群音色,zh,Female,孩童,可爱,年龄,user-provided (no license metadata),wav,12.365
+U026,女-活泼乖巧的甜美女孩,user,generic/不同年龄人群音色/孩童/女-活泼乖巧的甜美女孩.wav,女-活泼乖巧的甜美女孩,不同年龄人群音色,zh,Female,孩童,活泼;明亮,年龄,user-provided (no license metadata),wav,7.34
+U027,女-温暖、内敛,user,generic/不同年龄人群音色/孩童/女-温暖、内敛.wav,女-温暖、内敛,不同年龄人群音色,zh,Female,孩童,温柔,年龄,user-provided (no license metadata),wav,3.18
+U028,女-甜美 清脆 稚嫩,user,generic/不同年龄人群音色/孩童/女-甜美 清脆 稚嫩.wav,女-甜美 清脆 稚嫩,不同年龄人群音色,zh,Female,孩童,明亮,年龄,user-provided (no license metadata),wav,6.654
+U029,女-稚嫩，软糯，甜美,user,generic/不同年龄人群音色/孩童/女-稚嫩，软糯，甜美.wav,女-稚嫩，软糯，甜美,不同年龄人群音色,zh,Female,孩童,明亮,年龄,user-provided (no license metadata),wav,5.587
+U030,女-超绝小烟嗓混合小奶音,user,generic/不同年龄人群音色/孩童/女-超绝小烟嗓混合小奶音.wav,女-超绝小烟嗓混合小奶音,不同年龄人群音色,zh,Female,孩童,低沉,年龄,user-provided (no license metadata),wav,7.26
+U031,小帅（4岁男孩,user,generic/不同年龄人群音色/孩童/小帅（4岁男孩.wav,小帅（4岁男孩,不同年龄人群音色,zh,Male,孩童,,年龄,user-provided (no license metadata),wav,8.38
+U032,小石头（5岁男孩）,user,generic/不同年龄人群音色/孩童/小石头（5岁男孩）.wav,小石头（5岁男孩）,不同年龄人群音色,zh,Male,孩童,,年龄,user-provided (no license metadata),wav,8.26
+U033,小西（10岁女孩）,user,generic/不同年龄人群音色/孩童/小西（10岁女孩）.wav,小西（10岁女孩）,不同年龄人群音色,zh,Female,孩童,,年龄,user-provided (no license metadata),wav,5.54
+U034,小鸦1 小孩  女,user,generic/不同年龄人群音色/孩童/小鸦1 小孩  女.wav,小鸦1 小孩 女,不同年龄人群音色,zh,Female,孩童,,年龄,user-provided (no license metadata),wav,9.624
+U035,小龄男书童试听,user,generic/不同年龄人群音色/孩童/小龄男书童试听.wav,小龄男书童试听,不同年龄人群音色,zh,Male,孩童,,年龄,user-provided (no license metadata),wav,9.62
+U036,球球（10岁男孩）,user,generic/不同年龄人群音色/孩童/球球（10岁男孩）.wav,球球（10岁男孩）,不同年龄人群音色,zh,Male,孩童,,年龄,user-provided (no license metadata),wav,3.54
+U037,男-奶声奶气 稚嫩慵懒,user,generic/不同年龄人群音色/孩童/男-奶声奶气 稚嫩慵懒.wav,男-奶声奶气 稚嫩慵懒,不同年龄人群音色,zh,unknown,孩童,可爱;虚弱,年龄,user-provided (no license metadata),wav,6.06
+U038,颜姐（11岁 女孩,user,generic/不同年龄人群音色/孩童/颜姐（11岁 女孩.wav,颜姐（11岁 女孩,不同年龄人群音色,zh,Female,孩童,,年龄,user-provided (no license metadata),wav,5.67
+U039,一天青年,user,generic/不同年龄人群音色/热门音色/一天青年.wav,一天青年,不同年龄人群音色,zh,unknown,青年,,年龄,user-provided (no license metadata),wav,20.104
+U040,不吝,user,generic/不同年龄人群音色/热门音色/不吝.wav,不吝,不同年龄人群音色,zh,unknown,,,,user-provided (no license metadata),wav,70.922
+U041,专业解说配音,user,generic/不同年龄人群音色/热门音色/专业解说配音.wav,专业解说配音,不同年龄人群音色,zh,unknown,,播音,解说,user-provided (no license metadata),wav,7.616
+U042,中年男声（45岁±）,user,generic/不同年龄人群音色/热门音色/中年男声（45岁±）.wav,中年男声（45岁±）,不同年龄人群音色,zh,Male,中年,,年龄,user-provided (no license metadata),wav,10.747
+U043,中年男烟酒嗓独白,user,generic/不同年龄人群音色/热门音色/中年男烟酒嗓独白.wav,中年男烟酒嗓独白,不同年龄人群音色,zh,Male,中年,低沉,年龄,user-provided (no license metadata),wav,18.504
+U044,中音磁性女声旁白,user,generic/不同年龄人群音色/热门音色/中音磁性女声旁白.wav,中音磁性女声旁白,不同年龄人群音色,zh,Female,,磁性;播音,旁白,user-provided (no license metadata),wav,83.928
+U045,云甜甜,user,generic/不同年龄人群音色/热门音色/云甜甜.wav,云甜甜,不同年龄人群音色,zh,unknown,,明亮,,user-provided (no license metadata),wav,4.842
+U046,云静姝,user,generic/不同年龄人群音色/热门音色/云静姝.wav,云静姝,不同年龄人群音色,zh,unknown,,,,user-provided (no license metadata),wav,6.949
+U047,付雅雯,user,generic/不同年龄人群音色/热门音色/付雅雯.wav,付雅雯,不同年龄人群音色,zh,unknown,,,,user-provided (no license metadata),wav,11.712
+U048,优质台湾腔,user,generic/不同年龄人群音色/热门音色/优质台湾腔.wav,优质台湾腔,不同年龄人群音色,zh,unknown,,,,user-provided (no license metadata),wav,5.546
+U049,偏萝莉的少女音,user,generic/不同年龄人群音色/热门音色/偏萝莉的少女音.wav,偏萝莉的少女音,不同年龄人群音色,zh,Female,孩童;少年,可爱,年龄,user-provided (no license metadata),wav,5.892
+U050,党政专题 超正派！！,user,generic/不同年龄人群音色/热门音色/党政专题 超正派！！.wav,党政专题 超正派！！,不同年龄人群音色,zh,unknown,,正经;稳重,,user-provided (no license metadata),wav,8.928
+U051,刘十一,user,generic/不同年龄人群音色/热门音色/刘十一.wav,刘十一,不同年龄人群音色,zh,unknown,,,,user-provided (no license metadata),wav,7.4
+U052,医师,user,generic/不同年龄人群音色/热门音色/医师.wav,医师,不同年龄人群音色,zh,unknown,,,,user-provided (no license metadata),wav,4.334
+U053,华丽丽的声音,user,generic/不同年龄人群音色/热门音色/华丽丽的声音.wav,华丽丽的声音,不同年龄人群音色,zh,unknown,,,,user-provided (no license metadata),wav,23.065
+U054,厘清,user,generic/不同年龄人群音色/热门音色/厘清.wav,厘清,不同年龄人群音色,zh,unknown,,,,user-provided (no license metadata),wav,11.262
+U055,可爱小萝莉,user,generic/不同年龄人群音色/热门音色/可爱小萝莉.wav,可爱小萝莉,不同年龄人群音色,zh,Female,孩童,活泼;可爱,,user-provided (no license metadata),wav,8.421
+U056,台湾男青年音故事讲述,user,generic/不同年龄人群音色/热门音色/台湾男青年音故事讲述.wav,台湾男青年音故事讲述,不同年龄人群音色,zh,Male,青年,,故事;年龄,user-provided (no license metadata),wav,16.152
+U057,叶子温柔师姐-中文,user,generic/不同年龄人群音色/热门音色/叶子温柔师姐-中文.wav,叶子温柔师姐-中文,不同年龄人群音色,zh,Female,,温柔,,user-provided (no license metadata),wav,3.5
+U058,君阳-悠扬-男教师,user,generic/不同年龄人群音色/热门音色/君阳-悠扬-男教师.wav,君阳-悠扬-男教师,不同年龄人群音色,zh,Male,,,学科,user-provided (no license metadata),wav,9.0
+U059,君阳-青年帝王霸总,user,generic/不同年龄人群音色/热门音色/君阳-青年帝王霸总.wav,君阳-青年帝王霸总,不同年龄人群音色,zh,Male,青年;成年,霸总,年龄,user-provided (no license metadata),wav,6.44
+U060,周围,user,generic/不同年龄人群音色/热门音色/周围.wav,周围,不同年龄人群音色,zh,unknown,,,,user-provided (no license metadata),wav,11.814
+U061,大圆子,user,generic/不同年龄人群音色/热门音色/大圆子.wav,大圆子,不同年龄人群音色,zh,unknown,,,,user-provided (no license metadata),wav,10.704
+U062,大羊磁性舒适音,user,generic/不同年龄人群音色/热门音色/大羊磁性舒适音.wav,大羊磁性舒适音,不同年龄人群音色,zh,unknown,,磁性,,user-provided (no license metadata),wav,14.237
+U063,女-温柔、冷酷、亦正亦邪,user,generic/不同年龄人群音色/热门音色/女-温柔、冷酷、亦正亦邪.wav,女-温柔、冷酷、亦正亦邪,不同年龄人群音色,zh,Female,,温柔;冷酷,,user-provided (no license metadata),wav,4.54
+U064,奶奶中文,user,generic/不同年龄人群音色/热门音色/奶奶中文.wav,奶奶中文,不同年龄人群音色,zh,Female,老年,,家庭;老人,user-provided (no license metadata),wav,12.624
+U065,奶爸中文,user,generic/不同年龄人群音色/热门音色/奶爸中文.wav,奶爸中文,不同年龄人群音色,zh,Female,,,,user-provided (no license metadata),wav,14.571
+U066,学堂门生,user,generic/不同年龄人群音色/热门音色/学堂门生.wav,学堂门生,不同年龄人群音色,zh,unknown,,,,user-provided (no license metadata),wav,6.881
+U067,学堂门生2,user,generic/不同年龄人群音色/热门音色/学堂门生2.wav,学堂门生2,不同年龄人群音色,zh,unknown,,,,user-provided (no license metadata),wav,6.483
+U068,宫中姑姑,user,generic/不同年龄人群音色/热门音色/宫中姑姑.wav,宫中姑姑,不同年龄人群音色,zh,unknown,,,,user-provided (no license metadata),wav,7.58
+U069,小下,user,generic/不同年龄人群音色/热门音色/小下.wav,小下,不同年龄人群音色,zh,unknown,,,,user-provided (no license metadata),wav,5.815
+U070,小公主天真,user,generic/不同年龄人群音色/热门音色/小公主天真.wav,小公主天真,不同年龄人群音色,zh,Female,少年,,,user-provided (no license metadata),wav,3.98
+U071,小几几-男,user,generic/不同年龄人群音色/热门音色/小几几-男.wav,小几几-男,不同年龄人群音色,zh,Male,,,,user-provided (no license metadata),wav,5.949
+U072,小天试听,user,generic/不同年龄人群音色/热门音色/小天试听.wav,小天试听,不同年龄人群音色,zh,unknown,,,,user-provided (no license metadata),wav,4.702
+U073,小玖,user,generic/不同年龄人群音色/热门音色/小玖.wav,小玖,不同年龄人群音色,zh,unknown,,,,user-provided (no license metadata),wav,10.983
+U074,少年侠客,user,generic/不同年龄人群音色/热门音色/少年侠客.wav,少年侠客,不同年龄人群音色,zh,Male,少年,,年龄;古装,user-provided (no license metadata),wav,4.5
+U075,少年音 多语态,user,generic/不同年龄人群音色/热门音色/少年音 多语态.wav,少年音 多语态,不同年龄人群音色,zh,Male,少年,,年龄,user-provided (no license metadata),wav,4.725
+U076,常规-带货主播-1,user,generic/不同年龄人群音色/热门音色/常规-带货主播-1.wav,常规-带货主播-1,不同年龄人群音色,zh,unknown,,,主播,user-provided (no license metadata),wav,4.852
+U077,广西小伙子,user,generic/不同年龄人群音色/热门音色/广西小伙子.wav,广西小伙子,不同年龄人群音色,zh,unknown,少年,方言,,user-provided (no license metadata),wav,7.765
+U078,御姐,user,generic/不同年龄人群音色/热门音色/御姐.wav,御姐,不同年龄人群音色,zh,Female,成年,御姐,,user-provided (no license metadata),wav,5.387
+U079,忘了中老年,user,generic/不同年龄人群音色/热门音色/忘了中老年.wav,忘了中老年,不同年龄人群音色,zh,unknown,老年,,年龄;老人,user-provided (no license metadata),wav,17.123
+U080,拾月十,user,generic/不同年龄人群音色/热门音色/拾月十.wav,拾月十,不同年龄人群音色,zh,unknown,,,,user-provided (no license metadata),wav,3.181
+U081,掌门师叔、帝王高管,user,generic/不同年龄人群音色/热门音色/掌门师叔、帝王高管.wav,掌门师叔、帝王高管,不同年龄人群音色,zh,Male,成年,霸总,古装,user-provided (no license metadata),wav,8.725
+U082,撒娇小师妹,user,generic/不同年龄人群音色/热门音色/撒娇小师妹.wav,撒娇小师妹,不同年龄人群音色,zh,Female,少年,,,user-provided (no license metadata),wav,5.06
+U083,敢爱敢恨小侠女-中文,user,generic/不同年龄人群音色/热门音色/敢爱敢恨小侠女-中文.wav,敢爱敢恨小侠女-中文,不同年龄人群音色,zh,Female,少年,,,user-provided (no license metadata),wav,5.02
+U084,文学旁白解说（男声）,user,generic/不同年龄人群音色/热门音色/文学旁白解说（男声）.wav,文学旁白解说（男声）,不同年龄人群音色,zh,Male,,播音,解说;旁白,user-provided (no license metadata),wav,66.432
+U085,智峻—动物解说,user,generic/不同年龄人群音色/热门音色/智峻—动物解说.wav,智峻—动物解说,不同年龄人群音色,zh,unknown,,播音,解说,user-provided (no license metadata),wav,6.166
+U086,智睿霖,user,generic/不同年龄人群音色/热门音色/智睿霖.wav,智睿霖,不同年龄人群音色,zh,unknown,,,,user-provided (no license metadata),wav,7.935
+U087,有声书主播白马留声,user,generic/不同年龄人群音色/热门音色/有声书主播白马留声.wav,有声书主播白马留声,不同年龄人群音色,zh,unknown,,,主持;主播,user-provided (no license metadata),wav,147.749
+U088,机器人系统播报音女,user,generic/不同年龄人群音色/热门音色/机器人系统播报音女.wav,机器人系统播报音女,不同年龄人群音色,zh,Female,,播音,新闻,user-provided (no license metadata),wav,5.976
+U089,李奶奶[YLY]-壹,user,generic/不同年龄人群音色/热门音色/李奶奶[YLY]-壹.wav,李奶奶[YLY]-壹,不同年龄人群音色,zh,Female,老年,,家庭;老人,user-provided (no license metadata),wav,13.9
+U090,杨咩咩,user,generic/不同年龄人群音色/热门音色/杨咩咩.wav,杨咩咩,不同年龄人群音色,zh,unknown,,,,user-provided (no license metadata),wav,3.091
+U091,桃千,user,generic/不同年龄人群音色/热门音色/桃千.wav,桃千,不同年龄人群音色,zh,unknown,,,,user-provided (no license metadata),wav,24.282
+U092,毛毛小师妹,user,generic/不同年龄人群音色/热门音色/毛毛小师妹.wav,毛毛小师妹,不同年龄人群音色,zh,Female,少年,,,user-provided (no license metadata),wav,4.7
+U093,洪亮烟嗓,user,generic/不同年龄人群音色/热门音色/洪亮烟嗓.wav,洪亮烟嗓,不同年龄人群音色,zh,unknown,,低沉,,user-provided (no license metadata),wav,192.892
+U094,温柔御妈,user,generic/不同年龄人群音色/热门音色/温柔御妈.wav,温柔御妈,不同年龄人群音色,zh,Female,,温柔,,user-provided (no license metadata),wav,7.147
+U095,温柔贤淑小姐,user,generic/不同年龄人群音色/热门音色/温柔贤淑小姐.wav,温柔贤淑小姐,不同年龄人群音色,zh,Female,,温柔,,user-provided (no license metadata),wav,8.86
+U096,温柔青年音,user,generic/不同年龄人群音色/热门音色/温柔青年音.wav,温柔青年音,不同年龄人群音色,zh,unknown,青年,温柔,年龄,user-provided (no license metadata),wav,5.068
+U097,温软姐姐 柔和质感,user,generic/不同年龄人群音色/热门音色/温软姐姐 柔和质感.wav,温软姐姐 柔和质感,不同年龄人群音色,zh,Female,,温柔,,user-provided (no license metadata),wav,8.787
+U098,温阳,user,generic/不同年龄人群音色/热门音色/温阳.wav,温阳,不同年龄人群音色,zh,unknown,,,,user-provided (no license metadata),wav,10.822
+U099,琴晚,user,generic/不同年龄人群音色/热门音色/琴晚.wav,琴晚,不同年龄人群音色,zh,unknown,,,,user-provided (no license metadata),wav,15.0
+U100,璐瑶（三三）试听,user,generic/不同年龄人群音色/热门音色/璐瑶（三三）试听.wav,璐瑶（三三）试听,不同年龄人群音色,zh,unknown,,,,user-provided (no license metadata),wav,6.784
+U101,甜美少女音,user,generic/不同年龄人群音色/热门音色/甜美少女音.wav,甜美少女音,不同年龄人群音色,zh,Female,少年,明亮,年龄,user-provided (no license metadata),wav,6.62
+U102,电音女孩,user,generic/不同年龄人群音色/热门音色/电音女孩.wav,电音女孩,不同年龄人群音色,zh,Female,,,,user-provided (no license metadata),wav,9.872
+U103,病娇反派女声,user,generic/不同年龄人群音色/热门音色/病娇反派女声.wav,病娇反派女声,不同年龄人群音色,zh,Female,,反派,,user-provided (no license metadata),wav,5.88
+U104,短视频up主男青年,user,generic/不同年龄人群音色/热门音色/短视频up主男青年.wav,短视频up主男青年,不同年龄人群音色,zh,Male,青年,,年龄,user-provided (no license metadata),wav,14.066
+U105,短视频南方口音男青年,user,generic/不同年龄人群音色/热门音色/短视频南方口音男青年.wav,短视频南方口音男青年,不同年龄人群音色,zh,Male,青年,,年龄,user-provided (no license metadata),wav,21.225
+U106,短视频毒舌男声解说,user,generic/不同年龄人群音色/热门音色/短视频毒舌男声解说.wav,短视频毒舌男声解说,不同年龄人群音色,zh,Male,,狡黠;搞笑;播音,解说,user-provided (no license metadata),wav,21.368
+U107,短视频温柔女青年解说,user,generic/不同年龄人群音色/热门音色/短视频温柔女青年解说.wav,短视频温柔女青年解说,不同年龄人群音色,zh,Female,青年,温柔;播音,解说;年龄,user-provided (no license metadata),wav,18.024
+U108,短视频电影解说男青年,user,generic/不同年龄人群音色/热门音色/短视频电影解说男青年.wav,短视频电影解说男青年,不同年龄人群音色,zh,Male,青年,播音,解说;年龄,user-provided (no license metadata),wav,22.363
+U109,短视频走心男青年解说,user,generic/不同年龄人群音色/热门音色/短视频走心男青年解说.wav,短视频走心男青年解说,不同年龄人群音色,zh,Male,青年,播音,解说;年龄,user-provided (no license metadata),wav,23.053
+U110,磁性男声,user,generic/不同年龄人群音色/热门音色/磁性男声.wav,磁性男声,不同年龄人群音色,zh,Male,,磁性,,user-provided (no license metadata),wav,28.642
+U111,纪录片宣传片高质男音,user,generic/不同年龄人群音色/热门音色/纪录片宣传片高质男音.wav,纪录片宣传片高质男音,不同年龄人群音色,zh,Male,,播音,记录片,user-provided (no license metadata),wav,7.464
+U112,纯欲狐狸精,user,generic/不同年龄人群音色/热门音色/纯欲狐狸精.wav,纯欲狐狸精,不同年龄人群音色,zh,unknown,,,,user-provided (no license metadata),wav,2.351
+U113,老年人旁白（男）,user,generic/不同年龄人群音色/热门音色/老年人旁白（男）.wav,老年人旁白（男）,不同年龄人群音色,zh,Male,老年,播音,旁白;年龄;老人,user-provided (no license metadata),wav,78.838
+U114,老年人角色（男）,user,generic/不同年龄人群音色/热门音色/老年人角色（男）.wav,老年人角色（男）,不同年龄人群音色,zh,Male,老年,,年龄;老人,user-provided (no license metadata),wav,118.883
+U115,肆米杀手试听,user,generic/不同年龄人群音色/热门音色/肆米杀手试听.wav,肆米杀手试听,不同年龄人群音色,zh,unknown,,,,user-provided (no license metadata),wav,5.281
+U116,苏小姐,user,generic/不同年龄人群音色/热门音色/苏小姐.wav,苏小姐,不同年龄人群音色,zh,Female,,,,user-provided (no license metadata),wav,7.338
+U117,若三夜（北京口音,user,generic/不同年龄人群音色/热门音色/若三夜（北京口音.wav,若三夜（北京口音,不同年龄人群音色,zh,unknown,,方言,,user-provided (no license metadata),wav,8.772
+U118,若叶潭（职业白领）,user,generic/不同年龄人群音色/热门音色/若叶潭（职业白领）.wav,若叶潭（职业白领）,不同年龄人群音色,zh,unknown,,,职场,user-provided (no license metadata),wav,30.973
+U119,若天歌（青叔音）,user,generic/不同年龄人群音色/热门音色/若天歌（青叔音）.wav,若天歌（青叔音）,不同年龄人群音色,zh,Male,,,,user-provided (no license metadata),wav,48.09
+U120,若霁黎（性感御姐）,user,generic/不同年龄人群音色/热门音色/若霁黎（性感御姐）.wav,若霁黎（性感御姐）,不同年龄人群音色,zh,Female,成年,御姐,,user-provided (no license metadata),wav,11.573
+U121,莫潇羽,user,generic/不同年龄人群音色/热门音色/莫潇羽.wav,莫潇羽,不同年龄人群音色,zh,unknown,,,,user-provided (no license metadata),wav,26.603
+U122,萌小音（11岁 女）,user,generic/不同年龄人群音色/热门音色/萌小音（11岁 女）.wav,萌小音（11岁 女）,不同年龄人群音色,zh,Female,,可爱,,user-provided (no license metadata),wav,8.98
+U123,萝莉,user,generic/不同年龄人群音色/热门音色/萝莉.wav,萝莉,不同年龄人群音色,zh,Female,孩童,可爱,,user-provided (no license metadata),wav,6.361
+U124,虚弱老年男性独白,user,generic/不同年龄人群音色/热门音色/虚弱老年男性独白.wav,虚弱老年男性独白,不同年龄人群音色,zh,Male,老年,虚弱,年龄;老人,user-provided (no license metadata),wav,13.181
+U125,蛋黄（8岁 女孩）,user,generic/不同年龄人群音色/热门音色/蛋黄（8岁 女孩）.wav,蛋黄（8岁 女孩）,不同年龄人群音色,zh,Female,,,,user-provided (no license metadata),wav,6.22
+U126,街头玩耍小男孩,user,generic/不同年龄人群音色/热门音色/街头玩耍小男孩.wav,街头玩耍小男孩,不同年龄人群音色,zh,Male,,,,user-provided (no license metadata),wav,6.02
+U127,袁野,user,generic/不同年龄人群音色/热门音色/袁野.wav,袁野,不同年龄人群音色,zh,unknown,,,,user-provided (no license metadata),wav,12.109
+U128,质感叔音,user,generic/不同年龄人群音色/热门音色/质感叔音.wav,质感叔音,不同年龄人群音色,zh,Male,,磁性,,user-provided (no license metadata),wav,4.188
+U129,超质感男声,user,generic/不同年龄人群音色/热门音色/超质感男声.wav,超质感男声,不同年龄人群音色,zh,Male,,,,user-provided (no license metadata),wav,4.952
+U130,越洋掌门试听,user,generic/不同年龄人群音色/热门音色/越洋掌门试听.wav,越洋掌门试听,不同年龄人群音色,zh,unknown,,,古装,user-provided (no license metadata),wav,4.197
+U131,越洋老鸨试听,user,generic/不同年龄人群音色/热门音色/越洋老鸨试听.wav,越洋老鸨试听,不同年龄人群音色,zh,unknown,,,古装,user-provided (no license metadata),wav,5.306
+U132,邻家婶子,user,generic/不同年龄人群音色/热门音色/邻家婶子.wav,邻家婶子,不同年龄人群音色,zh,Female,,,家庭,user-provided (no license metadata),wav,8.14
+U133,阳光有趣的学霸小哥,user,generic/不同年龄人群音色/热门音色/阳光有趣的学霸小哥.wav,阳光有趣的学霸小哥,不同年龄人群音色,zh,unknown,,活泼,,user-provided (no license metadata),wav,5.78
+U134,陶陶母亲试听,user,generic/不同年龄人群音色/热门音色/陶陶母亲试听.wav,陶陶母亲试听,不同年龄人群音色,zh,Female,,,家庭,user-provided (no license metadata),wav,6.475
+U135,雨过留声,user,generic/不同年龄人群音色/热门音色/雨过留声.wav,雨过留声,不同年龄人群音色,zh,unknown,,,,user-provided (no license metadata),wav,12.905
+U136,霸总,user,generic/不同年龄人群音色/热门音色/霸总.wav,霸总,不同年龄人群音色,zh,Male,成年,霸总,,user-provided (no license metadata),wav,2.88
+U137,鹿玉青年,user,generic/不同年龄人群音色/热门音色/鹿玉青年.wav,鹿玉青年,不同年龄人群音色,zh,unknown,青年,,年龄,user-provided (no license metadata),wav,8.671
+U138,黑白青年,user,generic/不同年龄人群音色/热门音色/黑白青年.wav,黑白青年,不同年龄人群音色,zh,unknown,青年,,年龄,user-provided (no license metadata),wav,12.728
+U139,1717752345764-老妇叫卖试听,user,generic/不同年龄人群音色/老年/1717752345764-老妇叫卖试听.wav,1717752345764-老妇叫卖试听,不同年龄人群音色,zh,unknown,老年,,年龄;老人,user-provided (no license metadata),wav,7.38
+U140,女-低音、喑哑、严肃,user,generic/不同年龄人群音色/老年/女-低音、喑哑、严肃.wav,女-低音、喑哑、严肃,不同年龄人群音色,zh,Female,老年,正经;低沉,年龄;老人,user-provided (no license metadata),wav,6.304
+U141,女-恶毒阴狠,user,generic/不同年龄人群音色/老年/女-恶毒阴狠.wav,女-恶毒阴狠,不同年龄人群音色,zh,Female,老年,反派,年龄;老人,user-provided (no license metadata),wav,4.645
+U142,男-低音，慢速，柔和 (2),user,generic/不同年龄人群音色/老年/男-低音，慢速，柔和 (2).wav,男-低音，慢速，柔和 (2),不同年龄人群音色,zh,Male,老年,温柔;低沉,年龄;老人,user-provided (no license metadata),wav,6.784
+U143,男-沙沙的老年音 慢速,user,generic/不同年龄人群音色/老年/男-沙沙的老年音 慢速.wav,男-沙沙的老年音 慢速,不同年龄人群音色,zh,Male,老年,,年龄;老人,user-provided (no license metadata),wav,7.649
+U144,男-沧桑 沙哑 岁月沉淀,user,generic/不同年龄人群音色/老年/男-沧桑 沙哑 岁月沉淀.wav,男-沧桑 沙哑 岁月沉淀,不同年龄人群音色,zh,Male,老年,低沉,年龄;老人,user-provided (no license metadata),wav,9.311
+U145,男-淡然娓娓道来 醇厚,user,generic/不同年龄人群音色/老年/男-淡然娓娓道来 醇厚.wav,男-淡然娓娓道来 醇厚,不同年龄人群音色,zh,Male,老年,低沉,年龄;老人,user-provided (no license metadata),wav,7.227
+U146,低沉 磁性 醇厚  男,user,generic/不同情绪音色/低沉 磁性 醇厚  男.wav,低沉 磁性 醇厚 男,不同情绪音色,zh,Male,,磁性;低沉,,user-provided (no license metadata),wav,7.04
+U147,凉皮文质彬彬的书生试听,user,generic/不同情绪音色/凉皮文质彬彬的书生试听.wav,凉皮文质彬彬的书生试听,不同情绪音色,zh,unknown,,,古装,user-provided (no license metadata),wav,6.938
+U148,女-常规-清冷无情-2-1,user,generic/不同情绪音色/女-常规-清冷无情-2-1.wav,女-常规-清冷无情-2-1,不同情绪音色,zh,Female,,清冷,,user-provided (no license metadata),wav,4.768
+U149,女-常规-矫情撒娇-1-1,user,generic/不同情绪音色/女-常规-矫情撒娇-1-1.wav,女-常规-矫情撒娇-1-1,不同情绪音色,zh,Female,,,,user-provided (no license metadata),wav,3.112
+U150,女-常规-绘声绘色,user,generic/不同情绪音色/女-常规-绘声绘色.wav,女-常规-绘声绘色,不同情绪音色,zh,Female,,,,user-provided (no license metadata),wav,3.559
+U151,女-悲伤-大声-1,user,generic/不同情绪音色/女-悲伤-大声-1.wav,女-悲伤-大声-1,不同情绪音色,zh,Female,,,,user-provided (no license metadata),wav,5.703
+U152,女-积极-1-1,user,generic/不同情绪音色/女-积极-1-1.wav,女-积极-1-1,不同情绪音色,zh,Female,,,,user-provided (no license metadata),wav,4.18
+U153,客栈老板-热情,user,generic/不同情绪音色/客栈老板-热情.wav,客栈老板-热情,不同情绪音色,zh,unknown,中年,,职场,user-provided (no license metadata),wav,7.5
+U154,男-万金油、路人,user,generic/不同情绪音色/男-万金油、路人.wav,男-万金油、路人,不同情绪音色,zh,Male,,,,user-provided (no license metadata),wav,5.02
+U155,男-不着调、滑头,user,generic/不同情绪音色/男-不着调、滑头.wav,男-不着调、滑头,不同情绪音色,zh,Male,,狡黠;搞笑,,user-provided (no license metadata),wav,5.774
+U156,男-中音、幽默、滑头,user,generic/不同情绪音色/男-中音、幽默、滑头.wav,男-中音、幽默、滑头,不同情绪音色,zh,Male,,狡黠;搞笑,,user-provided (no license metadata),wav,5.06
+U157,男-中音、正直、开明,user,generic/不同情绪音色/男-中音、正直、开明.wav,男-中音、正直、开明,不同情绪音色,zh,Male,,正经,,user-provided (no license metadata),wav,5.9
+U158,男-中音、清亮、潇洒,user,generic/不同情绪音色/男-中音、清亮、潇洒.wav,男-中音、清亮、潇洒,不同情绪音色,zh,Male,,明亮,,user-provided (no license metadata),wav,3.66
+U159,男-低音、正派、冷静,user,generic/不同情绪音色/男-低音、正派、冷静.wav,男-低音、正派、冷静,不同情绪音色,zh,Male,,正经;低沉;稳重,,user-provided (no license metadata),wav,4.418
+U160,男-偏中性 中音 干练,user,generic/不同情绪音色/男-偏中性 中音 干练.wav,男-偏中性 中音 干练,不同情绪音色,zh,Male,,,,user-provided (no license metadata),wav,7.08
+U161,男-傲慢、狂妄,user,generic/不同情绪音色/男-傲慢、狂妄.wav,男-傲慢、狂妄,不同情绪音色,zh,Male,,强势,,user-provided (no license metadata),wav,2.82
+U162,男-儒雅、温柔、体贴,user,generic/不同情绪音色/男-儒雅、温柔、体贴.wav,男-儒雅、温柔、体贴,不同情绪音色,zh,Male,,温柔;稳重,,user-provided (no license metadata),wav,3.46
+U163,男-古板严厉、爱说教,user,generic/不同情绪音色/男-古板严厉、爱说教.wav,男-古板严厉、爱说教,不同情绪音色,zh,Male,,,,user-provided (no license metadata),wav,7.18
+U164,男-帅气单纯 冷峻淡漠,user,generic/不同情绪音色/男-帅气单纯 冷峻淡漠.wav,男-帅气单纯 冷峻淡漠,不同情绪音色,zh,Male,,,,user-provided (no license metadata),wav,7.301
+U165,男-带面罩效果感 铿锵,user,generic/不同情绪音色/男-带面罩效果感 铿锵.wav,男-带面罩效果感 铿锵,不同情绪音色,zh,Male,,,,user-provided (no license metadata),wav,7.948
+U166,男-常规-亲切-1-1,user,generic/不同情绪音色/男-常规-亲切-1-1.wav,男-常规-亲切-1-1,不同情绪音色,zh,Male,,温柔,,user-provided (no license metadata),wav,5.88
+U167,男-常规-清冷无情-3-1,user,generic/不同情绪音色/男-常规-清冷无情-3-1.wav,男-常规-清冷无情-3-1,不同情绪音色,zh,Male,,清冷,,user-provided (no license metadata),wav,7.842
+U168,男-常规-绘声绘色-1-1,user,generic/不同情绪音色/男-常规-绘声绘色-1-1.wav,男-常规-绘声绘色-1-1,不同情绪音色,zh,Male,,,,user-provided (no license metadata),wav,3.877
+U169,男-悲伤-大声-3-1,user,generic/不同情绪音色/男-悲伤-大声-3-1.wav,男-悲伤-大声-3-1,不同情绪音色,zh,Male,,,,user-provided (no license metadata),wav,4.8
+U170,男-柔和 优雅 温柔,user,generic/不同情绪音色/男-柔和 优雅 温柔.wav,男-柔和 优雅 温柔,不同情绪音色,zh,Male,,温柔,,user-provided (no license metadata),wav,5.888
+U171,男-气愤,user,generic/不同情绪音色/男-气愤.wav,男-气愤,不同情绪音色,zh,Male,,,,user-provided (no license metadata),wav,5.991
+U172,男-活力积极 顺滑不黏腻,user,generic/不同情绪音色/男-活力积极 顺滑不黏腻.wav,男-活力积极 顺滑不黏腻,不同情绪音色,zh,Male,,,,user-provided (no license metadata),wav,6.625
+U173,男-清冷刻薄、傲慢自大,user,generic/不同情绪音色/男-清冷刻薄、傲慢自大.wav,男-清冷刻薄、傲慢自大,不同情绪音色,zh,Male,,强势;清冷,,user-provided (no license metadata),wav,3.62
+U174,男-潇洒不羁、风流倜傥,user,generic/不同情绪音色/男-潇洒不羁、风流倜傥.wav,男-潇洒不羁、风流倜傥,不同情绪音色,zh,Male,,,,user-provided (no license metadata),wav,7.62
+U175,男-疯癫、失去理智,user,generic/不同情绪音色/男-疯癫、失去理智.wav,男-疯癫、失去理智,不同情绪音色,zh,Male,,反派,怪物,user-provided (no license metadata),wav,8.543
+U176,男-矫情撒娇,user,generic/不同情绪音色/男-矫情撒娇.wav,男-矫情撒娇,不同情绪音色,zh,Male,,,,user-provided (no license metadata),wav,2.657
+U177,男-积极的弟弟 认真亲切,user,generic/不同情绪音色/男-积极的弟弟 认真亲切.wav,男-积极的弟弟 认真亲切,不同情绪音色,zh,Male,,温柔,,user-provided (no license metadata),wav,5.826
+U178,男-莽撞、纨绔、,user,generic/不同情绪音色/男-莽撞、纨绔、.wav,男-莽撞、纨绔、,不同情绪音色,zh,Male,,,,user-provided (no license metadata),wav,4.219
+U179,男-骄纵傲气，小正经,user,generic/不同情绪音色/男-骄纵傲气，小正经.wav,男-骄纵傲气，小正经,不同情绪音色,zh,Male,,正经;稳重,,user-provided (no license metadata),wav,1.873
+U180,男小贩叫卖-热情,user,generic/不同情绪音色/男小贩叫卖-热情.wav,男小贩叫卖-热情,不同情绪音色,zh,Male,,,,user-provided (no license metadata),wav,5.66
+U181,CCTV13新闻频道-播报女-据气象部门最新预报，今年第12号台风杜苏芮正在向我国东南沿海靠近，预计将于明天凌晨登陆。各,user,generic/克隆参考音色/400个火爆音色/CCTV13新闻频道-播报女-据气象部门最新预报，今年第12号台风杜苏芮正在向我国东南沿海靠近，预计将于明天凌晨登陆。各.mp3,CCTV13新闻频道-播报女-据气象部门最新预报，今年第12号台风杜苏芮正在向我国东南沿海靠近，预计将于明天凌晨登陆。各,克隆参考音色,zh,Female,,播音,新闻,user-provided (no license metadata),mp3,15.472
+U182,刘双双-大家好呀，今天想和你们分享一个小故事。其实每个人都会遇到困难的时候，但请记住，坚持下去就会看到希望。就像我之前经,user,generic/克隆参考音色/400个火爆音色/刘双双-大家好呀，今天想和你们分享一个小故事。其实每个人都会遇到困难的时候，但请记住，坚持下去就会看到希望。就像我之前经.mp3,刘双双-大家好呀，今天想和你们分享一个小故事。其实每个人都会遇到困难的时候，但请记住，坚持下去就会看到希望。就像我之前经,克隆参考音色,zh,unknown,,,故事,user-provided (no license metadata),mp3,14.245
+U183,历史解说-你是个普通的商人，却不慎卷入一场官司。衙门里，你跪在冰冷的地砖上，看着那些趾高气扬的差役。他们随意翻看你的供词,user,generic/克隆参考音色/400个火爆音色/历史解说-你是个普通的商人，却不慎卷入一场官司。衙门里，你跪在冰冷的地砖上，看着那些趾高气扬的差役。他们随意翻看你的供词.mp3,历史解说-你是个普通的商人，却不慎卷入一场官司。衙门里，你跪在冰冷的地砖上，看着那些趾高气扬的差役。他们随意翻看你的供词,克隆参考音色,zh,unknown,,播音,解说,user-provided (no license metadata),mp3,14.393
+U184,周涛-纪录片中国-在这片古老的土地上，千年文明绵延不绝。层层梯田如同天梯般攀升，勤劳的农人在这里谱写着岁月的篇章。这是中,user,generic/克隆参考音色/400个火爆音色/周涛-纪录片中国-在这片古老的土地上，千年文明绵延不绝。层层梯田如同天梯般攀升，勤劳的农人在这里谱写着岁月的篇章。这是中.mp3,周涛-纪录片中国-在这片古老的土地上，千年文明绵延不绝。层层梯田如同天梯般攀升，勤劳的农人在这里谱写着岁月的篇章。这是中,克隆参考音色,zh,unknown,,播音,记录片,user-provided (no license metadata),mp3,16.726
+U185,央视女主持人-就在今天，中国科学院张教授团队突破性研发出新一代智能医疗机器人，实现远程手术精准治疗。这项技术让偏远地区的,user,generic/克隆参考音色/400个火爆音色/央视女主持人-就在今天，中国科学院张教授团队突破性研发出新一代智能医疗机器人，实现远程手术精准治疗。这项技术让偏远地区的.mp3,央视女主持人-就在今天，中国科学院张教授团队突破性研发出新一代智能医疗机器人，实现远程手术精准治疗。这项技术让偏远地区的,克隆参考音色,zh,Female,青年,播音,主持;学科,user-provided (no license metadata),mp3,18.286
+U186,央视播音腔1-今天的大美中国让我们一起走进湖北-由微信公众号Aruanjian888收集整理,user,generic/克隆参考音色/400个火爆音色/央视播音腔1-今天的大美中国让我们一起走进湖北-由微信公众号Aruanjian888收集整理.mp3,央视播音腔1-今天的大美中国让我们一起走进湖北-由微信公众号Aruanjian888收集整理,克隆参考音色,zh,unknown,,播音,,user-provided (no license metadata),mp3,3.77
+U187,女主1-今天想和大家分享一个小故事。生活中总会遇到困难，但每次经历都是成长。记得上周遇到一件事，让我明白了坚持的重要性。,user,generic/克隆参考音色/400个火爆音色/女主1-今天想和大家分享一个小故事。生活中总会遇到困难，但每次经历都是成长。记得上周遇到一件事，让我明白了坚持的重要性。.mp3,女主1-今天想和大家分享一个小故事。生活中总会遇到困难，但每次经历都是成长。记得上周遇到一件事，让我明白了坚持的重要性。,克隆参考音色,zh,Female,青年,,故事,user-provided (no license metadata),mp3,11.371
+U188,影视自媒体解说-深夜加班的保安发现监控里出现了诡异的一幕，明明空无一人的走廊里，却有一个黑影在来回走动。更让人毛骨悚然的,user,generic/克隆参考音色/400个火爆音色/影视自媒体解说-深夜加班的保安发现监控里出现了诡异的一幕，明明空无一人的走廊里，却有一个黑影在来回走动。更让人毛骨悚然的.mp3,影视自媒体解说-深夜加班的保安发现监控里出现了诡异的一幕，明明空无一人的走廊里，却有一个黑影在来回走动。更让人毛骨悚然的,克隆参考音色,zh,unknown,,播音,解说,user-provided (no license metadata),mp3,12.983
+U189,影视解说-今天为大家解说一部经典悬疑片。故事开始于一个平静的小镇，一具神秘尸体的出现打破了这里的宁静。年轻警探马克循着线,user,generic/克隆参考音色/400个火爆音色/影视解说-今天为大家解说一部经典悬疑片。故事开始于一个平静的小镇，一具神秘尸体的出现打破了这里的宁静。年轻警探马克循着线.mp3,影视解说-今天为大家解说一部经典悬疑片。故事开始于一个平静的小镇，一具神秘尸体的出现打破了这里的宁静。年轻警探马克循着线,克隆参考音色,zh,unknown,,播音,解说;故事,user-provided (no license metadata),mp3,15.491
+U190,影视解说-说实话，现在的网剧质量真是越来越差了。编剧为了省事，剧情全是复制粘贴，男主角非富即贵，女主角不是傻白甜就是霸道,user,generic/克隆参考音色/400个火爆音色/影视解说-说实话，现在的网剧质量真是越来越差了。编剧为了省事，剧情全是复制粘贴，男主角非富即贵，女主角不是傻白甜就是霸道.mp3,影视解说-说实话，现在的网剧质量真是越来越差了。编剧为了省事，剧情全是复制粘贴，男主角非富即贵，女主角不是傻白甜就是霸道,克隆参考音色,zh,unknown,青年,明亮;霸总;播音,解说,user-provided (no license metadata),mp3,13.218
+U191,撒贝宁-各位观众朋友们，知识就像一把钥匙，它不仅能打开智慧的大门，更能让我们看到不一样的风景。很多人问我：为什么要学习？,user,generic/克隆参考音色/400个火爆音色/撒贝宁-各位观众朋友们，知识就像一把钥匙，它不仅能打开智慧的大门，更能让我们看到不一样的风景。很多人问我：为什么要学习？.mp3,撒贝宁-各位观众朋友们，知识就像一把钥匙，它不仅能打开智慧的大门，更能让我们看到不一样的风景。很多人问我：为什么要学习？,克隆参考音色,zh,unknown,,,,user-provided (no license metadata),mp3,13.819
+U192,新闻主播男-据气象部门最新预报，本周我国南方地区将迎来新一轮强降雨天气。各地政府已启动防汛预案，提醒广大市民注意防范。目,user,generic/克隆参考音色/400个火爆音色/新闻主播男-据气象部门最新预报，本周我国南方地区将迎来新一轮强降雨天气。各地政府已启动防汛预案，提醒广大市民注意防范。目.mp3,新闻主播男-据气象部门最新预报，本周我国南方地区将迎来新一轮强降雨天气。各地政府已启动防汛预案，提醒广大市民注意防范。目,克隆参考音色,zh,Male,,播音,新闻;主播,user-provided (no license metadata),mp3,18.111
+U193,新闻女主持人-各位观众晚上好，今天是五月十五日，星期三。首都北京天气晴朗，气温宜人。据气象部门预报，明天将有短时阵雨，出,user,generic/克隆参考音色/400个火爆音色/新闻女主持人-各位观众晚上好，今天是五月十五日，星期三。首都北京天气晴朗，气温宜人。据气象部门预报，明天将有短时阵雨，出.mp3,新闻女主持人-各位观众晚上好，今天是五月十五日，星期三。首都北京天气晴朗，气温宜人。据气象部门预报，明天将有短时阵雨，出,克隆参考音色,zh,Female,青年,播音;方言,新闻;主持,user-provided (no license metadata),mp3,14.663
+U194,新闻跑量-据最新消息，本市将于下周启动新一轮垃圾分类宣传活动。活动将在各社区设立咨询点，提供分类指导服务。市环保局表示，,user,generic/克隆参考音色/400个火爆音色/新闻跑量-据最新消息，本市将于下周启动新一轮垃圾分类宣传活动。活动将在各社区设立咨询点，提供分类指导服务。市环保局表示，.mp3,新闻跑量-据最新消息，本市将于下周启动新一轮垃圾分类宣传活动。活动将在各社区设立咨询点，提供分类指导服务。市环保局表示，,克隆参考音色,zh,unknown,,播音,新闻,user-provided (no license metadata),mp3,15.472
+U195,李玫瑾-一岁以后一定要给孩子讲睡前故事！ 千万不要让孩子大脑发育的黄金期在电视旁和手机前浪费掉-由微信公众号Aruanj,user,generic/克隆参考音色/400个火爆音色/李玫瑾-一岁以后一定要给孩子讲睡前故事！ 千万不要让孩子大脑发育的黄金期在电视旁和手机前浪费掉-由微信公众号Aruanj.mp3,李玫瑾-一岁以后一定要给孩子讲睡前故事！ 千万不要让孩子大脑发育的黄金期在电视旁和手机前浪费掉-由微信公众号Aruanj,克隆参考音色,zh,unknown,孩童,,故事,user-provided (no license metadata),mp3,7.714
+U196,民间故事666-大家好啊，今天给大家讲一个有意思的民间故事。从前有个老实巴交的樵夫，在山里砍柴时发现了一个神奇的葫芦，没,user,generic/克隆参考音色/400个火爆音色/民间故事666-大家好啊，今天给大家讲一个有意思的民间故事。从前有个老实巴交的樵夫，在山里砍柴时发现了一个神奇的葫芦，没.mp3,民间故事666-大家好啊，今天给大家讲一个有意思的民间故事。从前有个老实巴交的樵夫，在山里砍柴时发现了一个神奇的葫芦，没,克隆参考音色,zh,unknown,,,故事,user-provided (no license metadata),mp3,18.233
+U197,温柔男声·讲故事-傍晚时分，我静静地坐在院子里，看着天空慢慢变成粉红色。远处的白云像棉花糖一样轻柔，微风轻轻吹过，带来了,user,generic/克隆参考音色/400个火爆音色/温柔男声·讲故事-傍晚时分，我静静地坐在院子里，看着天空慢慢变成粉红色。远处的白云像棉花糖一样轻柔，微风轻轻吹过，带来了.mp3,温柔男声·讲故事-傍晚时分，我静静地坐在院子里，看着天空慢慢变成粉红色。远处的白云像棉花糖一样轻柔，微风轻轻吹过，带来了,克隆参考音色,zh,Male,,温柔,故事,user-provided (no license metadata),mp3,12.965
+U198,王琨-我给你讲个福建商人的故事。有个做生意的爸爸带着十岁的儿子去批发市场，看到一个摊位亏本甩货。儿子说：爸爸，这家亏本，,user,generic/克隆参考音色/400个火爆音色/王琨-我给你讲个福建商人的故事。有个做生意的爸爸带着十岁的儿子去批发市场，看到一个摊位亏本甩货。儿子说：爸爸，这家亏本，.mp3,王琨-我给你讲个福建商人的故事。有个做生意的爸爸带着十岁的儿子去批发市场，看到一个摊位亏本甩货。儿子说：爸爸，这家亏本，,克隆参考音色,zh,Male,,,故事;家庭,user-provided (no license metadata),mp3,17.502
+U199,电台女生-亲爱的听众朋友们，晚上好！今晚的音乐时光又和大家见面啦。外面下着淅淅沥沥的小雨，不如就让我们一起听着舒缓的音乐,user,generic/克隆参考音色/400个火爆音色/电台女生-亲爱的听众朋友们，晚上好！今晚的音乐时光又和大家见面啦。外面下着淅淅沥沥的小雨，不如就让我们一起听着舒缓的音乐.mp3,电台女生-亲爱的听众朋友们，晚上好！今晚的音乐时光又和大家见面啦。外面下着淅淅沥沥的小雨，不如就让我们一起听着舒缓的音乐,克隆参考音色,zh,Female,,,主持,user-provided (no license metadata),mp3,17.371
+U200,男鸡蛋主持人-大家好！欢迎来到今天的直播间。我是你们的老朋友鸡蛋主持人。今天我们准备了超多精彩内容，还有惊喜抽奖等着大家,user,generic/克隆参考音色/400个火爆音色/男鸡蛋主持人-大家好！欢迎来到今天的直播间。我是你们的老朋友鸡蛋主持人。今天我们准备了超多精彩内容，还有惊喜抽奖等着大家.mp3,男鸡蛋主持人-大家好！欢迎来到今天的直播间。我是你们的老朋友鸡蛋主持人。今天我们准备了超多精彩内容，还有惊喜抽奖等着大家,克隆参考音色,zh,Male,,播音,主持,user-provided (no license metadata),mp3,11.11
+U201,短剧解说-今天我们要讲的是一个关于背叛与救赎的故事。女主角小芳本是一个普通白领，却意外发现公司高层的惊天秘密。她究竟该选,user,generic/克隆参考音色/400个火爆音色/短剧解说-今天我们要讲的是一个关于背叛与救赎的故事。女主角小芳本是一个普通白领，却意外发现公司高层的惊天秘密。她究竟该选.mp3,短剧解说-今天我们要讲的是一个关于背叛与救赎的故事。女主角小芳本是一个普通白领，却意外发现公司高层的惊天秘密。她究竟该选,克隆参考音色,zh,Female,青年,播音,解说;故事;职场,user-provided (no license metadata),mp3,11.598
+U202,纪录片-在这片广袤的草原上，成群的藏羚羊正在进行着它们的年度迁徙。它们要跨越险峻的山脉，穿过湍急的河流，走过人迹罕至的荒,user,generic/克隆参考音色/400个火爆音色/纪录片-在这片广袤的草原上，成群的藏羚羊正在进行着它们的年度迁徙。它们要跨越险峻的山脉，穿过湍急的河流，走过人迹罕至的荒.mp3,纪录片-在这片广袤的草原上，成群的藏羚羊正在进行着它们的年度迁徙。它们要跨越险峻的山脉，穿过湍急的河流，走过人迹罕至的荒,克隆参考音色,zh,unknown,,播音,记录片,user-provided (no license metadata),mp3,21.211
+U203,纪录片男声-在这片广袤的青藏高原上，平均海拔超过四千米，空气稀薄而纯净。这里不仅是地球第三极，更是众多珍稀物种的天堂。随,user,generic/克隆参考音色/400个火爆音色/纪录片男声-在这片广袤的青藏高原上，平均海拔超过四千米，空气稀薄而纯净。这里不仅是地球第三极，更是众多珍稀物种的天堂。随.mp3,纪录片男声-在这片广袤的青藏高原上，平均海拔超过四千米，空气稀薄而纯净。这里不仅是地球第三极，更是众多珍稀物种的天堂。随,克隆参考音色,zh,Male,,播音,记录片,user-provided (no license metadata),mp3,18.477
+U204,解说-精彩！右路突破，妙传中路，球员快速插上，一记凌空抽射，球直奔球门死角！守门员鱼跃扑救已经来不及了，球网轰然震动！这,user,generic/克隆参考音色/400个火爆音色/解说-精彩！右路突破，妙传中路，球员快速插上，一记凌空抽射，球直奔球门死角！守门员鱼跃扑救已经来不及了，球网轰然震动！这.mp3,解说-精彩！右路突破，妙传中路，球员快速插上，一记凌空抽射，球直奔球门死角！守门员鱼跃扑救已经来不及了，球网轰然震动！这,克隆参考音色,zh,unknown,,播音,解说,user-provided (no license metadata),mp3,12.207
+U205,解说—魔魔,user,generic/克隆参考音色/400个火爆音色/解说—魔魔.WAV,解说—魔魔,克隆参考音色,zh,unknown,,播音,解说;怪物,user-provided (no license metadata),wav,9.242
+U206,詩函-春日的午后，阳光温柔地洒在窗前，我静静地翻开一本旧书，细细品味字里行间的韵味。每一页都仿佛在诉说着时光的故事，让人,user,generic/克隆参考音色/400个火爆音色/詩函-春日的午后，阳光温柔地洒在窗前，我静静地翻开一本旧书，细细品味字里行间的韵味。每一页都仿佛在诉说着时光的故事，让人.mp3,詩函-春日的午后，阳光温柔地洒在窗前，我静静地翻开一本旧书，细细品味字里行间的韵味。每一页都仿佛在诉说着时光的故事，让人,克隆参考音色,zh,unknown,,温柔;活泼,故事,user-provided (no license metadata),mp3,15.073
+U207,傲娇大佬,user,generic/克隆参考音色/常用配音/傲娇大佬.WAV,傲娇大佬,克隆参考音色,zh,unknown,,,,user-provided (no license metadata),wav,14.907
+U208,女生,user,generic/克隆参考音色/常用配音/女生.wav,女生,克隆参考音色,zh,Female,,,,user-provided (no license metadata),wav,1.451
+U209,小女孩,user,generic/克隆参考音色/常用配音/小女孩.WAV,小女孩,克隆参考音色,zh,Female,,,,user-provided (no license metadata),wav,18.715
+U210,沙雕男,user,generic/克隆参考音色/常用配音/沙雕男.WAV,沙雕男,克隆参考音色,zh,Male,,搞笑,,user-provided (no license metadata),wav,16.3
+U211,男,user,generic/克隆参考音色/常用配音/男.wav,男,克隆参考音色,zh,Male,,,,user-provided (no license metadata),wav,2.036
+U212,老奶奶,user,generic/克隆参考音色/常用配音/老奶奶.WAV,老奶奶,克隆参考音色,zh,Female,老年,,家庭;老人,user-provided (no license metadata),wav,14.28
+U213,解说2男,user,generic/克隆参考音色/常用配音/解说2男.WAV,解说2男,克隆参考音色,zh,Male,,播音,解说,user-provided (no license metadata),wav,13.003
+U214,记录片 男声,user,generic/克隆参考音色/常用配音/记录片 男声.WAV,记录片 男声,克隆参考音色,zh,Male,,,记录片,user-provided (no license metadata),wav,17.554
+U215,道士,user,generic/克隆参考音色/常用配音/道士.WAV,道士,克隆参考音色,zh,unknown,,,,user-provided (no license metadata),wav,15.813
+U216,配音正太,user,generic/克隆参考音色/常用配音/配音正太.WAV,配音正太,克隆参考音色,zh,unknown,孩童,,,user-provided (no license metadata),wav,11.378
+U217,女直播,user,generic/克隆参考音色/音色文件/丽娟/女直播.MP3,女直播,克隆参考音色,zh,Female,,,,user-provided (no license metadata),mp3,10.815
+U218,老者男,user,generic/克隆参考音色/音色文件/老头/老者男.wav,老者男,克隆参考音色,zh,Male,老年,,老人,user-provided (no license metadata),wav,5.039
+U219,上海-沪婉,user,generic/音色整理合集/方言/上海-沪婉.wav,上海-沪婉,音色整理合集,zh,unknown,,方言,,user-provided (no license metadata),wav,4.78
+U220,东北-佳妮,user,generic/音色整理合集/方言/东北-佳妮.wav,东北-佳妮,音色整理合集,zh,unknown,,方言,,user-provided (no license metadata),wav,4.076
+U221,东北肉姐,user,generic/音色整理合集/方言/东北肉姐.wav,东北肉姐,音色整理合集,zh,Female,,方言,,user-provided (no license metadata),wav,4.266
+U222,东北霸妹,user,generic/音色整理合集/方言/东北霸妹.wav,东北霸妹,音色整理合集,zh,Female,,方言,,user-provided (no license metadata),wav,3.931
+U223,台普-旭飞,user,generic/音色整理合集/方言/台普-旭飞.wav,台普-旭飞,音色整理合集,zh,unknown,,方言,,user-provided (no license metadata),wav,3.713
+U224,台普-阿豪,user,generic/音色整理合集/方言/台普-阿豪.wav,台普-阿豪,音色整理合集,zh,unknown,,方言,,user-provided (no license metadata),wav,3.364
+U225,台普繁-丽珍,user,generic/音色整理合集/方言/台普繁-丽珍.wav,台普繁-丽珍,音色整理合集,zh,unknown,,方言,,user-provided (no license metadata),wav,4.509
+U226,台普繁-同恩,user,generic/音色整理合集/方言/台普繁-同恩.wav,台普繁-同恩,音色整理合集,zh,unknown,,方言,,user-provided (no license metadata),wav,4.358
+U227,台湾-青青,user,generic/音色整理合集/方言/台湾-青青.wav,台湾-青青,音色整理合集,zh,unknown,,方言,,user-provided (no license metadata),wav,4.291
+U228,四川-小月,user,generic/音色整理合集/方言/四川-小月.wav,四川-小月,音色整理合集,zh,unknown,,方言,,user-provided (no license metadata),wav,4.045
+U229,四川-川怡,user,generic/音色整理合集/方言/四川-川怡.wav,四川-川怡,音色整理合集,zh,unknown,,方言,,user-provided (no license metadata),wav,4.491
+U230,天津-子睿,user,generic/音色整理合集/方言/天津-子睿.wav,天津-子睿,音色整理合集,zh,unknown,,方言,,user-provided (no license metadata),wav,4.111
+U231,山东-明翔,user,generic/音色整理合集/方言/山东-明翔.wav,山东-明翔,音色整理合集,zh,unknown,,方言,,user-provided (no license metadata),wav,3.646
+U232,广西表哥,user,generic/音色整理合集/方言/广西表哥.wav,广西表哥,音色整理合集,zh,unknown,,方言,,user-provided (no license metadata),wav,4.656
+U233,江浙-可童,user,generic/音色整理合集/方言/江浙-可童.wav,江浙-可童,音色整理合集,zh,unknown,,方言,,user-provided (no license metadata),wav,4.612
+U234,江浙-羽哲,user,generic/音色整理合集/方言/江浙-羽哲.wav,江浙-羽哲,音色整理合集,zh,unknown,,方言,,user-provided (no license metadata),wav,4.57
+U235,河南-子登,user,generic/音色整理合集/方言/河南-子登.wav,河南-子登,音色整理合集,zh,unknown,,方言,,user-provided (no license metadata),wav,3.766
+U236,湖南-湘婷,user,generic/音色整理合集/方言/湖南-湘婷.wav,湖南-湘婷,音色整理合集,zh,unknown,,方言,,user-provided (no license metadata),wav,4.65
+U237,潮汕,user,generic/音色整理合集/方言/潮汕.wav,潮汕,音色整理合集,zh,unknown,,方言,,user-provided (no license metadata),wav,5.277
+U238,福南男人,user,generic/音色整理合集/方言/福南男人.wav,福南男人,音色整理合集,zh,Male,,方言,,user-provided (no license metadata),wav,4.054
+U239,粤语-崽崽,user,generic/音色整理合集/方言/粤语-崽崽.wav,粤语-崽崽,音色整理合集,zh,unknown,,方言,,user-provided (no license metadata),wav,5.6
+U240,粤语-桃子,user,generic/音色整理合集/方言/粤语-桃子.wav,粤语-桃子,音色整理合集,zh,unknown,,方言,,user-provided (no license metadata),wav,5.055
+U241,粤语-毛洁,user,generic/音色整理合集/方言/粤语-毛洁.wav,粤语-毛洁,音色整理合集,zh,unknown,,方言,,user-provided (no license metadata),wav,4.136
+U242,粤语-沐松,user,generic/音色整理合集/方言/粤语-沐松.wav,粤语-沐松,音色整理合集,zh,unknown,,方言,,user-provided (no license metadata),wav,5.043
+U243,西安-秦研,user,generic/音色整理合集/方言/西安-秦研.wav,西安-秦研,音色整理合集,zh,unknown,,方言,,user-provided (no license metadata),wav,4.835
+U244,重庆-江晨,user,generic/音色整理合集/方言/重庆-江晨.wav,重庆-江晨,音色整理合集,zh,unknown,,方言,,user-provided (no license metadata),wav,4.8
+U245,重庆-渝萱,user,generic/音色整理合集/方言/重庆-渝萱.wav,重庆-渝萱,音色整理合集,zh,unknown,,方言,,user-provided (no license metadata),wav,4.644
+U246,陕西-云舒,user,generic/音色整理合集/方言/陕西-云舒.wav,陕西-云舒,音色整理合集,zh,unknown,,方言,,user-provided (no license metadata),wav,5.501
+U247,故事-叔君,user,generic/音色整理合集/热门音色/故事-叔君.wav,故事-叔君,音色整理合集,zh,Male,,,故事,user-provided (no license metadata),wav,19.909
+U248,阿生-解说beta,user,generic/音色整理合集/热门音色/阿生-解说beta.wav,阿生-解说beta,音色整理合集,zh,unknown,,播音,解说,user-provided (no license metadata),wav,3.879
+U249,不羁少爷,user,generic/音色整理合集/角色扮演/不羁少爷.wav,不羁少爷,音色整理合集,zh,Male,,,,user-provided (no license metadata),wav,4.304
+U250,俏皮公主,user,generic/音色整理合集/角色扮演/俏皮公主.wav,俏皮公主,音色整理合集,zh,Female,,活泼,,user-provided (no license metadata),wav,4.431
+U251,俏皮姐姐,user,generic/音色整理合集/角色扮演/俏皮姐姐.wav,俏皮姐姐,音色整理合集,zh,Female,,活泼,,user-provided (no license metadata),wav,4.821
+U252,偏执弟弟,user,generic/音色整理合集/角色扮演/偏执弟弟.wav,偏执弟弟,音色整理合集,zh,Male,,,,user-provided (no license metadata),wav,4.393
+U253,傲娇女王,user,generic/音色整理合集/角色扮演/傲娇女王.wav,傲娇女王,音色整理合集,zh,Female,成年,,,user-provided (no license metadata),wav,4.975
+U254,元气男友,user,generic/音色整理合集/角色扮演/元气男友.wav,元气男友,音色整理合集,zh,Male,青年,活泼,,user-provided (no license metadata),wav,4.64
+U255,冰山女王,user,generic/音色整理合集/角色扮演/冰山女王.wav,冰山女王,音色整理合集,zh,Female,成年,冷酷,,user-provided (no license metadata),wav,5.086
+U256,冷漠总裁,user,generic/音色整理合集/角色扮演/冷漠总裁.wav,冷漠总裁,音色整理合集,zh,Male,成年,清冷;霸总,,user-provided (no license metadata),wav,3.484
+U257,冷面霸总,user,generic/音色整理合集/角色扮演/冷面霸总.wav,冷面霸总,音色整理合集,zh,Male,成年,冷酷;霸总,,user-provided (no license metadata),wav,3.649
+U258,叛逆青年,user,generic/音色整理合集/角色扮演/叛逆青年.wav,叛逆青年,音色整理合集,zh,unknown,青年,,年龄,user-provided (no license metadata),wav,4.008
+U259,唠嗑大爷,user,generic/音色整理合集/角色扮演/唠嗑大爷.wav,唠嗑大爷,音色整理合集,zh,Male,,,,user-provided (no license metadata),wav,6.029
+U260,固执男友,user,generic/音色整理合集/角色扮演/固执男友.wav,固执男友,音色整理合集,zh,Male,青年,,,user-provided (no license metadata),wav,3.681
+U261,奶糖弟弟,user,generic/音色整理合集/角色扮演/奶糖弟弟.wav,奶糖弟弟,音色整理合集,zh,unknown,,,,user-provided (no license metadata),wav,3.059
+U262,娇媚女神,user,generic/音色整理合集/角色扮演/娇媚女神.wav,娇媚女神,音色整理合集,zh,Female,,御姐,,user-provided (no license metadata),wav,5.067
+U263,娇媚萝莉,user,generic/音色整理合集/角色扮演/娇媚萝莉.wav,娇媚萝莉,音色整理合集,zh,Female,孩童,可爱;御姐,,user-provided (no license metadata),wav,3.735
+U264,娇弱弟弟,user,generic/音色整理合集/角色扮演/娇弱弟弟.wav,娇弱弟弟,音色整理合集,zh,Male,,,,user-provided (no license metadata),wav,4.078
+U265,少年统帅,user,generic/音色整理合集/角色扮演/少年统帅.wav,少年统帅,音色整理合集,zh,Male,少年,,年龄,user-provided (no license metadata),wav,3.859
+U266,开朗妹妹,user,generic/音色整理合集/角色扮演/开朗妹妹.wav,开朗妹妹,音色整理合集,zh,Female,,活泼,,user-provided (no license metadata),wav,4.184
+U267,得道高僧,user,generic/音色整理合集/角色扮演/得道高僧.wav,得道高僧,音色整理合集,zh,unknown,,,,user-provided (no license metadata),wav,7.408
+U268,志气小伙,user,generic/音色整理合集/角色扮演/志气小伙.wav,志气小伙,音色整理合集,zh,unknown,少年,,,user-provided (no license metadata),wav,3.735
+U269,悄语男友,user,generic/音色整理合集/角色扮演/悄语男友.wav,悄语男友,音色整理合集,zh,Male,青年,,,user-provided (no license metadata),wav,4.898
+U270,成熟白领,user,generic/音色整理合集/角色扮演/成熟白领.wav,成熟白领,音色整理合集,zh,unknown,成年,御姐,职场,user-provided (no license metadata),wav,4.461
+U271,文弱书生,user,generic/音色整理合集/角色扮演/文弱书生.wav,文弱书生,音色整理合集,zh,unknown,,,古装,user-provided (no license metadata),wav,5.246
+U272,柔情盟主,user,generic/音色整理合集/角色扮演/柔情盟主.wav,柔情盟主,音色整理合集,zh,unknown,,,,user-provided (no license metadata),wav,4.442
+U273,温吞少爷,user,generic/音色整理合集/角色扮演/温吞少爷.wav,温吞少爷,音色整理合集,zh,Male,,,,user-provided (no license metadata),wav,3.966
+U274,温暖御姐,user,generic/音色整理合集/角色扮演/温暖御姐.wav,温暖御姐,音色整理合集,zh,Female,成年,温柔;御姐,,user-provided (no license metadata),wav,4.298
+U275,温润君子,user,generic/音色整理合集/角色扮演/温润君子.wav,温润君子,音色整理合集,zh,unknown,,温柔,,user-provided (no license metadata),wav,5.12
+U276,玉面公子,user,generic/音色整理合集/角色扮演/玉面公子.wav,玉面公子,音色整理合集,zh,Male,,,,user-provided (no license metadata),wav,4.374
+U277,甜心少女,user,generic/音色整理合集/角色扮演/甜心少女.wav,甜心少女,音色整理合集,zh,Female,少年,明亮,年龄,user-provided (no license metadata),wav,5.127
+U278,知性御姐,user,generic/音色整理合集/角色扮演/知性御姐.wav,知性御姐,音色整理合集,zh,Female,成年,御姐,,user-provided (no license metadata),wav,4.695
+U279,稚嫩少女,user,generic/音色整理合集/角色扮演/稚嫩少女.wav,稚嫩少女,音色整理合集,zh,Female,少年,,年龄,user-provided (no license metadata),wav,5.119
+U280,纯情闺蜜,user,generic/音色整理合集/角色扮演/纯情闺蜜.wav,纯情闺蜜,音色整理合集,zh,Female,青年,,,user-provided (no license metadata),wav,12.05
+U281,耿直君子,user,generic/音色整理合集/角色扮演/耿直君子.wav,耿直君子,音色整理合集,zh,unknown,,,,user-provided (no license metadata),wav,3.852
+U282,超嗲萌妹,user,generic/音色整理合集/角色扮演/超嗲萌妹.wav,超嗲萌妹,音色整理合集,zh,Female,,可爱,,user-provided (no license metadata),wav,4.274
+U283,软糯萝莉,user,generic/音色整理合集/角色扮演/软糯萝莉.wav,软糯萝莉,音色整理合集,zh,Female,孩童,可爱,,user-provided (no license metadata),wav,5.301
+U284,逍遥浪客,user,generic/音色整理合集/角色扮演/逍遥浪客.wav,逍遥浪客,音色整理合集,zh,unknown,,,,user-provided (no license metadata),wav,4.194
+U285,阳光少年,user,generic/音色整理合集/角色扮演/阳光少年.wav,阳光少年,音色整理合集,zh,Male,少年,活泼,年龄,user-provided (no license metadata),wav,4.423
+U286,阳光甜心,user,generic/音色整理合集/角色扮演/阳光甜心.wav,阳光甜心,音色整理合集,zh,unknown,,活泼;明亮,,user-provided (no license metadata),wav,4.421
+U287,阴险男主,user,generic/音色整理合集/角色扮演/阴险男主.wav,阴险男主,音色整理合集,zh,Male,青年,狡黠;反派,,user-provided (no license metadata),wav,8.869
+U288,霸道哥哥,user,generic/音色整理合集/角色扮演/霸道哥哥.wav,霸道哥哥,音色整理合集,zh,Male,,霸总,,user-provided (no license metadata),wav,3.619
+U289,霸道总裁,user,generic/音色整理合集/角色扮演/霸道总裁.wav,霸道总裁,音色整理合集,zh,Male,成年,霸总,,user-provided (no license metadata),wav,3.979
+U290,青年才俊,user,generic/音色整理合集/角色扮演/青年才俊.wav,青年才俊,音色整理合集,zh,unknown,青年,,年龄,user-provided (no license metadata),wav,3.975
+U291,青春男大,user,generic/音色整理合集/角色扮演/青春男大.wav,青春男大,音色整理合集,zh,Male,少年,,,user-provided (no license metadata),wav,4.281
+U292,高傲少爷,user,generic/音色整理合集/角色扮演/高傲少爷.wav,高傲少爷,音色整理合集,zh,Male,,强势,,user-provided (no license metadata),wav,3.99
+U293,高冷男神,user,generic/音色整理合集/角色扮演/高冷男神.wav,高冷男神,音色整理合集,zh,Male,,冷酷,,user-provided (no license metadata),wav,20.025
+U294,高尚郎君,user,generic/音色整理合集/角色扮演/高尚郎君.wav,高尚郎君,音色整理合集,zh,unknown,,,,user-provided (no license metadata),wav,4.828

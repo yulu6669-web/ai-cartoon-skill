@@ -1,4 +1,4 @@
-# 方法来源（v1.5）
+# 方法来源（v1.6）
 
 本技能的镜头设计与提示词规则，参考了通过 `find-skills` 找到并核验的公开 Agent Skills、官方视频模型提示词指南和用户案例。下面的项目只作为方法论对照；本技能没有安装它们，也没有把它们的全文或代码直接复制进来。规则已改写并合并进本技能自己的流程。
 
@@ -32,6 +32,12 @@
 | [Kling 4.0 guide](https://kling.ai/quickstart/kling-4-model-user-guide?lang=en) / [Kling capability map](https://klingai.com/document-api/guides/capability-map/video.md) | Kling 4.0 原生 3–30 秒、多关键帧/多镜头能力 |
 | [Seedance 2.5 announcement](https://seed.bytedance.com/en/blog/one-take-creation-flexible-referencing-introducing-seedance-2-5) | 单次最长 30 秒、支持续接 |
 | [`smixs/visual-skills@video`](https://github.com/smixs/visual-skills) | 区分创作时长与模型单次时长；短片/长片工作流；不强制固定4秒切分 |
+
+## v1.6 音色资料（本机）
+
+- 音色元数据来自本机 `kokoro-voice-library`：Kokoro-82M-v1.1-zh 103 个合成音色（Apache-2.0，见 `https://huggingface.co/hexgrad/Kokoro-82M-v1.1-zh`），以及用户提供的 294 个通用类型/年龄/情绪/角色/方言/解说音色。
+- 用户提供音色在 `voice-index.csv` 中标记为 `user-provided (no license metadata)`；音色匹配规则是本技能新增的工作流，不是对这些素材的许可声明。
+- 选角原则：先按原文确定人物声音画像和整体基础音色，再按状态/环境查表覆盖；环境音效与换音色文件分开，电话/水下/广播等默认加效果不换人声。
 
 ## v1.2 案例来源
 
