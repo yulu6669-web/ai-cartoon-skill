@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""检查 v2.2 的“生成大段 → 段内分镜 → 台词与表演 → 每段一条多镜提示词”。
+"""检查 v2.3 的“生成大段 → 段内分镜 → 台词与表演 → 每段一条多镜提示词”。
 
 只做结构和基础对账：音色 ID/音频路径不得进入视频提示词；台词归属、内心/旁白
 口型、切镜理由、运镜/分镜是否合理和模型是否支持多镜仍需人工判断。
@@ -16,6 +16,7 @@ SEGMENT_RE = re.compile(
 )
 TIME_RE = re.compile(r"(\d+(?:\.\d+)?)\s*[-–—]\s*(\d+(?:\.\d+)?)\s*秒")
 PROMPT_RANGE_RE = re.compile(r"\[\s*(\d+(?:\.\d+)?)\s*[-–—]\s*(\d+(?:\.\d+)?)\s*秒\s*\]")
+REF_RE = re.compile(r"REF-[A-Za-z0-9_-]+")
 # 视频模型看不懂的音频/音色标识：ID、文件扩展名、库名、参考音频参数。
 AUDIO_REF_RE = re.compile(
     r"(?<![A-Za-z0-9])[KU]\d{3}(?![A-Za-z0-9])"
@@ -99,7 +100,7 @@ def check_file(path: Path) -> tuple[list[str], list[str]]:
         title = f"生成大段 {sid}"
         if duration <= 0:
             errors.append(f"{title}：时长必须为正数。")
-        for label in ("大段剧情任务：", "场次/地点", "段内分镜：", "大段首帧锁定：", "大段尾帧锁定："):
+        for label in ("大段剧情任务：", "场次/地点", "段内分镜：", "参考图绑定：", "大段首帧锁定：", "大段尾帧锁定："):
             if label not in block:
                 errors.append(f"{title}：缺少字段“{label}”。")
         prompt_count = sum(1 for l in block.splitlines() if l.strip().startswith("视频提示词"))
@@ -111,7 +112,7 @@ def check_file(path: Path) -> tuple[list[str], list[str]]:
         if not prompt:
             errors.append(f"{title}：视频提示词为空或没有唯一定位。")
         else:
-            for label in ("【全局】", "【本段开头】", "【本段结束】", "【台词与表演】"):
+            for label in ("【全局】", "【参考图】", "【本段开头】", "【本段结束】", "【台词与表演】"):
                 if label not in prompt:
                     errors.append(f"{title}：视频提示词缺少自足区块“{label}”。")
             if "音色" in prompt:
@@ -127,6 +128,11 @@ def check_file(path: Path) -> tuple[list[str], list[str]]:
         block_refs = sorted(set(AUDIO_REF_RE.findall(block)))
         if block_refs:
             errors.append(f"{title}：大段卡含音频/音色标识 {block_refs}；分镜文件不应出现音色 ID/音频路径。")
+        refs = set(REF_RE.findall(block))
+        if refs:
+            missing_refs = sorted(ref for ref in refs if ref not in (prompt or ""))
+            if missing_refs:
+                warnings.append(f"{title}：参考图槽位 {missing_refs} 出现在大段卡但未写进视频提示词的【参考图】；确认平台能按槽位绑定。")
 
         ranges = [(float(a), float(b)) for a, b in PROMPT_RANGE_RE.findall(prompt)]
         for a, b in ranges:

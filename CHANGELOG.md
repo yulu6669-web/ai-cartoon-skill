@@ -1,5 +1,15 @@
 # Changelog
 
+## v2.3.0 — 2026-12-31
+
+升级来源：用户测试后指出人物/场景/道具图片提示词没有把重要描述全部写进去；图片会作为视频模型参考，必须靠完整提示词和稳定参考图保证大段之间的一致性。
+
+- 新增 `references/image-prompt-contract.md`：图片 prompt 自含、固定识别段（≥80汉字）逐字复用、项目视觉锁、主参考图/设定板、无人空镜、无字无标签、参考图槽位与视频绑定。
+- 重写 `references/entity-extraction.md`、`templates/entity-card.md`：每阶段必须给固定识别段、主参考图 prompt、三/四视图设定板 prompt；场景给主图和五视角（每视角自含）；道具给主图和多角度；附 `REF-...` 槽位清单。
+- 明确图片模型与视频模型一样不读字段表；不能只写“将上述角色做四视图/同上/见上”；参考图不替代文字。
+- 大段格式/检查器增加 `参考图绑定` 和 `【参考图】`；`check_segments.py` 强制检查，并提示槽位没写进 prompt 的情况；读取图片映射与固定识别段。
+- 参考用户附件（deep场景人物提取、三视图、3D真人、道具+角色+场景、30s国漫打斗）及 short-drama-image-prompts、character-design-reference-sheet、character-turnaround-sheet、character-consistency、layer-environments 等公开 skill/资料；只吸收方法，未安装第三方 skill。
+
 ## v2.2.0 — 2026-12-31
 
 升级来源：用户要求小说/作文转专业剧情时禁止改主体、禁止乱加台词；纯画面/打斗需自行扩写专业分镜和特效；并参考抖音分享的打斗 skill 与动漫高级打斗案例。

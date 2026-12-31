@@ -1,4 +1,4 @@
-# 方法来源（v2.2）
+# 方法来源（v2.3）
 
 本技能的镜头设计与提示词规则，参考了通过 `find-skills` 找到并核验的公开 Agent Skills、官方视频模型提示词指南和用户案例。下面的项目只作为方法论对照；本技能没有安装它们，也没有把它们的全文或代码直接复制进来。规则已改写并合并进本技能自己的流程。
 
@@ -47,6 +47,20 @@
 
 
 
+
+
+## v2.3 图片提示词、角色设定板和参考图一致性资料（2026-12-31）
+
+- 用户附件《deep场景，人物提取.txt》：9维外貌、皮肤质感、阶段拆分、四视图、五视角、场景排版、防留白；本技能纠正其“设定板提示词不重述人物/场景全描述”的问题。
+- 用户附件《三视图_(2).txt》《三视图3D漫专用提示词.txt》：三视图+头部/细节设定板、无文字/水印、统一光线/比例；本技能要求把完整人物描述写进每条提示词。
+- 用户附件《道具+角色+场景提取.txt》：纯白背景、正面全身、场景无人、道具/角色/场景结构；补入固定识别段和参考图槽位。
+- 用户附件《3D真人提示词.txt》：写实/3D/古风风格词，作为项目视觉锁的词库；单靠风格词不足以保证人物一致。
+- 用户附件《30s国漫特效打斗.md》：人物参考图锁定（墨渊/血煞对应图片1/图片2）示例。
+- [short-drama-image-prompts](https://github.com/zenstory-ai/drama-skills)（MIT，约6K installs）：图像 prompt 通用顺序、角色/场景/道具板式、字迹/无标签、参考图控制边界。
+- [character-design-reference-sheet](https://skills.sh/spirit-sh/superpowers/character-design-reference-sheet)（19.4K installs）：50+词描述锚点、同一段逐字复用、精确年龄/眼睛颜色/hex、参考图板式。
+- [character-turnaround-sheet](https://skills.sh/mengto/skills/character-turnaround-sheet)（393 installs）：每个设计细节逐字保留、A姿/同尺度/同底线、四视图无文字。
+- [character-consistency](https://skills.sh/svenkatreddy/universal-video-skills/character-consistency)（233 installs）：资产 ID、固定参考卡、不可变特征、参考图与文字分工。
+- [layer-environments](https://skills.sh/layerai/skills/layer-environments)（3.6K installs）：环境设定图的机位高度、景深和清场。
 
 ## v2.2 源文改编、打斗与动漫动作资料（2026-12-31）
 
@@ -110,6 +124,13 @@
 
 
 
+
+
+## v2.3 变化
+
+- 新增图片提示词合同：固定识别段、主参考图+设定板、无字/无人/无标签、稳定 REF 槽位。
+- 参考图不能代替文字；视频段用 `参考图绑定`/`【参考图】`，`【全局】`仍粘贴固定识别段。
+- `check_segments.py` 要求参考图绑定和【参考图】，并检查槽位是否进入 prompt。
 
 ## v2.2 变化
 
