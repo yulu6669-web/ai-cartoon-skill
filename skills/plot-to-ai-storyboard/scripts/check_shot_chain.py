@@ -2,6 +2,7 @@
 """弱/轻量路线检查：直接镜头级首尾帧链，不要求分大段。"""
 from __future__ import annotations
 
+import argparse
 import re
 import sys
 from pathlib import Path
@@ -25,10 +26,11 @@ def field(block: str, name: str) -> str:
 
 
 def main() -> int:
-    if len(sys.argv) != 2:
-        print("用法：check_shot_chain.py <镜头链文件>", file=sys.stderr)
-        return 2
-    path = Path(sys.argv[1])
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("file", type=Path)
+    ap.add_argument("--shots", type=int, default=None, help="用户确认的镜头/小段总数")
+    args = ap.parse_args()
+    path = args.file
     if not path.is_file():
         print(f"找不到文件：{path}", file=sys.stderr)
         return 2
@@ -40,6 +42,8 @@ def main() -> int:
     if not sh:
         print("错误：没有找到“### 镜头 01（5秒）”卡。弱路线直接按镜头，不用先分大段。")
         return 1
+    if args.shots is not None and len(sh) != args.shots:
+        errors.append(f"全片有 {len(sh)} 个镜头/小段，不满足用户确认的 {args.shots} 个。")
     if "关键帧参考图" not in text:
         errors.append("缺少“关键帧参考图”表；首尾帧图像模型需要参考图。")
 
