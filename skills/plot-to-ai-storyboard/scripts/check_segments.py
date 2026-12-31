@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""检查 v2.3.1 的“生成大段 → 段内分镜 → 台词与表演 → 每段一条多镜提示词”。
+"""检查 v2.3.2 的“生成大段 → 段内分镜 → 台词与表演 → 每段一条多镜提示词”。
 
 只做结构和基础对账：音色 ID/音频路径不得进入视频提示词；台词归属、内心/旁白
 口型、切镜理由、运镜/分镜是否合理和模型是否支持多镜仍需人工判断。
@@ -17,6 +17,7 @@ SEGMENT_RE = re.compile(
 TIME_RE = re.compile(r"(\d+(?:\.\d+)?)\s*[-–—]\s*(\d+(?:\.\d+)?)\s*秒")
 PROMPT_RANGE_RE = re.compile(r"\[\s*(\d+(?:\.\d+)?)\s*[-–—]\s*(\d+(?:\.\d+)?)\s*秒\s*\]")
 REF_RE = re.compile(r"REF-[A-Za-z0-9_-]+")
+ZONE_RE = re.compile(r"(?:[A-Z]+-)?[FG]\d+")
 # 视频模型看不懂的音频/音色标识：ID、文件扩展名、库名、参考音频参数。
 AUDIO_REF_RE = re.compile(
     r"(?<![A-Za-z0-9])[KU]\d{3}(?![A-Za-z0-9])"
@@ -159,9 +160,16 @@ def check_file(path: Path, entities_path: Path | None = None) -> tuple[list[str]
         if not prompt:
             errors.append(f"{title}：视频提示词为空或没有唯一定位。")
         else:
-            for label in ("【全局】", "【参考图】", "【本段开头】", "【本段结束】", "【台词与表演】"):
+            for label in ("【场景站位】", "【全局】", "【参考图】", "【本段开头】", "【本段结束】", "【台词与表演】"):
                 if label not in prompt:
                     errors.append(f"{title}：视频提示词缺少自足区块“{label}”。")
+            for token in ("场景框：", "起点：", "终点：", "路线："):
+                if token not in prompt:
+                    errors.append(f"{title}：视频提示词的【场景站位】缺少“{token}”；要写场景框、起点、终点和人物路线。")
+            for label in ("【本段开头】", "【本段结束】"):
+                line = next((l for l in prompt.splitlines() if l.strip().startswith(label)), "")
+                if not ZONE_RE.search(line):
+                    errors.append(f"{title}：{label} 行没有写场景框（如 F1/A-F1/G1）；段首/段尾必须锁定谁在哪个框。")
             if "音色" in prompt:
                 warnings.append(f"{title}：视频提示词出现“音色”。确认它只是表演描述，而不是音色 ID/文件/选声线；直接交给视频模型时应只留台词与情绪。")
 
