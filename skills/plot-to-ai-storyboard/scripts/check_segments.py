@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""检查 v2.3.3 的“生成大段 → 段内分镜 → 台词与表演 → 每段一条多镜提示词”。
+"""检查 v2.4.0 的“生成大段 → 段内分镜 → 台词与表演 → 每段一条多镜提示词”。
 
 只做结构和基础对账：音色 ID/音频路径不得进入视频提示词；台词归属、内心/旁白
 口型、切镜理由、运镜/分镜是否合理和模型是否支持多镜仍需人工判断。
@@ -12,7 +12,7 @@ import sys
 from pathlib import Path
 
 SEGMENT_RE = re.compile(
-    r"^#{0,3}\s*生成大段\s*([A-Za-z0-9_-]+)\s*（\s*约?\s*(\d+(?:\.\d+)?)\s*秒\s*）\s*$"
+    r"^#{0,3}\s*生成大段\s*([A-Za-z0-9_-]+)\s*（\s*(?:固定|目标约|目标|约)?\s*(\d+(?:\.\d+)?)\s*秒\s*）\s*$"
 )
 TIME_RE = re.compile(r"(\d+(?:\.\d+)?)\s*[-–—]\s*(\d+(?:\.\d+)?)\s*秒")
 PROMPT_RANGE_RE = re.compile(r"\[\s*(\d+(?:\.\d+)?)\s*[-–—]\s*(\d+(?:\.\d+)?)\s*秒\s*\]")
@@ -135,19 +135,47 @@ def entity_names(path: Path) -> list[tuple[str, str]]:
     return names
 
 
-def check_file(path: Path, entities_path: Path | None = None) -> tuple[list[str], list[str]]:
+def check_file(path: Path, entities_path: Path | None = None, fixed_seconds: float | None = None, min_seconds: float | None = None, max_seconds: float | None = None, target_seconds: float | None = None) -> tuple[list[str], list[str]]:
     text = path.read_text(encoding="utf-8")
     names = entity_names(entities_path) if entities_path else []
     errors: list[str] = []
     warnings: list[str] = []
+    if min_seconds is not None and max_seconds is not None and min_seconds > max_seconds:
+        errors.append(f"段长设置冲突：最低 {min_seconds:g} 秒 > 最高 {max_seconds:g} 秒。")
+    if fixed_seconds is not None:
+        if min_seconds is not None and fixed_seconds < min_seconds:
+            errors.append(f"段长设置冲突：固定 {fixed_seconds:g} 秒 < 最低 {min_seconds:g} 秒。")
+        if max_seconds is not None and fixed_seconds > max_seconds:
+            errors.append(f"段长设置冲突：固定 {fixed_seconds:g} 秒 > 最高 {max_seconds:g} 秒。")
+        if target_seconds is not None and abs(fixed_seconds - target_seconds) > 0.01:
+            errors.append(f"段长设置冲突：固定 {fixed_seconds:g} 秒 ≠ 目标 {target_seconds:g} 秒。")
+    if target_seconds is not None:
+        if min_seconds is not None and target_seconds < min_seconds:
+            errors.append(f"段长设置冲突：目标 {target_seconds:g} 秒 < 最低 {min_seconds:g} 秒。")
+        if max_seconds is not None and target_seconds > max_seconds:
+            errors.append(f"段长设置冲突：目标 {target_seconds:g} 秒 > 最高 {max_seconds:g} 秒。")
     segments_ = segments(text)
     if not segments_:
-        return ["没有找到“生成大段 X（约N秒）”标题。"], []
+        return ["没有找到“生成大段 X（约N秒/固定N秒）”标题。"], []
 
     for sid, block, duration in segments_:
         title = f"生成大段 {sid}"
         if duration <= 0:
             errors.append(f"{title}：时长必须为正数。")
+        if fixed_seconds is not None and abs(duration - fixed_seconds) > 0.01:
+            errors.append(f"{title}：段长 {duration:g} 秒不满足固定 {fixed_seconds:g} 秒。")
+        if min_seconds is not None and duration < min_seconds - 0.01:
+            errors.append(f"{title}：段长 {duration:g} 秒少于最低 {min_seconds:g} 秒。")
+        if max_seconds is not None and duration > max_seconds + 0.01:
+            errors.append(f"{title}：段长 {duration:g} 秒超过最高 {max_seconds:g} 秒。")
+        if target_seconds is not None:
+            tolerance = max(3.0, target_seconds * 0.25)
+            if abs(duration - target_seconds) > tolerance:
+                warnings.append(f"{title}：段长 {duration:g} 秒离目标约 {target_seconds:g} 秒较远；确认是否符合用户“约”的要求。")
+        elif fixed_seconds is None and min_seconds is None and max_seconds is None:
+            # 默认约15秒；沿用默认软范围10–20秒，不作为硬限制。
+            if duration < 10 or duration > 20:
+                warnings.append(f"{title}：默认约15秒大段，但本段 {duration:g} 秒；确认是否适合剧情/模型。")
         for label in ("大段剧情任务：", "场次/地点", "段内分镜：", "大段首帧锁定：", "大段尾帧锁定："):
             if label not in block:
                 errors.append(f"{title}：缺少字段“{label}”。")
@@ -280,11 +308,15 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("file", type=Path)
     ap.add_argument("--entities", type=Path, default=None, help="人物场景道具提取文件；校验画面出现的实体都有参考行")
+    ap.add_argument("--fixed-seconds", type=float, default=None, help="每段固定多少秒；例如 --fixed-seconds 12")
+    ap.add_argument("--min-seconds", type=float, default=None, help="每段最低秒数")
+    ap.add_argument("--max-seconds", type=float, default=None, help="每段最高秒数")
+    ap.add_argument("--target-seconds", type=float, default=None, help="目标约多少秒（非硬性；默认约15秒）")
     args = ap.parse_args()
     if not args.file.is_file():
         print(f"找不到文件：{args.file}", file=sys.stderr)
         return 2
-    errors, warnings = check_file(args.file, args.entities)
+    errors, warnings = check_file(args.file, args.entities, args.fixed_seconds, args.min_seconds, args.max_seconds, args.target_seconds)
     for w in warnings:
         print("提示：" + w)
     for e in errors:
