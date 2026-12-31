@@ -4,18 +4,18 @@
 
 ## skills/plot-to-ai-storyboard
 
-当前版本 **v2.3.0**。历史版本见 [CHANGELOG.md](CHANGELOG.md)，可用 Git tag `v1.0.0`、`v1.1.0`、`v1.2.0`、`v1.3.0`、`v1.4.0`、`v1.5.0`、`v1.6.0`、`v1.7.0`、`v2.0.0`、`v2.1.0`、`v2.2.0`、`v2.3.0` 回退。
+当前版本 **v2.3.1**。历史版本见 [CHANGELOG.md](CHANGELOG.md)，可用 Git tag `v1.0.0`、`v1.1.0`、`v1.2.0`、`v1.3.0`、`v1.4.0`、`v1.5.0`、`v1.6.0`、`v1.7.0`、`v2.0.0`、`v2.1.0`、`v2.2.0`、`v2.3.0`、`v2.3.1` 回退。
 
 把剧情或剧本转成可直接做 AI 画面的生产稿：
 
-- 提取人物、场景、道具的可生图设定：人物九维外貌、四视图、场景共享空间与五视角、道具六维描述。
+- 提取人物、场景、道具的可生图设定：人物九维外貌与多角度主图、场景共享空间单图、道具六维与多角度主图。
 - 小说/作文改编（v2.2）：先锁源文事件、顺序、结局、人物关系、能力/胜负和逐字台词，再写专业剧情；只增加环境/动作/表情/声音等视觉细节。**不新增/改/删台词，不强制第一人称、删减、加钩子或 30 秒；不加原文没有的事件/角色/能力。**
 - 纯画面/打斗扩写（v2.2）：A 写实打击感 / B 玄幻动漫炫酷、2D手绘/3D/真人；打斗节拍、三笔账、运镜跟力、实体锁、尺度阶梯、冲击帧、蓄势-爆发-余波特效、多人控制；只学动漫高级打斗的技法，不照搬角色/画面/台词。
-- 图片提示词/参考图（v2.3）：人物/场景/道具每条图片 prompt 必须自含完整重要描述和 `固定识别段`，不能只写“将上述人物做四视图”；主参考图（视频首选）与三/四视图设定板、场景五视角、道具多角度分开；所有参考图无字、无标签；稳定 `REF-...` 槽位，视频段用 `参考图绑定`+`【参考图】`，仍复述固定识别段。
+- 图片提示词/参考图（v2.3.1）：人物默认多角度主图、场景只单图、道具默认多角度主图；每条图片 prompt 必须自含完整重要描述和 `固定识别段`，不能只写“将上述人物做四视图”；稳定 `REF-...` 槽位和 `refs/<槽位>.png` 应上传文件；视频段用 `出镜实体与参考图` 表+`【参考图】`，所有出镜人物/场景/道具逐个列出，仍复述固定识别段。
 - 分层分镜：先按剧情分约 15 秒生成大段，再在段内切分镜；一段可多镜也可一镜到底，每段一条多镜视频提示词；不强制 4+4+4+3、不用 4 秒网格。
 - 强化镜头设计：景别/角度/机位高度/焦段/运镜、起点→核心动作→终点、对白切法与接招反应、群戏纵深调度、转场语法。
 - 补齐轴线、站位、段首/段尾和接缝检查，避免 AI 分镜合并后越轴、换边或状态穿帮。
-- 首帧/尾帧只画起点/终点，不提前画结果；支持同机位派生、反向场景视角匹配和画面陈设顺序。
+- 首帧/尾帧只画起点/终点，不提前画结果；场景默认单图，换朝向用 prompt 的机位/朝向/陈设顺序表达。
 - 支持可选的 3–4 秒特效/动作短片模式：30 秒案例反推、全局锁、特效主体优先、关键动作可见性、模型参数分离和精确切点后剪。
 - 支持寓言/旁白模式：长旁白、群声、族群卡、建筑时代演进、共享地图、三个并列结尾、道德收束与叙事优先资产档。
 - 视频提示词自足化：轴线、机位侧、人物站位/朝向/视线、道具状态、上一段尾帧、特效方向、光线、台词类型与口型都写进 prompt；角色表/轴线表只是策划，不能替代模型输入。
@@ -47,7 +47,7 @@ v2.1 的“台词/内心独白/旁白分类 + 音色只做试听参考”规则�
 
 v2.2 的小说/作文源文锁定见 [references/source-adaptation.md](skills/plot-to-ai-storyboard/references/source-adaptation.md) 与 [templates/专业剧情.md](skills/plot-to-ai-storyboard/templates/专业剧情.md)；打斗/动作/特效见 [references/fight-action-vfx.md](skills/plot-to-ai-storyboard/references/fight-action-vfx.md) 与 [templates/打斗大段卡.md](skills/plot-to-ai-storyboard/templates/打斗大段卡.md)。
 
-v2.3 的图片提示词/参考图契约见 [references/image-prompt-contract.md](skills/plot-to-ai-storyboard/references/image-prompt-contract.md)、[references/entity-extraction.md](skills/plot-to-ai-storyboard/references/entity-extraction.md) 与 [templates/entity-card.md](skills/plot-to-ai-storyboard/templates/entity-card.md)。
+v2.3.1 的图片提示词/参考图契约见 [references/image-prompt-contract.md](skills/plot-to-ai-storyboard/references/image-prompt-contract.md)、[references/entity-extraction.md](skills/plot-to-ai-storyboard/references/entity-extraction.md) 与 [templates/entity-card.md](skills/plot-to-ai-storyboard/templates/entity-card.md)。
 
 ### 安装
 
@@ -69,6 +69,6 @@ $DSH_HOME/skills/plot-to-ai-storyboard/
 按每大段约15秒先分段，再在段内切分镜，每段一条多镜视频提示词；可一镜到底也可多镜。
 音色只做用户试听/后期参考，输出人物音色分配表；视频提示词里不要写音色 ID/音频路径，只写台词、情绪、潜台词、表演和口型。
 打斗先选 A写实/B玄幻动漫 与 2D/3D/真人；写打斗节拍、三笔账、冲击帧、特效层级、运镜跟力；不新增台词/能力/角色/胜负。
-人物/场景/道具图：先给完整自含生图提示词和参考图槽位；所有重要描述写进 prompt，不能只写“将上述人物做四视图”；视频段用参考图绑定+【参考图】，仍复述固定识别段。
+人物/场景/道具图：人物和道具默认多角度主图，场景只单图；所有重要描述写进 prompt；视频里出现的人物/场景/道具都要有 `出镜实体与参考图` 行和应上传文件。
 最后给出无穿帮的完整视频提示词。
 ```

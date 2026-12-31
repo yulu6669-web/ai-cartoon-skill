@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""检查 v2.3 的“生成大段 → 段内分镜 → 台词与表演 → 每段一条多镜提示词”。
+"""检查 v2.3.1 的“生成大段 → 段内分镜 → 台词与表演 → 每段一条多镜提示词”。
 
 只做结构和基础对账：音色 ID/音频路径不得进入视频提示词；台词归属、内心/旁白
 口型、切镜理由、运镜/分镜是否合理和模型是否支持多镜仍需人工判断。
@@ -68,6 +68,42 @@ def segment_rows(block: str) -> list[list[str]]:
     return table_rows("\n".join(section))
 
 
+def reference_table(block: str) -> tuple[list[str], list[list[str]], bool]:
+    """返回（表头, 数据行, 是否明确无参考图）。"""
+    lines = block.splitlines()
+    field = next(
+        (i for i, line in enumerate(lines)
+         if line.strip().startswith(("出镜实体与参考图：", "参考图绑定："))),
+        None,
+    )
+    if field is None:
+        return [], [], False
+    head = lines[field].split("：", 1)[1].strip() if "：" in lines[field] else ""
+    if head.startswith("无"):
+        return [], [], True
+    header: list[str] = []
+    section = []
+    for line in lines[field + 1:]:
+        stripped = line.strip()
+        if stripped.startswith(("大段", "视频提示词", "【", "段内分镜")):
+            break
+        if stripped.startswith("|"):
+            row = [c.strip() for c in stripped.strip("|").split("|")]
+            if not header and row and "图号" in row[0]:
+                header = row
+                continue
+            section.append(stripped)
+    rows = []
+    for row in table_rows("\n".join(section)):
+        if not row:
+            continue
+        first = row[0]
+        if first in {"图号", "分镜", "---", ":---"} or set(first) <= {"-", ":"}:
+            continue
+        rows.append(row)
+    return header, rows, False
+
+
 def prompt_text(block: str) -> str:
     lines = block.splitlines()
     starts = [i for i, line in enumerate(lines) if line.strip().startswith("视频提示词")]
@@ -88,8 +124,19 @@ def prompt_text(block: str) -> str:
     return "\n".join(out).strip()
 
 
-def check_file(path: Path) -> tuple[list[str], list[str]]:
+def entity_names(path: Path) -> list[tuple[str, str]]:
+    """从实体提取文件读 类型/名称。只用于提示覆盖，不改变主结构校验。"""
+    names = []
+    for line in path.read_text(encoding="utf-8").splitlines():
+        match = re.match(r"^■\s*(人物|场景|道具)\s*\d+\s*[：:]\s*(.+?)\s*$", line.strip())
+        if match:
+            names.append((match.group(1), match.group(2)))
+    return names
+
+
+def check_file(path: Path, entities_path: Path | None = None) -> tuple[list[str], list[str]]:
     text = path.read_text(encoding="utf-8")
+    names = entity_names(entities_path) if entities_path else []
     errors: list[str] = []
     warnings: list[str] = []
     segments_ = segments(text)
@@ -100,7 +147,7 @@ def check_file(path: Path) -> tuple[list[str], list[str]]:
         title = f"生成大段 {sid}"
         if duration <= 0:
             errors.append(f"{title}：时长必须为正数。")
-        for label in ("大段剧情任务：", "场次/地点", "段内分镜：", "参考图绑定：", "大段首帧锁定：", "大段尾帧锁定："):
+        for label in ("大段剧情任务：", "场次/地点", "段内分镜：", "大段首帧锁定：", "大段尾帧锁定："):
             if label not in block:
                 errors.append(f"{title}：缺少字段“{label}”。")
         prompt_count = sum(1 for l in block.splitlines() if l.strip().startswith("视频提示词"))
@@ -128,12 +175,57 @@ def check_file(path: Path) -> tuple[list[str], list[str]]:
         block_refs = sorted(set(AUDIO_REF_RE.findall(block)))
         if block_refs:
             errors.append(f"{title}：大段卡含音频/音色标识 {block_refs}；分镜文件不应出现音色 ID/音频路径。")
-        refs = set(REF_RE.findall(block))
-        if refs:
-            missing_refs = sorted(ref for ref in refs if ref not in (prompt or ""))
-            if missing_refs:
-                warnings.append(f"{title}：参考图槽位 {missing_refs} 出现在大段卡但未写进视频提示词的【参考图】；确认平台能按槽位绑定。")
+        if "出镜实体与参考图：" not in block and "参考图绑定：" not in block:
+            errors.append(f"{title}：缺少字段“出镜实体与参考图：”。")
+        header, ref_rows, no_refs = reference_table(block)
+        if not no_refs:
+            needed = ["图号", "槽位", "类型", "实体", "应上传图片文件", "只继承", "忽略"]
+            if header:
+                missing_cols = [c for c in needed if c not in header]
+                if missing_cols:
+                    errors.append(f"{title}：出镜实体与参考图表缺少列 {missing_cols}；需要列出每个实体的槽位和应上传图片。")
+            if not header or not ref_rows:
+                errors.append(f"{title}：缺少“出镜实体与参考图”表，或表内没有数据行；不能只在字段里提一句参考图。")
+            else:
+                table_refs: set[str] = set()
+                table_figs: set[str] = set()
+                for row in ref_rows:
+                    if len(row) < 5:
+                        errors.append(f"{title}：参考图表数据行列数不足：{row}。")
+                        continue
+                    fig, slot, kind, entity, file = row[:5]
+                    if not re.fullmatch(r"图\d+", fig):
+                        errors.append(f"{title}：参考图表图号“{fig}”应像“图1”。")
+                    if not slot.startswith("REF-"):
+                        errors.append(f"{title}：参考图表“{fig}”槽位“{slot}”不是 REF-...。")
+                    if not kind or not entity:
+                        errors.append(f"{title}：参考图表“{fig}”缺少类型或实体名。")
+                    if not file or file in {"待生成", "用户填", "TBD"}:
+                        errors.append(f"{title}：参考图表“{fig}”缺少应上传图片文件；用户需要知道放哪张图。")
+                    table_refs.add(slot)
+                    table_figs.add(fig)
+                prompt_refs = set(REF_RE.findall(prompt or ""))
+                missing_slots = sorted(slot for slot in table_refs if slot not in (prompt or ""))
+                if missing_slots:
+                    errors.append(f"{title}：这些参考槽位在表里但没有写进【参考图】：{missing_slots}。")
+                extra_prompt_refs = sorted(ref for ref in prompt_refs if ref not in table_refs)
+                if extra_prompt_refs:
+                    errors.append(f"{title}：提示词引用了表里没有的参考槽位：{extra_prompt_refs}。")
+                missing_figures = sorted(fig for fig in table_figs if fig not in (prompt or ""))
+                if missing_figures:
+                    warnings.append(f"{title}：参考图表图号未出现在【参考图】里：{missing_figures}。")
 
+        if names and prompt:
+            visual = prompt.split("【台词与表演】")[0]
+            table_entities = []
+            if not no_refs:
+                for row in ref_rows:
+                    if len(row) >= 4:
+                        table_entities.append(row[3])
+            for kind, name in names:
+                if name and name in visual:
+                    if not any(name in ent or ent in name for ent in table_entities):
+                        errors.append(f"{title}：视频画面部分出现{kind}“{name}”，但“出镜实体与参考图”表里没有对应行；必须补参考行。")
         ranges = [(float(a), float(b)) for a, b in PROMPT_RANGE_RE.findall(prompt)]
         for a, b in ranges:
             if a >= b:
@@ -179,11 +271,12 @@ def check_file(path: Path) -> tuple[list[str], list[str]]:
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("file", type=Path)
+    ap.add_argument("--entities", type=Path, default=None, help="人物场景道具提取文件；校验画面出现的实体都有参考行")
     args = ap.parse_args()
     if not args.file.is_file():
         print(f"找不到文件：{args.file}", file=sys.stderr)
         return 2
-    errors, warnings = check_file(args.file)
+    errors, warnings = check_file(args.file, args.entities)
     for w in warnings:
         print("提示：" + w)
     for e in errors:
