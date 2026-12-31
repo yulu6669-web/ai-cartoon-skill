@@ -1,4 +1,4 @@
-# 方法来源（v2.4.3）
+# 方法来源（v2.5.0）
 
 本技能的镜头设计与提示词规则，参考了通过 `find-skills` 找到并核验的公开 Agent Skills、官方视频模型提示词指南和用户案例。下面的项目只作为方法论对照；本技能没有安装它们，也没有把它们的全文或代码直接复制进来。规则已改写并合并进本技能自己的流程。
 
@@ -10,6 +10,15 @@
 | `film-storyboard-skill` | [RainLib/AI-Storyboard](https://github.com/RainLib/AI-Storyboard) · GPL-3.0 · 415 installs · 65 stars | 只作通用电影分镜方法对照（beat、4C、连贯与转场）；未复制正文/代码 |
 
 `find-skills` 的搜索流程和环境说明来自 [vercel-labs/skills](https://github.com/vercel-labs/skills) · MIT。
+
+## v2.5.0 外部资料（2027-01-01）
+
+| 来源 | 许可/性质 | 参考点 |
+|---|---|---|
+| [Kling 4.5 首帧/首尾帧与多图参考接口](https://kling.ai/document-api/api/video/4-5-preview/image-to-video/create-image-to-video.md#1) | 官方接口文档 | 首帧/首尾帧与多图参考互斥；不能混用 |
+| [Seedance 2.0 官方发布](https://seed.bytedance.com/blog/seedance-2-0-official-launch) | 官方文档 | 多图参考与 @图片语法；素材上限 |
+| [layer-video-continuity](https://skills.sh/layerai/skills/layer-video-continuity) | 公开 Skill | 上一镜尾帧接下一镜首帧；连续性靠帧文件而非纯文字 |
+| [Seedance 2.0 上限与首尾帧整理](https://github.com/zenstory-ai/drama-skills/commit/e256a8abc64fe53001a265f444eecde13d1d6f88) | MIT 仓库提交 | 首帧/参考模式互斥、提示词长度建议、参考图取舍 |
 
 ## v1.4 外部资料（2026-12-30）
 

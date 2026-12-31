@@ -4,10 +4,11 @@
 
 ## skills/plot-to-ai-storyboard
 
-当前版本 **v2.4.3**。历史版本见 [CHANGELOG.md](CHANGELOG.md)，可用 Git tag `v1.0.0`、`v1.1.0`、`v1.2.0`、`v1.3.0`、`v1.4.0`、`v1.5.0`、`v1.6.0`、`v1.7.0`、`v2.0.0`、`v2.1.0`、`v2.2.0`、`v2.3.0`、`v2.3.1`、`v2.3.2`、`v2.3.3`、`v2.4.0`、`v2.4.1`、`v2.4.2`、`v2.4.3` 回退。
+当前版本 **v2.5.0**。历史版本见 [CHANGELOG.md](CHANGELOG.md)，可用 Git tag `v1.0.0`、`v1.1.0`、`v1.2.0`、`v1.3.0`、`v1.4.0`、`v1.5.0`、`v1.6.0`、`v1.7.0`、`v2.0.0`、`v2.1.0`、`v2.2.0`、`v2.3.0`、`v2.3.1`、`v2.3.2`、`v2.3.3`、`v2.4.0`、`v2.4.1`、`v2.4.2`、`v2.4.3`、`v2.5.0` 回退。
 
 把剧情或剧本转成可直接做 AI 画面的生产稿：
 
+- **v2.5.0 B 镜头首尾帧链（默认）**：15秒大段拆成4–8秒真实镜头；每镜先图像模型生成**干净首帧/尾帧**，视频模型用**首帧/尾帧模式**生成；连续镜头首帧=上一镜尾帧，换角度用上一镜尾帧作参考，同场景跨段首帧接上段尾帧；每镜一条短视频提示词。旧“大段一条多镜、一次生成”降为 A legacy。配套 `check_shot_chain.py`、`shot-chain.md`、`镜头链大段卡`。
 - 提取人物、场景、道具的可生图设定：人物九维外貌与多角度主图、场景共享空间单图、道具六维与多角度主图。
 - 小说/作文改编（v2.2）：先锁源文事件、顺序、结局、人物关系、能力/胜负和逐字台词，再写专业剧情；只增加环境/动作/表情/声音等视觉细节。**不新增/改/删台词，不强制第一人称、删减、加钩子或 30 秒；不加原文没有的事件/角色/能力。**
 - 纯画面/打斗扩写（v2.2）：A 写实打击感 / B 玄幻动漫炫酷、2D手绘/3D/真人；打斗节拍、三笔账、运镜跟力、实体锁、尺度阶梯、冲击帧、蓄势-爆发-余波特效、多人控制；只学动漫高级打斗的技法，不照搬角色/画面/台词。
@@ -15,7 +16,7 @@
 - 画像辅助法（v2.3.2）：**文字分区/文字路线**，不是实际在场景图上画线或生成带框图；用 `F1/F2…` 描述站位、镜头框、人物起点/终点/路线；段内切镜上尾=下头；段间/跨场景锁框；每个视频 prompt 有 `【场景站位】`。
 - 用户段长控制（v2.4.0）：默认约15秒；用户可指定固定/最低/最高/范围/目标；裸“每段N秒”按固定；“一直/全部”固定；未指定时开工前先问一次，不指定/按默认再按15秒；模型上限冲突先说明。
 - 用户大段总数控制（v2.4.3）：开工前问全片分成多少大段；用户不回答/按默认才由AI按剧情/对白动作/段长决定；**段内是否分镜、分几个由模型按剧情决定，不问用户**。
-- 分层分镜：默认先按剧情分约15秒生成大段，再在段内切分镜；一段可多镜也可一镜到底，每段一条多镜视频提示词；不强制 4+4+4+3、不用 4 秒网格。
+- 分层分镜：B 默认先按剧情分约15秒大段，段内拆4–8秒真实镜头，每镜首尾帧单独生成；不强制 4+4+4+3、不用 4 秒网格。A legacy 才是一段一条多镜一次生成。
 - 强化镜头设计：景别/角度/机位高度/焦段/运镜、起点→核心动作→终点、对白切法与接招反应、群戏纵深调度、转场语法。
 - 补齐轴线、站位、段首/段尾和接缝检查，避免 AI 分镜合并后越轴、换边或状态穿帮。
 - 首帧/尾帧只画起点/终点，不提前画结果；场景默认单图，换朝向用 prompt 的机位/朝向/陈设顺序表达。
@@ -51,6 +52,8 @@ v2.1 的“台词/内心独白/旁白分类 + 音色只做试听参考”规则�
 v2.2 的小说/作文源文锁定见 [references/source-adaptation.md](skills/plot-to-ai-storyboard/references/source-adaptation.md) 与 [templates/专业剧情.md](skills/plot-to-ai-storyboard/templates/专业剧情.md)；打斗/动作/特效见 [references/fight-action-vfx.md](skills/plot-to-ai-storyboard/references/fight-action-vfx.md) 与 [templates/打斗大段卡.md](skills/plot-to-ai-storyboard/templates/打斗大段卡.md)。
 
 v2.4.0 的图片提示词/参考图与站位契约见 [references/image-prompt-contract.md](skills/plot-to-ai-storyboard/references/image-prompt-contract.md)、[references/entity-extraction.md](skills/plot-to-ai-storyboard/references/entity-extraction.md) 与 [templates/entity-card.md](skills/plot-to-ai-storyboard/templates/entity-card.md)；画像辅助法见 [references/blocking-map.md](skills/plot-to-ai-storyboard/references/blocking-map.md) 与 [templates/站位与衔接方案.md](skills/plot-to-ai-storyboard/templates/站位与衔接方案.md)。
+
+v2.5.0 的 B 镜头首尾帧链见 [references/shot-chain.md](skills/plot-to-ai-storyboard/references/shot-chain.md)、[templates/镜头链大段卡.md](skills/plot-to-ai-storyboard/templates/镜头链大段卡.md) 与 [scripts/check_shot_chain.py](skills/plot-to-ai-storyboard/scripts/check_shot_chain.py)；旧 A（每段一条多镜一次生成）保留为 legacy。
 
 ### 安装
 
