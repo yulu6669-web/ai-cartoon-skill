@@ -99,6 +99,10 @@ def main() -> int:
                 errors.append(f"{stitle}：必须有且只有一条视频提示词（有 {vcount} 条）。")
             if "【首帧】" not in shot or "【尾帧】" not in shot:
                 errors.append(f"{stitle}：视频提示词缺少【首帧】/【尾帧】。")
+            if "本镜出镜" not in shot:
+                errors.append(f"{stitle}：缺少“本镜出镜”登记；首尾帧要按本镜可见内容生成，不能把全部参考图当合照。")
+            if "本镜画外" not in shot:
+                errors.append(f"{stitle}：缺少“本镜画外/后续复用”；不在本帧但后面要用的资产必须记录。")
             ranges = TIME_RE.findall(shot)
             if len(ranges) > 1:
                 errors.append(f"{stitle}：一个镜头里出现 {len(ranges)} 段时间块；B方案单镜头不得再有内部切镜。")
