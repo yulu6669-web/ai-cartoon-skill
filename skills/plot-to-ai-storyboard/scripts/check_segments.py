@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""检查 v2.1 的“生成大段 → 段内分镜 → 台词与表演 → 每段一条多镜提示词”。
+"""检查 v2.2 的“生成大段 → 段内分镜 → 台词与表演 → 每段一条多镜提示词”。
 
 只做结构和基础对账：音色 ID/音频路径不得进入视频提示词；台词归属、内心/旁白
 口型、切镜理由、运镜/分镜是否合理和模型是否支持多镜仍需人工判断。
@@ -50,6 +50,21 @@ def table_rows(block: str) -> list[list[str]]:
             continue
         rows.append(cells)
     return rows
+
+
+def segment_rows(block: str) -> list[list[str]]:
+    """只读“段内分镜”表；打斗节拍表不等于生成切镜表。"""
+    lines = block.splitlines()
+    start = next((i for i, line in enumerate(lines) if line.strip().startswith("段内分镜：")), None)
+    if start is None:
+        return []
+    section = []
+    for line in lines[start + 1:]:
+        stripped = line.strip()
+        if stripped.startswith(("视频提示词", "大段首帧", "大段尾帧", "分镜图提示词", "场景", "打斗节拍")):
+            break
+        section.append(line)
+    return table_rows("\n".join(section))
 
 
 def prompt_text(block: str) -> str:
@@ -130,7 +145,7 @@ def check_file(path: Path) -> tuple[list[str], list[str]]:
                 errors.append(f"{title}：{track_name}时间范围不是递增的。")
 
         # 内部切镜表：有时间列的行要能看出覆盖；无内部切镜时允许一行都没有。
-        rows = table_rows(block)
+        rows = segment_rows(block)
         if "无内部切镜" not in block and not rows:
             errors.append(f"{title}：段内分镜既没有分镜表，也没有声明“无内部切镜（一镜到底）”。")
         if rows:

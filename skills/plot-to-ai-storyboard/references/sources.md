@@ -1,4 +1,4 @@
-# 方法来源（v2.1）
+# 方法来源（v2.2）
 
 本技能的镜头设计与提示词规则，参考了通过 `find-skills` 找到并核验的公开 Agent Skills、官方视频模型提示词指南和用户案例。下面的项目只作为方法论对照；本技能没有安装它们，也没有把它们的全文或代码直接复制进来。规则已改写并合并进本技能自己的流程。
 
@@ -46,6 +46,19 @@
 - 本技能把它整理成“仅首尾帧模型”的可选 workaround，不声称是 Kling 官方故事板功能；48 镜是极限压测，实测作者也说“少一些分镜更好”。
 
 
+
+
+## v2.2 源文改编、打斗与动漫动作资料（2026-12-31）
+
+- 用户附件《AI剧本生成.txt》：参考其“画面描述具体、人物表情/动作/场景环境清楚、聚焦可视化”的方向；**不采用**30秒固定、强制钩子、改台词、添加未授权内容。
+- 用户附件《小说转剧本.txt》：参考其“画面感、保留关键对话/情绪点”的方向；**不采用**强制第一人称、删除/精简、加钩子、改剧情和台词。
+- [screenwriting-skills — sw-format-adaptation](https://github.com/jtydhr88/screenwriting-skills)（632 installs）：场号制/中文剧本格式、场景/动作/对白、改编格式意识；本技能先写场次，镜头/景别/运镜留到分镜。
+- [SkillHub — 打斗设计器 · 打击感强化](https://skillhub.cn/skills/user_39a31077/fight-designer)：A/B 风格档、一个一拍公式、三笔账、运镜跟力、实体锁、尺度阶梯、景别槽位、蓄势/爆发/余波三层特效；与用户分享的抖音打斗 skill 同类。
+- [优设 — 动作导演 Skill](https://www.uisdc.com/skill-13)：15秒实例、5个因果交锋、17个微动作、实时速度与镜头；阿真Irene。
+- [action-director](https://skillhub.cstcloud.cn/skills/6b18ade8c6cd4eb9b0d95997)：15秒4–5个动作区间、顿帧/环境震颤/粒子喷溅、非对称运镜；作为时间轴对照。
+- [anime-action-sakuga](https://github.com/liangdabiao/anime-action-sakuga)：2D/3D 动作流派、帧率、冲击帧、涂抹帧、速度线、色彩铁律、15–45秒动作系统；只吸收通用规则，不复制其作品角色/镜头/台词。
+- [为什么你的 AI 打戏没有爽感？99% 的人都缺了这 1 帧](http://mp.weixin.qq.com/s?__biz=MzkzMzk5MDE3Mg==&mid=2247485054&idx=1&sn=8a4c866af36aee4fe2afb7e1e90de19c)：打击帧、施力/受力清晰度对比、画面抖动、闪屏/音效辅助。
+- 动漫桥段分析：[TechStorm《Why the Naruto and Sasuke Clash Still Defines Modern Anime》](https://techstorm.tv/why-the-naruto-and-sasuke-clash-still-defines-modern-anime-qu4)、[ScreenRant《10 Best Anime Fights…》](https://screenrant.com/best-anime-fights-with-god-tier-animation/)、[GameRant《Why Yuji vs Choso is Such a Brilliant Fight》](https://gamerant.com/jujutsu-kaisen-yuji-vs-choso-brilliant-fight/)；只作为打斗技法参考，提示词不写作品/角色名。
 
 ## v2.1 台词/内心/口型与音色试听资料（2026-12-30）
 
@@ -96,6 +109,13 @@
 - 从“每个 4 秒一个动作”改为“动作占够时间”；多镜头只作为模型能力匹配的选项，不是默认。
 
 
+
+
+## v2.2 变化
+
+- 新增源文锁定/专业剧情改编：不改主体事件、顺序、结局、能力/胜负、人物关系、视角；不新增/改/删台词；不采用参考文档冲突规则。
+- 新增小说/作文/纯画面/打斗输入模式；纯画面和打斗可扩写动作、镜头、特效，但不凭空加剧情/角色/背景/台词；打斗局部分胜负可设计。
+- 新增打斗 A/B、2D/3D/真人、拍公式、三笔账、运镜跟力、实体锁、尺度阶梯、冲击帧、三层特效、多人控制；新增 `check_source_lock.py`。
 
 ## v2.1 变化
 
