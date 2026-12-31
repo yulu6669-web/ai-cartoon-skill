@@ -1,4 +1,4 @@
-# 方法来源（v2.5.1）
+# 方法来源（v2.6.0）
 
 本技能的镜头设计与提示词规则，参考了通过 `find-skills` 找到并核验的公开 Agent Skills、官方视频模型提示词指南和用户案例。下面的项目只作为方法论对照；本技能没有安装它们，也没有把它们的全文或代码直接复制进来。规则已改写并合并进本技能自己的流程。
 
@@ -215,7 +215,7 @@
 - 新增 `references/storyboard-sheet.md`：仅首尾帧模型的单图故事板首帧模式。
 - 新增 `scripts/build_storyboard_sheet.py`：C×R 拼接无字故事板、顺序清单、画幅/分辨率控制。
 - 新增 `templates/故事板拼图首帧卡.md`，记录 48 镜/45 秒实测、5 点经验、提示词与限制。
-- `SKILL.md` 新增可选路线；`ai-generation.md` 增加路线 C 和 Kling 能力差异提示。
+- `SKILL.md` 新增可选路线；`ai-generation.md` 增加C 单图故事板 和 Kling 能力差异提示。
 - 注意：这是实测 workaround；当前 Kling 4.5 已有可用多图参考时优先用正规多图路线。
 
 ## v1.3 变化

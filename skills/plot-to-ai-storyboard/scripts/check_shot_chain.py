@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""检查 B 方案：15秒大段拆成4-8秒镜头；每镜一条首尾帧视频提示词；帧链接续。"""
+"""弱/轻量路线检查：15秒大段按剧情拍点拆4-8秒镜头；每镜一条首尾帧视频提示词；帧链接续。"""
 from __future__ import annotations
 
 import argparse
@@ -79,21 +79,21 @@ def main() -> int:
             errors.append(f"{title}：缺少“关键帧参考图”表；首尾帧图像模型需要参考图。")
         sh = shots(block)
         if not sh:
-            errors.append(f"{title}：没有“### 镜头 ...”卡；B方案每镜单独生成。")
+            errors.append(f"{title}：没有“### 镜头 ...”卡；弱路线每镜单独生成。")
             continue
         total = 0.0
         for i, (shot_id, sdur, shot) in enumerate(sh):
             stitle = f"镜头 {shot_id}"
             total += sdur
             if sdur < 4 or sdur > 8:
-                errors.append(f"{stitle}：时长 {sdur:g} 秒不在B方案4–8秒范围。")
+                errors.append(f"{stitle}：时长 {sdur:g} 秒不在弱路线4–8秒范围。")
             first = field(shot, "首帧文件")
             last = field(shot, "尾帧文件")
             if not first or not last:
                 errors.append(f"{stitle}：缺少首帧文件/尾帧文件。")
             for name in ("首帧画面提示词", "尾帧画面提示词"):
                 if name not in shot:
-                    errors.append(f"{stitle}：缺少{name}；B方案要先生成首尾帧。")
+                    errors.append(f"{stitle}：缺少{name}；弱路线要先生成首尾帧。")
             vcount = len(re.findall(r"视频提示词", shot))
             if vcount != 1:
                 errors.append(f"{stitle}：必须有且只有一条视频提示词（有 {vcount} 条）。")
@@ -105,7 +105,7 @@ def main() -> int:
                 errors.append(f"{stitle}：缺少“本镜画外/后续复用”；不在本帧但后面要用的资产必须记录。")
             ranges = TIME_RE.findall(shot)
             if len(ranges) > 1:
-                errors.append(f"{stitle}：一个镜头里出现 {len(ranges)} 段时间块；B方案单镜头不得再有内部切镜。")
+                errors.append(f"{stitle}：一个镜头里出现 {len(ranges)} 段时间块；弱路线单镜头不得再有内部切镜。")
             if i > 0:
                 prev_id, prev_dur, prev_shot = sh[i - 1]
                 prev_end = field(prev_shot, "尾帧文件")
@@ -134,7 +134,7 @@ def main() -> int:
     if errors:
         print(f"检查未通过：{len(errors)} 个错误。")
         return 1
-    print("结构检查通过。B方案：镜头级首尾帧链；具体身份/遮挡仍需看成片。")
+    print("结构检查通过。弱/轻量路线：镜头级首尾帧链；具体身份/遮挡仍需看成片。")
     return 0
 
 

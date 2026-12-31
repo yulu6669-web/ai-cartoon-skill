@@ -1,6 +1,6 @@
-# B方案：15秒大段拆真实镜头 + 首尾帧链（默认）
+# 弱/轻量路线：15秒大段拆真实镜头 + 首尾帧链
 
-B方案解决的是“段内切镜后脸/服装接不上、段与段硬切像两部片”。核心结论：**一条15秒多镜提示词不能保证切镜后同一个人；人物一致性要靠镜头级首尾帧，而不是更多文字。**
+弱路线解决弱模型/复杂身份下的切镜后脸/服装漂移。强/多镜模型默认走 `storyboard-format.md` 大段一条多镜提示词，不默认首尾帧。开工前先问强/弱模型。
 
 ## 0. 单位
 
@@ -72,7 +72,7 @@ B方案解决的是“段内切镜后脸/服装接不上、段与段硬切像两
 ```
 
 - 首帧/尾帧图片作为平台的首帧/尾帧槽位上，不要把首尾帧图贴成一张拼版。
-- 不再用 `图1/图2` 在视频提示词里指代所有人；B方案视频只吃首尾帧。实体参考图是给图像模型生成关键帧用的。
+- 不再用 `图1/图2` 在视频提示词里指代所有人；弱路线视频只吃首尾帧。实体参考图是给图像模型生成关键帧用的。
 - 视频 prompt 不需要再塞 F1/F2 路线；位置/动作由关键帧和单镜描述承担。
 
 ## 4. 分镜/镜头链卡格式
@@ -126,6 +126,6 @@ python3 <skill目录>/scripts/check_shot_chain.py <分镜文件> --segments 8
 # 用户指定段长同样适用
 ```
 
-A方案（每大段一条多镜提示词一次生成）仍可用 `check_segments.py`，但不再是默认。
+强/多镜路线走 `storyboard-format.md` 与 `check_segments.py`；弱路线才用本文件与 `check_shot_chain.py`。
 
 参考：[Kling 4.5 首帧/首尾帧与多图参考互斥](https://kling.ai/document-api/api/video/4-5-preview/image-to-video/create-image-to-video.md#1)、[Seedance 2.0 官方](https://seed.bytedance.com/blog/seedance-2-0-official-launch)、[layer-video-continuity](https://skills.sh/layerai/skills/layer-video-continuity)。

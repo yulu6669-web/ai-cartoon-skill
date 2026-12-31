@@ -4,12 +4,12 @@
 
 ## skills/plot-to-ai-storyboard
 
-当前版本 **v2.5.1**。历史版本见 [CHANGELOG.md](CHANGELOG.md)，可用 Git tag `v1.0.0`、`v1.1.0`、`v1.2.0`、`v1.3.0`、`v1.4.0`、`v1.5.0`、`v1.6.0`、`v1.7.0`、`v2.0.0`、`v2.1.0`、`v2.2.0`、`v2.3.0`、`v2.3.1`、`v2.3.2`、`v2.3.3`、`v2.4.0`、`v2.4.1`、`v2.4.2`、`v2.4.3`、`v2.5.0`、`v2.5.1` 回退。
+当前版本 **v2.6.0**。历史版本见 [CHANGELOG.md](CHANGELOG.md)，可用 Git tag `v1.0.0`、`v1.1.0`、`v1.2.0`、`v1.3.0`、`v1.4.0`、`v1.5.0`、`v1.6.0`、`v1.7.0`、`v2.0.0`、`v2.1.0`、`v2.2.0`、`v2.3.0`、`v2.3.1`、`v2.3.2`、`v2.3.3`、`v2.4.0`、`v2.4.1`、`v2.4.2`、`v2.4.3`、`v2.5.0`、`v2.5.1`、`v2.6.0` 回退。
 
 把剧情或剧本转成可直接做 AI 画面的生产稿：
 
-- **v2.5.0 B 镜头首尾帧链（默认）**：15秒大段拆成4–8秒真实镜头；每镜先图像模型生成**干净首帧/尾帧**，视频模型用**首帧/尾帧模式**生成；连续镜头首帧=上一镜尾帧，换角度用上一镜尾帧作参考，同场景跨段首帧接上段尾帧；每镜一条短视频提示词。旧“大段一条多镜、一次生成”降为 A legacy。配套 `check_shot_chain.py`、`shot-chain.md`、`镜头链大段卡`。
-- **v2.5.1 关键帧不是全员合影**：每镜登记 `本镜出镜 / 本镜画外-后续复用 / 本镜禁现`；只给图像模型本镜需要的参考图；未出现在首尾帧的资产仍留在参考图库，后续回到原 `REF-...` 槽位生成新关键帧，状态变化另建变体。
+- **v2.6.0 强/弱模型分流（开工前先问）**：强/多镜模型（Seedance 2.5 满血、Kling 4.5、Kling 4.0 等）走15秒大段一条多镜提示词，按剧情拍点，不默认首尾帧；弱/轻量模型（Seedance 2.0 Fast、Seedance 2.0、Kling 4.0 Flash 等）走镜头首尾帧链。两路线都必须先剧情节拍、写清站位/走位、打斗节拍、特效、镜头和剪辑接点；长视频/高频切镜按镜头+剪辑，不按1秒一条生成。新增 `model-profiles.md`、`long-form-editing.md`。
+- **v2.6.0 关键帧不是全员合影（弱路线）**：每镜登记本镜出镜/画外/禁现；未出镜资产保留，后续回原槽位生成新关键帧。
 - 提取人物、场景、道具的可生图设定：人物九维外貌与多角度主图、场景共享空间单图、道具六维与多角度主图。
 - 小说/作文改编（v2.2）：先锁源文事件、顺序、结局、人物关系、能力/胜负和逐字台词，再写专业剧情；只增加环境/动作/表情/声音等视觉细节。**不新增/改/删台词，不强制第一人称、删减、加钩子或 30 秒；不加原文没有的事件/角色/能力。**
 - 纯画面/打斗扩写（v2.2）：A 写实打击感 / B 玄幻动漫炫酷、2D手绘/3D/真人；打斗节拍、三笔账、运镜跟力、实体锁、尺度阶梯、冲击帧、蓄势-爆发-余波特效、多人控制；只学动漫高级打斗的技法，不照搬角色/画面/台词。
@@ -56,6 +56,8 @@ v2.4.0 的图片提示词/参考图与站位契约见 [references/image-prompt-c
 
 v2.5.0 的 B 镜头首尾帧链见 [references/shot-chain.md](skills/plot-to-ai-storyboard/references/shot-chain.md)、[templates/镜头链大段卡.md](skills/plot-to-ai-storyboard/templates/镜头链大段卡.md) 与 [scripts/check_shot_chain.py](skills/plot-to-ai-storyboard/scripts/check_shot_chain.py)；旧 A（每段一条多镜一次生成）保留为 legacy。
 
+
+v2.6.0 的强/弱模型分流与长视频剪辑见 [references/model-profiles.md](skills/plot-to-ai-storyboard/references/model-profiles.md)、[references/long-form-editing.md](skills/plot-to-ai-storyboard/references/long-form-editing.md)；强路线用 [storyboard-format.md](skills/plot-to-ai-storyboard/references/storyboard-format.md) + `check_segments.py`，弱路线用 [shot-chain.md](skills/plot-to-ai-storyboard/references/shot-chain.md) + `check_shot_chain.py`。
 v2.5.1 的关键帧出镜规则：每镜登记本镜出镜/画外/禁现；未出镜的参考物保留在资产库、后续再用，不把全部参考图当合照生成。规则见 [references/shot-chain.md](skills/plot-to-ai-storyboard/references/shot-chain.md) 与 [references/checklist.md](skills/plot-to-ai-storyboard/references/checklist.md)。
 
 ### 安装
