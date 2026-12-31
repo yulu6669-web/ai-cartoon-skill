@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""检查 v2.4.0 的“生成大段 → 段内分镜 → 台词与表演 → 每段一条多镜提示词”。
+"""检查 v2.4.1 的“生成大段 → 段内分镜 → 台词与表演 → 每段一条多镜提示词”。
 
 只做结构和基础对账：音色 ID/音频路径不得进入视频提示词；台词归属、内心/旁白
 口型、切镜理由、运镜/分镜是否合理和模型是否支持多镜仍需人工判断。
@@ -135,11 +135,12 @@ def entity_names(path: Path) -> list[tuple[str, str]]:
     return names
 
 
-def check_file(path: Path, entities_path: Path | None = None, fixed_seconds: float | None = None, min_seconds: float | None = None, max_seconds: float | None = None, target_seconds: float | None = None) -> tuple[list[str], list[str]]:
+def check_file(path: Path, entities_path: Path | None = None, fixed_seconds: float | None = None, min_seconds: float | None = None, max_seconds: float | None = None, target_seconds: float | None = None, shots_per_segment: int | None = None, min_shots: int | None = None, max_shots: int | None = None, total_shots: int | None = None) -> tuple[list[str], list[str]]:
     text = path.read_text(encoding="utf-8")
     names = entity_names(entities_path) if entities_path else []
     errors: list[str] = []
     warnings: list[str] = []
+    total_shot_count = 0
     if min_seconds is not None and max_seconds is not None and min_seconds > max_seconds:
         errors.append(f"段长设置冲突：最低 {min_seconds:g} 秒 > 最高 {max_seconds:g} 秒。")
     if fixed_seconds is not None:
@@ -283,6 +284,19 @@ def check_file(path: Path, entities_path: Path | None = None, fixed_seconds: flo
         if "无内部切镜" not in block and not rows:
             errors.append(f"{title}：段内分镜既没有分镜表，也没有声明“无内部切镜（一镜到底）”。")
         if rows:
+            shot_count = len(rows)
+        elif "无内部切镜" in block:
+            shot_count = 1
+        else:
+            shot_count = 0
+        total_shot_count += shot_count
+        if shots_per_segment is not None and shot_count != shots_per_segment:
+            errors.append(f"{title}：本段有 {shot_count} 个分镜（一镜到底=1），不满足每段固定 {shots_per_segment} 个。")
+        if min_shots is not None and shot_count < min_shots:
+            errors.append(f"{title}：本段有 {shot_count} 个分镜，少于每段最低 {min_shots} 个。")
+        if max_shots is not None and shot_count > max_shots:
+            errors.append(f"{title}：本段有 {shot_count} 个分镜，超过每段最高 {max_shots} 个。")
+        if rows:
             spans = []
             for cells in rows:
                 if len(cells) < 2:
@@ -297,6 +311,8 @@ def check_file(path: Path, entities_path: Path | None = None, fixed_seconds: flo
                 if abs(total - duration) > 1.0:
                     warnings.append(f"{title}：段内分镜总时长 {total:g} 秒与标题约 {duration:g} 秒相差较大；确认是否漏镜或凑时长。")
 
+    if total_shots is not None and total_shot_count != total_shots:
+        errors.append(f"全片共 {total_shot_count} 个分镜（一镜到底=1），不满足用户指定总分镜 {total_shots} 个。")
     if text.count('"') > 0:
         errors.append(f"文件含英文双引号 {text.count(chr(34))} 处；中文台词应使用中文引号。")
     if any("背景音乐" not in l for l in text.splitlines() if "音乐" in l):
@@ -312,11 +328,15 @@ def main() -> int:
     ap.add_argument("--min-seconds", type=float, default=None, help="每段最低秒数")
     ap.add_argument("--max-seconds", type=float, default=None, help="每段最高秒数")
     ap.add_argument("--target-seconds", type=float, default=None, help="目标约多少秒（非硬性；默认约15秒）")
+    ap.add_argument("--shots-per-segment", type=int, default=None, help="每个大段固定分镜数（一镜到底=1）")
+    ap.add_argument("--min-shots", type=int, default=None, help="每个大段最低分镜数")
+    ap.add_argument("--max-shots", type=int, default=None, help="每个大段最高分镜数")
+    ap.add_argument("--total-shots", type=int, default=None, help="全片总分镜数（一镜到底=1）")
     args = ap.parse_args()
     if not args.file.is_file():
         print(f"找不到文件：{args.file}", file=sys.stderr)
         return 2
-    errors, warnings = check_file(args.file, args.entities, args.fixed_seconds, args.min_seconds, args.max_seconds, args.target_seconds)
+    errors, warnings = check_file(args.file, args.entities, args.fixed_seconds, args.min_seconds, args.max_seconds, args.target_seconds, args.shots_per_segment, args.min_shots, args.max_shots, args.total_shots)
     for w in warnings:
         print("提示：" + w)
     for e in errors:
