@@ -4,7 +4,7 @@
 
 ## skills/plot-to-ai-storyboard
 
-当前版本 **v2.3.2**。历史版本见 [CHANGELOG.md](CHANGELOG.md)，可用 Git tag `v1.0.0`、`v1.1.0`、`v1.2.0`、`v1.3.0`、`v1.4.0`、`v1.5.0`、`v1.6.0`、`v1.7.0`、`v2.0.0`、`v2.1.0`、`v2.2.0`、`v2.3.0`、`v2.3.1`、`v2.3.2` 回退。
+当前版本 **v2.3.3**。历史版本见 [CHANGELOG.md](CHANGELOG.md)，可用 Git tag `v1.0.0`、`v1.1.0`、`v1.2.0`、`v1.3.0`、`v1.4.0`、`v1.5.0`、`v1.6.0`、`v1.7.0`、`v2.0.0`、`v2.1.0`、`v2.2.0`、`v2.3.0`、`v2.3.1`、`v2.3.2`、`v2.3.3` 回退。
 
 把剧情或剧本转成可直接做 AI 画面的生产稿：
 
@@ -12,7 +12,7 @@
 - 小说/作文改编（v2.2）：先锁源文事件、顺序、结局、人物关系、能力/胜负和逐字台词，再写专业剧情；只增加环境/动作/表情/声音等视觉细节。**不新增/改/删台词，不强制第一人称、删减、加钩子或 30 秒；不加原文没有的事件/角色/能力。**
 - 纯画面/打斗扩写（v2.2）：A 写实打击感 / B 玄幻动漫炫酷、2D手绘/3D/真人；打斗节拍、三笔账、运镜跟力、实体锁、尺度阶梯、冲击帧、蓄势-爆发-余波特效、多人控制；只学动漫高级打斗的技法，不照搬角色/画面/台词。
 - 图片提示词/参考图（v2.3.1）：人物默认多角度主图、场景只单图、道具默认多角度主图；每条图片 prompt 必须自含完整重要描述和 `固定识别段`，不能只写“将上述人物做四视图”；稳定 `REF-...` 槽位和 `refs/<槽位>.png` 应上传文件；视频段用 `出镜实体与参考图` 表+`【参考图】`，所有出镜人物/场景/道具逐个列出，仍复述固定识别段。
-- 画像辅助法（v2.3.2）：场景框 `F1/F2…`、镜头框、人物起点/终点/路线；段内切镜上尾=下头；段间同场景交接、不同场景转场锁框；每个视频 prompt 有 `【场景站位】`，`【本段开头】/【本段结束】`写具体 F 框。
+- 画像辅助法（v2.3.2）：**文字分区/文字路线**，不是实际在场景图上画线或生成带框图；用 `F1/F2…` 描述站位、镜头框、人物起点/终点/路线；段内切镜上尾=下头；段间/跨场景锁框；每个视频 prompt 有 `【场景站位】`。
 - 分层分镜：先按剧情分约 15 秒生成大段，再在段内切分镜；一段可多镜也可一镜到底，每段一条多镜视频提示词；不强制 4+4+4+3、不用 4 秒网格。
 - 强化镜头设计：景别/角度/机位高度/焦段/运镜、起点→核心动作→终点、对白切法与接招反应、群戏纵深调度、转场语法。
 - 补齐轴线、站位、段首/段尾和接缝检查，避免 AI 分镜合并后越轴、换边或状态穿帮。
@@ -48,7 +48,7 @@ v2.1 的“台词/内心独白/旁白分类 + 音色只做试听参考”规则�
 
 v2.2 的小说/作文源文锁定见 [references/source-adaptation.md](skills/plot-to-ai-storyboard/references/source-adaptation.md) 与 [templates/专业剧情.md](skills/plot-to-ai-storyboard/templates/专业剧情.md)；打斗/动作/特效见 [references/fight-action-vfx.md](skills/plot-to-ai-storyboard/references/fight-action-vfx.md) 与 [templates/打斗大段卡.md](skills/plot-to-ai-storyboard/templates/打斗大段卡.md)。
 
-v2.3.2 的图片提示词/参考图与站位契约见 [references/image-prompt-contract.md](skills/plot-to-ai-storyboard/references/image-prompt-contract.md)、[references/entity-extraction.md](skills/plot-to-ai-storyboard/references/entity-extraction.md) 与 [templates/entity-card.md](skills/plot-to-ai-storyboard/templates/entity-card.md)；画像辅助法见 [references/blocking-map.md](skills/plot-to-ai-storyboard/references/blocking-map.md) 与 [templates/站位与衔接方案.md](skills/plot-to-ai-storyboard/templates/站位与衔接方案.md)。
+v2.3.3 的图片提示词/参考图与站位契约见 [references/image-prompt-contract.md](skills/plot-to-ai-storyboard/references/image-prompt-contract.md)、[references/entity-extraction.md](skills/plot-to-ai-storyboard/references/entity-extraction.md) 与 [templates/entity-card.md](skills/plot-to-ai-storyboard/templates/entity-card.md)；画像辅助法见 [references/blocking-map.md](skills/plot-to-ai-storyboard/references/blocking-map.md) 与 [templates/站位与衔接方案.md](skills/plot-to-ai-storyboard/templates/站位与衔接方案.md)。
 
 ### 安装
 
