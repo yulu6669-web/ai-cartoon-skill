@@ -1,4 +1,4 @@
-# 方法来源（v2.6.0）
+# 方法来源（v3.1.0）
 
 本技能的镜头设计与提示词规则，参考了通过 `find-skills` 找到并核验的公开 Agent Skills、官方视频模型提示词指南和用户案例。下面的项目只作为方法论对照；本技能没有安装它们，也没有把它们的全文或代码直接复制进来。规则已改写并合并进本技能自己的流程。
 
@@ -86,15 +86,6 @@
 - 用户需求：没有指定时默认约15秒；用户可指定固定生成多少秒、最高多少、最低多少，或一直是多少。
 - 规则：固定/最低/最高是硬约束；约/目标是非硬性目标；补上模型上限冲突与不静默改的处理。
 - 检查：`check_segments.py --fixed-seconds/--min-seconds/--max-seconds/--target-seconds`。
-
-## v2.3.2 画像辅助法与站位连续性资料（2026-12-31）
-
-- [layer-video-continuity](https://skills.sh/layerai/skills/layer-video-continuity)（3.6K installs）：上一镜尾帧作下一镜首帧、角色元素、approved still；屏幕方向出右→入左；视线/光跨切保持；连续动作与换角度的切法。
-- [storyboard-maker](https://skills.sh/spirit-sh/superpowers/storyboard-maker)（22.5K installs）：180°规则、match on action、eyeline match、screen direction。
-- [scenario-blender-previs-storyboard](https://skills.sh/scenario-labs/skills/scenario-blender-previs-storyboard)（2.3K installs）：先 floor plan + action line + journey paths，再做 camera/blocking。
-- [ai-shot-execution-continuity](https://skills.sh/djyy1031/ai-comic-drama-director-skills/ai-shot-execution-continuity)：逐切点的世界位置/画面位置/朝向/视线/道具手/摄影机/环境状态；跨分镜组尾→首交接。
-- [kling-scene-blocking-camera-planning](https://skills.sh/klingai-dev/kling-skills/kling-scene-blocking-camera-planning)：俯视排演图、开场站位、走位路线、机位表、出入口/视线/跨轴风险。
-- 以上用于本技能的 `blocking-map.md` 与站位衔接模板；不安装第三方 skill。
 
 ## v2.3.1 按用户测试修正（2026-12-31）
 
