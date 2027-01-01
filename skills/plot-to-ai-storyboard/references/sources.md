@@ -1,4 +1,4 @@
-# 方法来源（v6.0.0）
+# 方法来源（v7.0.0）
 
 本技能的镜头设计与提示词规则，参考了通过 `find-skills` 找到并核验的公开 Agent Skills、官方视频模型提示词指南和用户案例。下面的项目只作为方法论对照；本技能没有安装它们，也没有把它们的全文或代码直接复制进来。规则已改写并合并进本技能自己的流程。
 
@@ -255,3 +255,9 @@
 - Kling 能力地图（4.5 Preview 45s/音画/480p样片）：https://klingai.com/document-api/guides/capability-map/video
 - Seedance 2.5 官方提示词指南（30秒、30图/10视频/10音频、运动/白模/线稿、多视角拆分）：https://docs.volcengine.com/docs/ark/seedance-2-5-prompt-guide
 - Seedance 2.5 参数实践（seed 可选，渠道不保证一致）：https://github.com/yir-ai/docs/blob/a1658a4ea73270ac8abe0390dd94d13aafafb597/docs/zh/models/bytedance/seedance-2-5.mdx
+
+## 官方多镜头能力来源（v7核验）
+
+- Seedance 2.0 官方发布：支持15秒高质量多镜头音视频输出、9图/3视频/3音频、原生音频：https://seed.bytedance.com/zh/blog/seedance-2-0-%E6%AD%A3%E5%BC%8F%E5%8F%91%E5%B8%83
+- Kling 能力地图（4.0 Flash 单/多镜头；4.5 Preview多镜头）：https://klingai.com/document-api/guides/capability-map/video
+- Wan 3.0 能力/提示词指南（30秒多镜头、每镜4–6秒）：https://help.aliyun.com/zh/model-studio/wan3-video-generation-guide

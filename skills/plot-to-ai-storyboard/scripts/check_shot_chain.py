@@ -7,7 +7,7 @@ import re
 import sys
 from pathlib import Path
 
-SHOT_RE = re.compile(r"^###\s*镜头\s*([A-Za-z0-9_-]+)\s*[（(]\s*(\d+(?:\.\d+)?)\s*秒\s*[）)]\s*$", re.M)
+SHOT_RE = re.compile(r"^###\s*(?:镜头组|镜头)\s*([A-Za-z0-9_-]+)\s*[（(]\s*(\d+(?:\.\d+)?)\s*秒\s*[）)]\s*$", re.M)
 TIME_RE = re.compile(r"\[\s*(\d+(?:\.\d+)?)\s*[-–—]\s*(\d+(?:\.\d+)?)\s*秒\s*\]")
 
 
@@ -28,7 +28,7 @@ def field(block: str, name: str) -> str:
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("file", type=Path)
-    ap.add_argument("--shots", type=int, default=None, help="用户确认的镜头/小段总数")
+    ap.add_argument("--shots", "--groups", dest="shots", type=int, default=None, help="用户确认的小段/镜头组总数（组内可多镜头）")
     args = ap.parse_args()
     path = args.file
     if not path.is_file():
@@ -40,7 +40,7 @@ def main() -> int:
     warnings: list[str] = []
 
     if not sh:
-        print("错误：没有找到“### 镜头 01（5秒）”卡。弱路线直接按镜头，不用先分大段。")
+        print("错误：没有找到“### 镜头组 01（5秒）”或“### 镜头 01（5秒）”卡。弱路线按小段/镜头组，组内可多镜头。")
         return 1
     if args.shots is not None and len(sh) != args.shots:
         errors.append(f"全片有 {len(sh)} 个镜头/小段，不满足用户确认的 {args.shots} 个。")
@@ -49,9 +49,9 @@ def main() -> int:
 
     previous_last_end = ""
     for i, (shot_id, sdur, shot) in enumerate(sh):
-        stitle = f"镜头 {shot_id}"
-        if sdur < 4 or sdur > 8:
-            errors.append(f"{stitle}：时长 {sdur:g} 秒不在弱路线4–8秒范围。")
+        stitle = f"小段/镜头组 {shot_id}"
+        if sdur < 4 or sdur > 15:
+            errors.append(f"{stitle}：时长 {sdur:g} 秒不在弱路线小段4–15秒范围。")
         first = field(shot, "首帧文件")
         last = field(shot, "尾帧文件")
         if not first or not last:
@@ -64,17 +64,14 @@ def main() -> int:
             errors.append(f"{stitle}：必须有且只有一条视频提示词（有 {vcount} 条）。")
         if "【首帧】" not in shot or "【尾帧】" not in shot:
             errors.append(f"{stitle}：视频提示词缺少【首帧】/【尾帧】。")
-        if "本镜出镜" not in shot:
-            errors.append(f"{stitle}：缺少“本镜出镜”登记；首尾帧不能把全部参考图当合照。")
-        if "本镜画外" not in shot:
-            errors.append(f"{stitle}：缺少“本镜画外/后续复用”；不在本帧但后面要用的资产必须记录。")
+        if "本镜出镜" not in shot and "本组出镜" not in shot:
+            errors.append(f"{stitle}：缺少“本镜出镜/本组出镜”登记；首尾帧不能把全部参考图当合照。")
+        if "本镜画外" not in shot and "本组画外" not in shot:
+            errors.append(f"{stitle}：缺少“本镜画外/本组画外/后续复用”；不在本帧但后面要用的资产必须记录。")
         if "【连续性锁】" not in shot:
             errors.append(f"{stitle}：缺少【连续性锁】；轴线/左右/手/光/伤势必须锁。")
         if "【上镜尾帧】" not in shot:
             errors.append(f"{stitle}：缺少【上镜尾帧】；不能只写“承接上镜”。")
-        ranges = TIME_RE.findall(shot)
-        if len(ranges) > 1:
-            errors.append(f"{stitle}：一个镜头里出现 {len(ranges)} 段时间块；弱路线单镜头不得再有内部切镜。")
 
         if i > 0:
             prev_end = previous_last_end
@@ -94,7 +91,7 @@ def main() -> int:
     if errors:
         print(f"检查未通过：{len(errors)} 个错误。")
         return 1
-    print("结构检查通过。弱/轻量路线：直接镜头首尾帧链，不要求大段；身份/遮挡仍需看成片。")
+    print("结构检查通过。弱/轻量路线：小段/镜头组首尾帧链，组内可多镜头；不要求大段；身份/遮挡仍需看成片。")
     return 0
 
 

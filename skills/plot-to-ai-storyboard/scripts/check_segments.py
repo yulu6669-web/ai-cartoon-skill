@@ -192,16 +192,9 @@ def check_file(path: Path, entities_path: Path | None = None, fixed_seconds: flo
         if not prompt:
             errors.append(f"{title}：视频提示词为空或没有唯一定位。")
         else:
-            for label in ("【场景站位】", "【全局】", "【参考图】", "【连续性锁】", "【上段尾帧】", "【本段开头】", "【本段结束】", "【台词与表演】"):
+            for label in ("【全局】", "【参考图】", "【连续性锁】", "【上段尾帧】", "【本段开头】", "【本段结束】"):
                 if label not in prompt:
                     errors.append(f"{title}：视频提示词缺少自足区块“{label}”。")
-            for token in ("场景框：", "起点：", "终点：", "路线："):
-                if token not in prompt:
-                    errors.append(f"{title}：视频提示词的【场景站位】缺少“{token}”；要写场景框、起点、终点和人物路线。")
-            for label in ("【本段开头】", "【本段结束】"):
-                line = next((l for l in prompt.splitlines() if l.strip().startswith(label)), "")
-                if not any(tok in line for tok in ("左", "右", "前景", "后景")):
-                    errors.append(f"{title}：{label} 行没有写普通左右/前后位置（如“甲画左、乙画右”）；段首/段尾必须锁定谁在哪。")
             if "音色" in prompt:
                 warnings.append(f"{title}：视频提示词出现“音色”。确认它只是表演描述，而不是音色 ID/文件/选声线；直接交给视频模型时应只留台词与情绪。")
 
@@ -273,7 +266,7 @@ def check_file(path: Path, entities_path: Path | None = None, fixed_seconds: flo
             if b > duration + 0.6:
                 errors.append(f"{title}：时间范围 {a:g}-{b:g} 超出段长约 {duration:g} 秒。")
         # 画面轨和台词轨各自都有时间轴，分别检查递增；不能把两条轨的时间混成一条。
-        dialogue_at = prompt.find("【台词与表演】")
+        dialogue_at = prompt.find("【台词与表演】")  # 旧格式兼容；新格式把对白并入时间轴
         tracks = [("画面轨", prompt[:dialogue_at] if dialogue_at >= 0 else prompt)]
         if dialogue_at >= 0:
             tracks.append(("台词轨", prompt[dialogue_at:]))
