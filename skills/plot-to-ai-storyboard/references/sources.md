@@ -1,4 +1,4 @@
-# 方法/来源（v10.0.0）
+# 方法/来源（v11.0.0）
 
 > 旧版本、旧文件名的完整来源/变更记录已移到 `archive/references/sources-history.md`；历史记录不代表当前规则。当前规则见 `SKILL.md` 与活动 `references/`。
 

@@ -4,7 +4,7 @@
 
 ## skills/plot-to-ai-storyboard
 
-当前版本 **v10.0.0**。历史见 [CHANGELOG.md](CHANGELOG.md)。
+当前版本 **v11.0.0**。历史见 [CHANGELOG.md](CHANGELOG.md)。
 
 **目的：普通人给剧情/画面/想法，最终直接拿可复制的图片提示词和视频提示词；但生成前先让用户确认数量，避免乱花钱。**
 
@@ -35,6 +35,6 @@
 - 聊天代码块里的 `text` 是语言标记，不是提示词；从 `text` 下一行复制，不要复制 `text`/三反引号/说明。TXT 直接复制正文。
 - 图片提示词的项目视觉锁只写正向；负面放末尾一次，同一张图内不重复。
 
-审计记录见 [AUDIT.md](AUDIT.md)。
+审计记录见 [AUDIT.md](AUDIT.md)；自动审计：`python3 <skill>/scripts/audit_skill.py`。
 
 主说明：[skills/plot-to-ai-storyboard/SKILL.md](skills/plot-to-ai-storyboard/SKILL.md)。安装：把 `skills/plot-to-ai-storyboard/` 复制到 `$DSH_HOME/skills/plot-to-ai-storyboard/`。
