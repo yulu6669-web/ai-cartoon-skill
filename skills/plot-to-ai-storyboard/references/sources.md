@@ -1,4 +1,4 @@
-# 方法来源（v4.2.0）
+# 方法来源（v5.0.0）
 
 本技能的镜头设计与提示词规则，参考了通过 `find-skills` 找到并核验的公开 Agent Skills、官方视频模型提示词指南和用户案例。下面的项目只作为方法论对照；本技能没有安装它们，也没有把它们的全文或代码直接复制进来。规则已改写并合并进本技能自己的流程。
 
@@ -238,3 +238,11 @@
 - 新增转场语法：动作顺接、匹配剪辑、叠化、淡黑、冲击切。
 - 新增 4C、提示词长度、提示词优先级、提示词自检和改稿编号规则。
 - 与旧版完整兼容：12 镜 × 15 秒、四段时间轴、角色标签、轴线、首尾帧、接缝表的原有约束继续有效（v1.5 起这些改为可选预设，不是默认）。
+
+## 官方参考图/视频能力来源（2026-12/2027-01 核验）
+
+- 万相 3.0 视频生成 Prompt 指南（参考生视频、图N/视频N/音频N、参考图编号）：https://help.aliyun.com/zh/model-studio/wan3-video-generation-prompt-guide
+- Seedance 2.5 提示词指南（30 秒、30 图/10 视频/10 音频、1–5 主体多视图建议、多视角拆分建议、首尾帧/关键帧）：https://docs.volcengine.com/docs/ark/seedance-2-5-prompt-guide
+- Kling 4.5 Preview Image-to-Video API（1–9 多图参考；首尾帧与多图参考互斥；多图参考开头可能闪参考拼版）：https://kling.ai/document-api/api/video/4-5-preview/image-to-video
+- Kling 视频能力地图（4.5 Preview 45s、4.0/4.0 Flash 能力对比）：https://klingai.com/document-api/guides/capability-map/video
+- Seedance 2.0/2.5 多视图实践说明（2.0 多视图易认成多人，2.5 1–5主体可多视图）：腾讯云开发者社区文章《ai真人短剧怎么制作？定妆资产规范表、主体定义模板与判废表（2026）》：https://cloud.tencent.com.cn/developer/article/2755047
