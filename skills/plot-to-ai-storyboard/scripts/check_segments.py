@@ -308,7 +308,7 @@ def main() -> int:
     ap.add_argument("--fixed-seconds", type=float, default=None, help="每段固定多少秒；例如 --fixed-seconds 12")
     ap.add_argument("--min-seconds", type=float, default=None, help="每段最低秒数")
     ap.add_argument("--max-seconds", type=float, default=None, help="每段最高秒数")
-    ap.add_argument("--target-seconds", type=float, default=None, help="目标约多少秒（非硬性；强路线常用约30秒，用户可改）")
+    ap.add_argument("--target-seconds", type=float, default=None, help="目标约多少秒（非硬性；强路线默认约15秒，用户可改）")
     ap.add_argument("--segments", type=int, default=None, help="全片大段总数；例如 --segments 8")
     args = ap.parse_args()
     if not args.file.is_file():

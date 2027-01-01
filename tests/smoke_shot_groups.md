@@ -11,7 +11,7 @@
 | 图1 | REF-CHAR-A-SHEET | 人物 | 甲 | refs/REF-CHAR-A-SHEET.png |
 | 图2 | REF-SCENE-01-MAIN | 场景 | 云海 | refs/REF-SCENE-01-MAIN.png |
 
-### 镜头组 01（5秒）
+### 大段 01（5秒）
 - 首帧文件：refs/KEY-G01-START.png
 - 尾帧文件：refs/KEY-G01-END.png
 - 承接：无（全片第一组，上段尾帧：无）

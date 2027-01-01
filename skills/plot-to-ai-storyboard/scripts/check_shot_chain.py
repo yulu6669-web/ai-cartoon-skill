@@ -7,7 +7,7 @@ import re
 import sys
 from pathlib import Path
 
-SHOT_RE = re.compile(r"^###\s*(?:镜头组|镜头)\s*([A-Za-z0-9_-]+)\s*[（(]\s*(\d+(?:\.\d+)?)\s*秒\s*[）)]\s*$", re.M)
+SHOT_RE = re.compile(r"^###\s*(?:大段|镜头组|镜头)\s*([A-Za-z0-9_-]+)\s*[（(]\s*(\d+(?:\.\d+)?)\s*秒\s*[）)]\s*$", re.M)
 TIME_RE = re.compile(r"\[\s*(\d+(?:\.\d+)?)\s*[-–—]\s*(\d+(?:\.\d+)?)\s*秒\s*\]")
 
 
@@ -28,7 +28,11 @@ def field(block: str, name: str) -> str:
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("file", type=Path)
-    ap.add_argument("--shots", "--groups", dest="shots", type=int, default=None, help="用户确认的小段/镜头组总数（组内可多镜头）")
+    ap.add_argument("--segments", "--shots", "--groups", dest="shots", type=int, default=None, help="用户确认的大段总数（强/弱都只问大段；小段不计）")
+    ap.add_argument("--fixed-seconds", type=float, default=None, help="每个大段固定秒数")
+    ap.add_argument("--min-seconds", type=float, default=None, help="每个大段最低秒数")
+    ap.add_argument("--max-seconds", type=float, default=None, help="每个大段最高秒数")
+    ap.add_argument("--target-seconds", type=float, default=None, help="目标约多少秒（弱默认约9秒）")
     args = ap.parse_args()
     path = args.file
     if not path.is_file():
@@ -40,7 +44,7 @@ def main() -> int:
     warnings: list[str] = []
 
     if not sh:
-        print("错误：没有找到“### 镜头组 01（5秒）”或“### 镜头 01（5秒）”卡。弱路线按小段/镜头组，组内可多镜头。")
+        print("错误：没有找到“### 大段 01（9秒）”或旧“### 镜头组 01（9秒）”卡。弱路线也按大段，只在内部写小段。")
         return 1
     if args.shots is not None and len(sh) != args.shots:
         errors.append(f"全片有 {len(sh)} 个镜头/小段，不满足用户确认的 {args.shots} 个。")
@@ -49,9 +53,17 @@ def main() -> int:
 
     previous_last_end = ""
     for i, (shot_id, sdur, shot) in enumerate(sh):
-        stitle = f"小段/镜头组 {shot_id}"
+        stitle = f"大段 {shot_id}"
         if sdur < 4 or sdur > 15:
-            errors.append(f"{stitle}：时长 {sdur:g} 秒不在弱路线小段4–15秒范围。")
+            errors.append(f"{stitle}：时长 {sdur:g} 秒不在弱路线大段4–15秒范围。")
+        if args.fixed_seconds is not None and abs(sdur - args.fixed_seconds) > 0.01:
+            errors.append(f"{stitle}：时长 {sdur:g} 秒不满足固定 {args.fixed_seconds:g} 秒。")
+        if args.min_seconds is not None and sdur < args.min_seconds:
+            errors.append(f"{stitle}：时长 {sdur:g} 秒低于最低 {args.min_seconds:g} 秒。")
+        if args.max_seconds is not None and sdur > args.max_seconds:
+            errors.append(f"{stitle}：时长 {sdur:g} 秒超过最高 {args.max_seconds:g} 秒。")
+        if args.target_seconds is not None and abs(sdur - args.target_seconds) > max(3.0, args.target_seconds * 0.25):
+            warnings.append(f"{stitle}：时长 {sdur:g} 秒离目标约 {args.target_seconds:g} 秒较远；确认是否符合用户“约”的要求。")
         first = field(shot, "首帧文件")
         last = field(shot, "尾帧文件")
         if not first or not last:
@@ -64,10 +76,10 @@ def main() -> int:
             errors.append(f"{stitle}：必须有且只有一条视频提示词（有 {vcount} 条）。")
         if "【首帧】" not in shot or "【尾帧】" not in shot:
             errors.append(f"{stitle}：视频提示词缺少【首帧】/【尾帧】。")
-        if "本镜出镜" not in shot and "本组出镜" not in shot:
-            errors.append(f"{stitle}：缺少“本镜出镜/本组出镜”登记；首尾帧不能把全部参考图当合照。")
-        if "本镜画外" not in shot and "本组画外" not in shot:
-            errors.append(f"{stitle}：缺少“本镜画外/本组画外/后续复用”；不在本帧但后面要用的资产必须记录。")
+        if "本镜出镜" not in shot and "本组出镜" not in shot and "本大段出镜" not in shot and "本段出镜" not in shot:
+            errors.append(f"{stitle}：缺少“本大段出镜/本组出镜”登记；首尾帧不能把全部参考图当合照。")
+        if "本镜画外" not in shot and "本组画外" not in shot and "本大段画外" not in shot and "本段画外" not in shot:
+            errors.append(f"{stitle}：缺少“本大段画外/本组画外/后续复用”；不在本帧但后面要用的资产必须记录。")
         if "【连续性锁】" not in shot:
             errors.append(f"{stitle}：缺少【连续性锁】；轴线/左右/手/光/伤势必须锁。")
         if "【上镜尾帧】" not in shot:
@@ -91,7 +103,7 @@ def main() -> int:
     if errors:
         print(f"检查未通过：{len(errors)} 个错误。")
         return 1
-    print("结构检查通过。弱/轻量路线：小段/镜头组首尾帧链，组内可多镜头；不要求大段；身份/遮挡仍需看成片。")
+    print("结构检查通过。弱/轻量路线：大段首尾帧链，内部小段可多镜头；大段数/秒数已核；身份/遮挡仍需看成片。")
     return 0
 
 

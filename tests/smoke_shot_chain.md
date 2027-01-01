@@ -12,7 +12,7 @@
 | 图2 | REF-CHAR-B-01-SHEET | 人物 | 乙 | refs/REF-CHAR-B-01-SHEET.png |
 | 图3 | REF-SCENE-01-MAIN | 场景 | 云海门前 | refs/REF-SCENE-01-MAIN.png |
 
-### 镜头 01（7.5秒）
+### 大段 01（7.5秒）
 - 首帧文件：refs/KEY-01-START.png
 - 尾帧文件：refs/KEY-01-END.png
 - 上段尾帧：无
@@ -35,7 +35,7 @@
   【风格】3D国漫，冷灰古金。
   [0-7.5秒]
 
-### 镜头 02（7.5秒）
+### 大段 02（7.5秒）
 - 首帧文件：refs/KEY-01-END.png
 - 尾帧文件：refs/KEY-02-END.png
 - 承接：上一镜尾帧
