@@ -28,4 +28,7 @@
 - 同一提示词在不同模型/入口/时长/画幅/参考/种子/抽卡下结果不可直接比；强模型也要抽卡/重拍/剪辑。
 - 不保证一次完美；复杂角色、机甲、多层特效仍需试片。
 
+- 聊天代码块里的 `text` 是语言标记，不是提示词；从 `text` 下一行复制，不要复制 `text`/三反引号/说明。TXT 直接复制正文。
+- 图片提示词的项目视觉锁只写正向；负面放末尾一次，同一张图内不重复。
+
 主说明：[skills/plot-to-ai-storyboard/SKILL.md](skills/plot-to-ai-storyboard/SKILL.md)。安装：把 `skills/plot-to-ai-storyboard/` 复制到 `$DSH_HOME/skills/plot-to-ai-storyboard/`。
