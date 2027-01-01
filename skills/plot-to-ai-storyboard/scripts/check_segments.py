@@ -200,8 +200,8 @@ def check_file(path: Path, entities_path: Path | None = None, fixed_seconds: flo
                     errors.append(f"{title}：视频提示词的【场景站位】缺少“{token}”；要写场景框、起点、终点和人物路线。")
             for label in ("【本段开头】", "【本段结束】"):
                 line = next((l for l in prompt.splitlines() if l.strip().startswith(label)), "")
-                if not ZONE_RE.search(line):
-                    errors.append(f"{title}：{label} 行没有写场景框（如 F1/A-F1/G1）；段首/段尾必须锁定谁在哪个框。")
+                if not any(tok in line for tok in ("左", "右", "前景", "后景")):
+                    errors.append(f"{title}：{label} 行没有写普通左右/前后位置（如“甲画左、乙画右”）；段首/段尾必须锁定谁在哪。")
             if "音色" in prompt:
                 warnings.append(f"{title}：视频提示词出现“音色”。确认它只是表演描述，而不是音色 ID/文件/选声线；直接交给视频模型时应只留台词与情绪。")
 
