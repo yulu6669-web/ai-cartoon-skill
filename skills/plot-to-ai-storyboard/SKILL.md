@@ -6,7 +6,7 @@ whenToUse: 用户给小说、作文、故事、一句画面/想法或已有剧�
 
 # 给剧情，直接拿可复制的图片/视频提示词
 
-版本：8.0.0（2027-01-01）
+版本：9.0.0（2027-01-01）
 
 **质量优先：内部复杂度不设上限；不为“让普通人看懂”删减提示词深度。**
 
@@ -151,7 +151,7 @@ whenToUse: 用户给小说、作文、故事、一句画面/想法或已有剧�
 - 音色ID/音频路径只放 `_人物音色分配.txt`（用户需要试听时才有），绝不进视频提示词。
 - 参考图/视频/模型/时长/分辨率/画幅/种子/入口放平台参数；画面提示词不写这些。
 - 打斗/特效/站位/走位直接写；不要只写“战斗/爆闪/很燃”。
-- 详细规则：`references/fight-action-vfx.md`、`references/long-form-editing.md`、`references/model-profiles.md`。
+- 详细规则：`references/fight-action-vfx.md`、`references/model-profiles.md`、`references/story-constraints.md`。
 
 ## 4. 声音（原生/后期）
 
@@ -240,13 +240,10 @@ whenToUse: 用户给小说、作文、故事、一句画面/想法或已有剧�
 - `references/model-profiles.md`：强/弱模型选择、同提示词差异、参考入口/语法/长度。
 - `references/continuity-lock.md`：**轴线/左右站位/屏幕方向/尾帧参考/强弱跨段接缝**；强路线用上段尾帧作参考，弱路线首尾帧链。
 - `references/prompt-quality.md`：参考 30 秒双人打斗提示词做对的结构：全局硬规则、三层视觉、负面、按模型档案参考、30秒多镜；强弱都适用。
-- `references/long-form-editing.md`：跨组/跨段/高频切镜；不按1秒生成。
 - `references/image-prompt-contract.md`、`references/entity-extraction.md`：参考图完整提示词。
 - `references/fight-action-vfx.md`：打斗/特效/站位可拍。
 - `references/dialogue-performance.md`：台词/口型/表演。
 - `references/shot-chain.md`：弱路线镜头首尾帧（弱模型直接按镜头）。
-- `references/storyboard-format.md`：强路线多镜提示词。
-- `references/ai-generation.md`：模型能力/降级备选。
 - `templates/生成大段卡.md`（强）、`templates/镜头链大段卡.md`（弱）、`templates/站位与衔接方案.md`、`templates/entity-card.md`。
 - `scripts/prepare_motion_ref.py`：裁短/轻量/无音频运动参考；`scripts/stitch_videos.py`：按顺序拼接+尾端重叠裁切；`scripts/extract_audio.py`：抽音频。
 - `scripts/frame_continuity_gate.py`：抽首尾帧/并排对照/帧级报告；`--prev`、`--next`、`--out`。

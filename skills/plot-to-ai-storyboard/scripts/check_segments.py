@@ -177,9 +177,9 @@ def check_file(path: Path, entities_path: Path | None = None, fixed_seconds: flo
             if abs(duration - target_seconds) > tolerance:
                 warnings.append(f"{title}：段长 {duration:g} 秒离目标约 {target_seconds:g} 秒较远；确认是否符合用户“约”的要求。")
         elif fixed_seconds is None and min_seconds is None and max_seconds is None:
-            # 默认约15秒；沿用默认软范围10–20秒，不作为硬限制。
-            if duration < 10 or duration > 20:
-                warnings.append(f"{title}：默认约15秒大段，但本段 {duration:g} 秒；确认是否适合剧情/模型。")
+            # 强路线常用约30秒/用户段长；15秒也可，只对明显过短/过长提示。
+            if duration < 8 or duration > 45:
+                warnings.append(f"{title}：本段 {duration:g} 秒偏离强路线常用范围；确认用户段长/模型上限。")
         for label in ("大段剧情任务：", "场次/地点", "段内分镜：", "大段首帧锁定：", "大段尾帧锁定："):
             if label not in block:
                 errors.append(f"{title}：缺少字段“{label}”。")
@@ -308,7 +308,7 @@ def main() -> int:
     ap.add_argument("--fixed-seconds", type=float, default=None, help="每段固定多少秒；例如 --fixed-seconds 12")
     ap.add_argument("--min-seconds", type=float, default=None, help="每段最低秒数")
     ap.add_argument("--max-seconds", type=float, default=None, help="每段最高秒数")
-    ap.add_argument("--target-seconds", type=float, default=None, help="目标约多少秒（非硬性；默认约15秒）")
+    ap.add_argument("--target-seconds", type=float, default=None, help="目标约多少秒（非硬性；强路线常用约30秒，用户可改）")
     ap.add_argument("--segments", type=int, default=None, help="全片大段总数；例如 --segments 8")
     args = ap.parse_args()
     if not args.file.is_file():

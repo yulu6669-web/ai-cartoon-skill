@@ -199,4 +199,4 @@ python3 scripts/build_voice_index.py --root /sdcard/Download/QuarkDownloads/Clou
 python3 scripts/check_segments.py <分镜文件>
 ```
 
-检查器验证 弱路线镜头/首尾帧结构、镜头时长、每镜一条提示词、提示词中无音色 ID/路径；强路线用 `check_segments.py`。音色试听表是否适合人物、是否该换，仍按原文人工确认。
+检查器验证 弱路线镜头组/首尾帧结构、组时长、组内可多镜头、每条提示词无音色 ID/路径；强路线用 `check_segments.py`。音色试听表是否适合人物、是否该换，仍按原文人工确认。
