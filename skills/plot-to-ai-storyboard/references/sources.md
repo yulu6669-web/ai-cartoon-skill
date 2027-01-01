@@ -1,4 +1,4 @@
-# 方法来源（v5.0.0）
+# 方法来源（v6.0.0）
 
 本技能的镜头设计与提示词规则，参考了通过 `find-skills` 找到并核验的公开 Agent Skills、官方视频模型提示词指南和用户案例。下面的项目只作为方法论对照；本技能没有安装它们，也没有把它们的全文或代码直接复制进来。规则已改写并合并进本技能自己的流程。
 
@@ -246,3 +246,12 @@
 - Kling 4.5 Preview Image-to-Video API（1–9 多图参考；首尾帧与多图参考互斥；多图参考开头可能闪参考拼版）：https://kling.ai/document-api/api/video/4-5-preview/image-to-video
 - Kling 视频能力地图（4.5 Preview 45s、4.0/4.0 Flash 能力对比）：https://klingai.com/document-api/guides/capability-map/video
 - Seedance 2.0/2.5 多视图实践说明（2.0 多视图易认成多人，2.5 1–5主体可多视图）：腾讯云开发者社区文章《ai真人短剧怎么制作？定妆资产规范表、主体定义模板与判废表（2026）》：https://cloud.tencent.com.cn/developer/article/2755047
+
+## 官方声音/运动/模型能力来源（2026-12/2027-01 核验）
+
+- 万相3.0-视频生成能力页（30秒、30fps、原生台词/BGM/音效、最多20多模态、音频参考5段/总15秒）：https://help.aliyun.com/zh/model-studio/wan3-video-generation-guide
+- Kling 4.5 Preview 官方博客（原生对白/音乐/音效、多语言口型）：https://kling.ai/blog/kling45preview-is-now-live-subscribers-get-early-access
+- Kling 4.5 Preview Image-to-Video API（1–9多图参考、首尾帧互斥、480p草稿）：https://kling.ai/document-api/api/video/4-5-preview/image-to-video
+- Kling 能力地图（4.5 Preview 45s/音画/480p样片）：https://klingai.com/document-api/guides/capability-map/video
+- Seedance 2.5 官方提示词指南（30秒、30图/10视频/10音频、运动/白模/线稿、多视角拆分）：https://docs.volcengine.com/docs/ark/seedance-2-5-prompt-guide
+- Seedance 2.5 参数实践（seed 可选，渠道不保证一致）：https://github.com/yir-ai/docs/blob/a1658a4ea73270ac8abe0390dd94d13aafafb597/docs/zh/models/bytedance/seedance-2-5.mdx

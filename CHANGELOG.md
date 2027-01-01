@@ -1,5 +1,13 @@
 # Changelog
 
+## v6.0.0 — 2027-01-01
+
+- 方案4 声音：新增声音设计/四层（对白/环境/动作/音乐）、物理拟声、无BGM明确、原生声音与后期补；Wan 3.0、Kling 4.5、Seedance 2.5按官方能力区分。新增 `sound-design.md`、声音设计表。
+- 方案5 后期：粗剪/0.5秒重叠/清理/调色/超分/24fps/声音/交付清单；新增 `post-production.md`、后期清单、`stitch_videos.py`、`extract_audio.py`。
+- 方案6 运动参考：Seedance 2.5视频参考/白模；Wan视频参考；Kling 4.5不伪造视频参考；新增 `motion-reference.md`、动作参考表、`prepare_motion_ref.py`。
+- 方案7 模型/抽卡：模型能力、Kling 4.5 480p草稿/无seed、Seedance 2.5 seed、一次单变量、失败2次、A/B只测试；新增 `model-strategy.md`、抽卡记录。
+- SKILL/README/模板/检查清单/来源同步；数量/秒数确认、预览门禁、真实帧闭环、参考档案保留。
+
 ## v5.0.0 — 2027-01-01
 
 - 方案1：真实帧闭环。新增 `scripts/frame_continuity_gate.py`：强路线抽上段真实尾帧、弱路线抽上一镜尾帧；并排对照上一段尾/下一段首；生成连续性报告；不自动判通过。
