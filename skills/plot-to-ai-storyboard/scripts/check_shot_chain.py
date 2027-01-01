@@ -64,6 +64,9 @@ def main() -> int:
             errors.append(f"{stitle}：时长 {sdur:g} 秒超过最高 {args.max_seconds:g} 秒。")
         if args.target_seconds is not None and abs(sdur - args.target_seconds) > max(3.0, args.target_seconds * 0.25):
             warnings.append(f"{stitle}：时长 {sdur:g} 秒离目标约 {args.target_seconds:g} 秒较远；确认是否符合用户“约”的要求。")
+        ranges_for_warn = TIME_RE.findall(shot)
+        if len(ranges_for_warn) > 1 and "中间关键帧" not in shot:
+            warnings.append(f"{stitle}：大段内 {len(ranges_for_warn)} 个小段但只有首/尾关键帧；弱模型多镜容易换脸/大小漂。建议拆大段、补每小段关键帧，或改强模型。")
         first = field(shot, "首帧文件")
         last = field(shot, "尾帧文件")
         if not first or not last:
