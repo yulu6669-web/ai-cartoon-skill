@@ -68,6 +68,10 @@ def main() -> int:
             errors.append(f"{stitle}：缺少“本镜出镜”登记；首尾帧不能把全部参考图当合照。")
         if "本镜画外" not in shot:
             errors.append(f"{stitle}：缺少“本镜画外/后续复用”；不在本帧但后面要用的资产必须记录。")
+        if "【连续性锁】" not in shot:
+            errors.append(f"{stitle}：缺少【连续性锁】；轴线/左右/手/光/伤势必须锁。")
+        if "【上镜尾帧】" not in shot:
+            errors.append(f"{stitle}：缺少【上镜尾帧】；不能只写“承接上镜”。")
         ranges = TIME_RE.findall(shot)
         if len(ranges) > 1:
             errors.append(f"{stitle}：一个镜头里出现 {len(ranges)} 段时间块；弱路线单镜头不得再有内部切镜。")

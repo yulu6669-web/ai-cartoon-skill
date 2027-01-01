@@ -192,7 +192,7 @@ def check_file(path: Path, entities_path: Path | None = None, fixed_seconds: flo
         if not prompt:
             errors.append(f"{title}：视频提示词为空或没有唯一定位。")
         else:
-            for label in ("【场景站位】", "【全局】", "【参考图】", "【本段开头】", "【本段结束】", "【台词与表演】"):
+            for label in ("【场景站位】", "【全局】", "【参考图】", "【连续性锁】", "【上段尾帧】", "【本段开头】", "【本段结束】", "【台词与表演】"):
                 if label not in prompt:
                     errors.append(f"{title}：视频提示词缺少自足区块“{label}”。")
             for token in ("场景框：", "起点：", "终点：", "路线："):
